@@ -49,7 +49,7 @@ main{padding:28px 22px 60px}.layout{display:grid;grid-template-columns:minmax(0,
 .zoom-btn:hover{background:var(--gold)}
 .choice .title-choice{padding:8px 8px 2px;font-size:13px;font-weight:700;text-align:center}
 .choice .subchoice-wrap{padding:0 8px;margin-top:6px}
-.choice .subchoice-wrap select{padding:4px 6px;font-size:11px;border-radius:6px;border:1px solid #d9dfe6;background:#fffdfa}
+.choice .subchoice-wrap select, .choice .subchoice-wrap input{padding:4px 6px;font-size:11px;border-radius:6px;border:1px solid #d9dfe6;background:#fffdfa}
 .choice .fixacao-wrap{padding:0 10px;margin-top:auto}
 .choice select{padding:6px 8px;font-size:12px;border-radius:6px}
 .choice:has(input:checked){border:2px solid var(--gold);box-shadow:0 0 0 3px rgba(183,138,69,.15);background:#fffdf9}
@@ -224,6 +224,7 @@ input.invalid{border-color:#d9534f}
     <option value="Nova instalação">Nova instalação</option>
     <option value="Levantamento">Levantamento</option>
     <option value="Evento">Evento</option>
+    <option value="Instalação Punho Perfect Draft">Instalação Punho Perfect Draft</option>
   </select>
 </div>
 
@@ -245,33 +246,49 @@ input.invalid{border-color:#d9534f}
 </div>
 </div></div>
 
-<!-- 3. Cerveja e Colunas -->
-<div class="panel"><h2>3. Cerveja e Colunas</h2><p class="sub">Selecione uma ou mais marcas de cerveja para consultar e selecionar as colunas pretendidas.</p>
+<!-- 3. Cerveja e Colunas / Punhos -->
+<div class="panel" id="painel-cerveja-colunas"><h2 id="titulo-painel-3">3. Cerveja e Colunas</h2><p class="sub" id="sub-painel-3">Selecione uma ou mais marcas de cerveja para consultar e selecionar as colunas pretendidas.</p>
 
-<label>Selecione as marcas de cerveja pretendidas *</label>
-<div class="cards" style="margin:12px 0 18px">
+<label id="label-marcas-painel-3">Selecione as marcas de cerveja pretendidas *</label>
+<div class="cards" id="cards-marcas-cerveja" style="margin:12px 0 18px">
   <label class="choice">
     <input type="checkbox" name="marca" value="Budweiser" class="chk-cerveja" data-logo="logobud.png" onchange="atualizarSelecaoCervejas()">
     <div class="img-wrapper"><img src="logobud.png" alt="Budweiser"></div>
     <div class="title-choice">Budweiser</div>
+    <div class="subchoice-wrap pd-qtd-wrap" style="display:none;" onclick="event.stopPropagation()">
+      <label style="font-size:10px; color:var(--gold); display:block; margin-bottom:2px; text-align:center;">Qtd. Punhos *</label>
+      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Budweiser" oninput="atualizarResumoLateral()" style="text-align:center; font-weight:bold;">
+    </div>
   </label>
 
   <label class="choice">
     <input type="checkbox" name="marca" value="Stella Artois" class="chk-cerveja" data-logo="logostella.png" onchange="atualizarSelecaoCervejas()">
     <div class="img-wrapper"><img src="logostella.png" alt="Stella Artois"></div>
     <div class="title-choice">Stella Artois</div>
+    <div class="subchoice-wrap pd-qtd-wrap" style="display:none;" onclick="event.stopPropagation()">
+      <label style="font-size:10px; color:var(--gold); display:block; margin-bottom:2px; text-align:center;">Qtd. Punhos *</label>
+      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Stella Artois" oninput="atualizarResumoLateral()" style="text-align:center; font-weight:bold;">
+    </div>
   </label>
 
   <label class="choice">
     <input type="checkbox" name="marca" value="Franziskaner" class="chk-cerveja" data-logo="logofranziskaner.png" onchange="atualizarSelecaoCervejas()">
     <div class="img-wrapper"><img src="logofranziskaner.png" alt="Franziskaner"></div>
     <div class="title-choice">Franziskaner</div>
+    <div class="subchoice-wrap pd-qtd-wrap" style="display:none;" onclick="event.stopPropagation()">
+      <label style="font-size:10px; color:var(--gold); display:block; margin-bottom:2px; text-align:center;">Qtd. Punhos *</label>
+      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Franziskaner" oninput="atualizarResumoLateral()" style="text-align:center; font-weight:bold;">
+    </div>
   </label>
 
   <label class="choice">
     <input type="checkbox" name="marca" value="Beck's" class="chk-cerveja" data-logo="logobecks.png" onchange="atualizarSelecaoCervejas()">
     <div class="img-wrapper"><img src="logobecks.png" alt="Beck's"></div>
     <div class="title-choice">Beck's</div>
+    <div class="subchoice-wrap pd-qtd-wrap" style="display:none;" onclick="event.stopPropagation()">
+      <label style="font-size:10px; color:var(--gold); display:block; margin-bottom:2px; text-align:center;">Qtd. Punhos *</label>
+      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Beck's" oninput="atualizarResumoLateral()" style="text-align:center; font-weight:bold;">
+    </div>
   </label>
 
   <label class="choice">
@@ -286,13 +303,29 @@ input.invalid{border-color:#d9534f}
         <option value="Ambas">Ambas</option>
       </select>
     </div>
+    <div class="subchoice-wrap pd-qtd-wrap" style="display:none;" onclick="event.stopPropagation()">
+      <label style="font-size:10px; color:var(--gold); display:block; margin-bottom:2px; text-align:center;">Qtd. Punhos *</label>
+      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Leffe" oninput="atualizarResumoLateral()" style="text-align:center; font-weight:bold;">
+    </div>
   </label>
 
-  <label class="choice">
+  <label class="choice" id="card-cerveja-outra">
     <input type="checkbox" name="marca" value="Outra" id="chk-outra" class="chk-cerveja" data-logo="" onchange="atualizarSelecaoCervejas()">
     <div class="img-wrapper" style="font-size:32px;">🍺</div>
     <div class="title-choice">OUTRA</div>
   </label>
+</div>
+
+<!-- Opção específica Perfect Draft: Responsável pela montagem/requisição do punho -->
+<div id="wrap-perfect-draft-responsavel" class="field full" style="display:none; background:#fffdf9; padding:16px; border:2px solid var(--gold); border-radius:12px; margin-bottom:16px;">
+  <label style="color:var(--gold); font-size:14px;">🍺 Responsável pela montagem / requisição do punho Perfect Draft *</label>
+  <select id="select-responsavel-punho" onchange="atualizarModoPerfectDraft()" style="margin-top:6px; border-color:var(--gold); font-weight:600;">
+    <option value="tecnico">Instalação efetuada pelo técnico</option>
+    <option value="comercial">Montagem efetuada pelo comercial (Pedido apenas para requisitar o(s) punho(s))</option>
+  </select>
+  <small style="color:var(--muted); font-size:12px; margin-top:6px; display:block; line-height:1.4;">
+    ℹ️ Este pedido serve para requisitar o(s) punho(s) de cerveja selecionados acima. Caso opte pela montagem pelo comercial, o equipamento será enviado/entregue para montagem própria sem necessidade de intervenção técnica.
+  </small>
 </div>
 
 <!-- Pergunta extra para Eventos: Pretende coluna? -->
@@ -438,8 +471,8 @@ input.invalid{border-color:#d9534f}
 </div>
 
 <div class="field full" style="margin-top: 14px;">
-  <label>Observações (Cerveja e Colunas)</label>
-  <textarea name="obs_cerveja_colunas" placeholder="Notas específicas sobre marcas, colunas ou fixação..."></textarea>
+  <label id="label-obs-painel-3">Observações (Cerveja e Colunas)</label>
+  <textarea name="obs_cerveja_colunas" id="textarea-obs-painel-3" placeholder="Notas específicas sobre marcas, colunas ou fixação..."></textarea>
 </div>
 
 </div>
@@ -496,7 +529,7 @@ input.invalid{border-color:#d9534f}
 </div>
 
 <!-- 5. Resumo Visual da Instalação Pretendida -->
-<div class="panel"><h2>5. Resumo Visual da Instalação Pretendida</h2><p class="sub">Estrutura em fluxo da instalação técnica selecionada.</p>
+<div class="panel" id="painel-resumo-visual"><h2>5. Resumo Visual da Instalação Pretendida</h2><p class="sub">Estrutura em fluxo da instalação técnica selecionada.</p>
 
 <div class="resumo-flow">
   <div class="resumo-card-box">
@@ -540,7 +573,7 @@ input.invalid{border-color:#d9534f}
 </div>
 
 <!-- 6. Informações adicionais (NÃO OBRIGATÓRIO) -->
-<div class="panel"><h2>6. Informações adicionais</h2><p class="sub">Indique detalhes importantes para a preparação e entrega.</p>
+<div class="panel" id="painel-info-adicional"><h2 id="titulo-painel-adicional">6. Informações adicionais</h2><p class="sub">Indique detalhes importantes para a preparação e entrega.</p>
 <div class="grid">
 <div class="field full"><label>Equipamentos / referências adicionais</label><textarea name="referencias"></textarea></div>
 <div class="field full"><label>Notas técnicas e observações</label><textarea name="notas" placeholder="Observações adicionais (opcional)..."></textarea></div>
@@ -573,16 +606,16 @@ input.invalid{border-color:#d9534f}
     </div>
 
     <div class="summary-sec">
-      <div class="summary-sec-title">Marcas Pretendidas</div>
+      <div class="summary-sec-title" id="side-titulo-marcas">Marcas Pretendidas</div>
       <div class="summary-val" id="side-resumo-marcas"><em style="opacity:0.6;">Nenhuma selecionada</em></div>
     </div>
 
-    <div class="summary-sec">
+    <div class="summary-sec" id="side-sec-colunas">
       <div class="summary-sec-title">Colunas</div>
       <div class="summary-val" id="side-resumo-colunas"><em style="opacity:0.6;">Nenhuma selecionada</em></div>
     </div>
 
-    <div class="summary-sec">
+    <div class="summary-sec" id="side-sec-refrigeradores">
       <div class="summary-sec-title">Refrigeradores</div>
       <div class="summary-val" id="side-resumo-refrigeradores"><em style="opacity:0.6;">Nenhum selecionado</em></div>
     </div>
@@ -625,6 +658,7 @@ function atualizarResumoLateral() {
   }
 
   const operacaoVal = document.getElementById('select-operacao')?.value;
+  const respPunho = document.getElementById('select-responsavel-punho')?.value;
   const dataPretendida = document.getElementById('input-data-pretendida')?.value;
   const dataLevantamento = document.getElementById('input-data-levantamento')?.value;
   const sideOperacao = document.getElementById('side-resumo-operacao');
@@ -634,6 +668,13 @@ function atualizarResumoLateral() {
       let txtOp = `<strong>${operacaoVal}</strong>`;
       if (operacaoVal === 'Vistoria Técnica') {
         txtOp += `<br><span style="font-size:11px; opacity:0.8;">📅 Técnico agenda vistoria e instalação com o cliente</span>`;
+      } else if (operacaoVal === 'Instalação Punho Perfect Draft') {
+        if (respPunho === 'comercial') {
+          txtOp += `<br><span style="font-size:11px; opacity:0.8;">🛠️ Montagem pelo comercial (Requisição de punho)</span>`;
+        } else {
+          txtOp += `<br><span style="font-size:11px; opacity:0.8;">🔧 Instalação pelo técnico</span>`;
+          if (dataPretendida) txtOp += `<br><span style="font-size:11px; opacity:0.8;">📅 Data: ${dataPretendida}</span>`;
+        }
       } else {
         if (dataPretendida) txtOp += `<br><span style="font-size:11px; opacity:0.8;">📅 Data: ${dataPretendida}</span>`;
         if (dataLevantamento) txtOp += `<br><span style="font-size:11px; opacity:0.8;">📤 Fim/Lev.: ${dataLevantamento}</span>`;
@@ -644,12 +685,19 @@ function atualizarResumoLateral() {
     }
   }
 
+  const isPerfectDraft = (operacaoVal === 'Instalação Punho Perfect Draft');
   const marcasChecadas = Array.from(document.querySelectorAll('.chk-cerveja:checked')).map(cb => {
+    let nomeMarca = cb.value;
     if (cb.value === 'Leffe') {
       const varLeffe = document.getElementById('select-variedade-leffe')?.value;
-      return varLeffe ? `Leffe (${varLeffe})` : 'Leffe';
+      nomeMarca = varLeffe ? `Leffe (${varLeffe})` : 'Leffe';
     }
-    return cb.value;
+    if (isPerfectDraft) {
+      const choiceBox = cb.closest('.choice');
+      const qtdPunho = choiceBox?.querySelector('.input-qtd-punho')?.value || 1;
+      return `${nomeMarca} (${qtdPunho} punho${qtdPunho > 1 ? 's' : ''})`;
+    }
+    return nomeMarca;
   });
 
   const sideMarcas = document.getElementById('side-resumo-marcas');
@@ -777,7 +825,7 @@ function verificarOcultacaoMetrosRefBarril() {
   const wrapMetrosRefBar = document.getElementById('wrap-metros-ref-bar');
   const resumoBoxMRefBar = document.getElementById('resumo-box-m-ref-bar');
   
-  if (operacaoVal === 'Evento' || operacaoVal === 'Levantamento' || operacaoVal === 'Vistoria Técnica') {
+  if (operacaoVal === 'Evento' || operacaoVal === 'Levantamento' || operacaoVal === 'Vistoria Técnica' || operacaoVal === 'Instalação Punho Perfect Draft') {
     if (wrapMetrosRefBar) wrapMetrosRefBar.style.display = 'none';
     if (resumoBoxMRefBar) resumoBoxMRefBar.style.display = 'none';
     const inputRefBar = document.getElementById('input-metros-ref-bar');
@@ -893,8 +941,28 @@ function processarMudancaRefrigerador(selectElem) {
   atualizarResumoInstalacao();
 }
 
+function atualizarModoPerfectDraft() {
+  const operacaoVal = document.getElementById('select-operacao').value;
+  if (operacaoVal !== 'Instalação Punho Perfect Draft') return;
+
+  const respPunho = document.getElementById('select-responsavel-punho').value;
+  const fieldDataPretendida = document.getElementById('field-data-pretendida');
+  const labelDataPretendida = document.getElementById('label-data-pretendida');
+
+  if (respPunho === 'tecnico') {
+    fieldDataPretendida.style.display = 'flex';
+    labelDataPretendida.textContent = 'Data pretendida da instalação *';
+  } else {
+    fieldDataPretendida.style.display = 'none';
+    document.getElementById('input-data-pretendida').value = '';
+  }
+
+  atualizarResumoLateral();
+}
+
 function atualizarSelecaoCervejas() {
   const operacaoVal = document.getElementById('select-operacao').value;
+  const isPerfectDraft = (operacaoVal === 'Instalação Punho Perfect Draft');
   const selecionadas = Array.from(document.querySelectorAll('.chk-cerveja:checked')).map(cb => cb.value);
   const seccaoColunas = document.getElementById('seccao-colunas');
   const wrapSubLeffe = document.getElementById('wrap-sub-leffe');
@@ -912,13 +980,30 @@ function atualizarSelecaoCervejas() {
 
   const qtd = selecionadas.length;
 
+  // Mostrar/ocultar inputs de quantidade por marca no modo Perfect Draft
+  document.querySelectorAll('.chk-cerveja').forEach(cb => {
+    const choiceBox = cb.closest('.choice');
+    const pdWrap = choiceBox ? choiceBox.querySelector('.pd-qtd-wrap') : null;
+    if (pdWrap) {
+      if (isPerfectDraft && cb.checked) {
+        pdWrap.style.display = 'block';
+      } else {
+        pdWrap.style.display = 'none';
+      }
+    }
+  });
+
   if (selecionadas.includes('Leffe')) {
     wrapSubLeffe.style.display = 'block';
   } else {
     wrapSubLeffe.style.display = 'none';
   }
 
-  if (operacaoVal === 'Evento') {
+  if (isPerfectDraft) {
+    wrapEventoColuna.style.display = 'none';
+    seccaoColunas.style.display = 'none';
+    document.querySelectorAll('input[name="coluna_selecionada"]').forEach(cb => cb.checked = false);
+  } else if (operacaoVal === 'Evento') {
     if (qtd > 0) {
       wrapEventoColuna.style.display = 'block';
       if (selectEventoColuna.value === 'sim') {
@@ -1007,7 +1092,7 @@ function atualizarResumoInstalacao() {
 
   const temColunaVisivel = (operacaoVal === 'Nova instalação') || (operacaoVal === 'Evento' && selectEventoColuna.value === 'sim' && colunasChecadas.length > 0);
 
-  if (temColunaVisivel && operacaoVal !== 'Vistoria Técnica') {
+  if (temColunaVisivel && operacaoVal !== 'Vistoria Técnica' && operacaoVal !== 'Instalação Punho Perfect Draft') {
     if (wrapMetrosColRef) wrapMetrosColRef.style.display = 'block';
     let mColRef = document.getElementById('input-metros-col-ref').value.trim();
     if (mColRef) {
@@ -1025,7 +1110,7 @@ function atualizarResumoInstalacao() {
   }
 
   const wrapMetrosRefBar = document.getElementById('wrap-metros-ref-bar');
-  if (wrapMetrosRefBar && wrapMetrosRefBar.style.display !== 'none' && operacaoVal !== 'Vistoria Técnica') {
+  if (wrapMetrosRefBar && wrapMetrosRefBar.style.display !== 'none' && operacaoVal !== 'Vistoria Técnica' && operacaoVal !== 'Instalação Punho Perfect Draft') {
     let mRefBar = document.getElementById('input-metros-ref-bar').value.trim();
     if (mRefBar) {
       if (!mRefBar.toLowerCase().includes('metro') && !mRefBar.toLowerCase().endsWith('m')) {
@@ -1327,7 +1412,64 @@ function atualizarExibicaoDatas() {
   const labelDataPretendida = document.getElementById('label-data-pretendida');
   const fieldDataLevantamento = document.getElementById('field-data-levantamento');
 
+  const painelEquipamentos = document.getElementById('painel-equipamentos');
+  const painelResumoVisual = document.getElementById('painel-resumo-visual');
+  const tituloPainelAdicional = document.getElementById('titulo-painel-adicional');
+  
+  const tituloPainel3 = document.getElementById('titulo-painel-3');
+  const subPainel3 = document.getElementById('sub-painel-3');
+  const labelMarcasPainel3 = document.getElementById('label-marcas-painel-3');
+  const labelObsPainel3 = document.getElementById('label-obs-painel-3');
+  const textareaObsPainel3 = document.getElementById('textarea-obs-painel-3');
+  
+  const cardCervejaOutra = document.getElementById('card-cerveja-outra');
+  const chkOutra = document.getElementById('chk-outra');
+  const wrapPerfectDraftResp = document.getElementById('wrap-perfect-draft-responsavel');
+  
+  const sideSecColunas = document.getElementById('side-sec-colunas');
+  const sideSecRefrigeradores = document.getElementById('side-sec-refrigeradores');
+  const sideTituloMarcas = document.getElementById('side-titulo-marcas');
+
   const valor = selectOperacao ? selectOperacao.value : '';
+  const isPerfectDraft = (valor === 'Instalação Punho Perfect Draft');
+
+  // Controlo de visibilidade e textos para Instalação Punho Perfect Draft
+  if (isPerfectDraft) {
+    painelEquipamentos.style.display = 'none';
+    painelResumoVisual.style.display = 'none';
+    tituloPainelAdicional.textContent = '4. Informações adicionais';
+    
+    tituloPainel3.textContent = '3. Punhos de Cerveja Perfect Draft';
+    subPainel3.textContent = 'Selecione uma ou mais marcas de cerveja, indique a quantidade de punhos pretendidos e quem efetuará a montagem.';
+    labelMarcasPainel3.textContent = 'Selecione as marcas e quantidades de punhos pretendidos *';
+    labelObsPainel3.textContent = 'Observações (Punhos Perfect Draft)';
+    textareaObsPainel3.placeholder = 'Notas específicas sobre os punhos ou entrega...';
+
+    cardCervejaOutra.style.display = 'none';
+    if (chkOutra) chkOutra.checked = false;
+    wrapPerfectDraftResp.style.display = 'block';
+
+    sideSecColunas.style.display = 'none';
+    sideSecRefrigeradores.style.display = 'none';
+    sideTituloMarcas.textContent = 'Punhos Pretendidos';
+  } else {
+    painelEquipamentos.style.display = 'block';
+    painelResumoVisual.style.display = 'block';
+    tituloPainelAdicional.textContent = '6. Informações adicionais';
+
+    tituloPainel3.textContent = '3. Cerveja e Colunas';
+    subPainel3.textContent = 'Selecione uma ou mais marcas de cerveja para consultar e selecionar as colunas pretendidas.';
+    labelMarcasPainel3.textContent = 'Selecione as marcas de cerveja pretendidas *';
+    labelObsPainel3.textContent = 'Observações (Cerveja e Colunas)';
+    textareaObsPainel3.placeholder = 'Notas específicas sobre marcas, colunas ou fixação...';
+
+    cardCervejaOutra.style.display = 'flex';
+    wrapPerfectDraftResp.style.display = 'none';
+
+    sideSecColunas.style.display = 'block';
+    sideSecRefrigeradores.style.display = 'block';
+    sideTituloMarcas.textContent = 'Marcas Pretendidas';
+  }
 
   if (valor === 'Evento') {
     const primeiroRefTipo = document.querySelector('.select-ref-tipo');
@@ -1349,6 +1491,11 @@ function atualizarExibicaoDatas() {
     fieldDataLevantamento.style.display = 'none';
     document.getElementById('input-data-pretendida').value = '';
     document.getElementById('input-data-levantamento').value = '';
+  } else if (isPerfectDraft) {
+    notaVistoriaTecnica.style.display = 'none';
+    fieldDataLevantamento.style.display = 'none';
+    document.getElementById('input-data-levantamento').value = '';
+    atualizarModoPerfectDraft();
   } else {
     notaVistoriaTecnica.style.display = 'none';
     if (valor === 'Nova instalação') {
@@ -1426,8 +1573,17 @@ document.addEventListener('DOMContentLoaded', function() {
 
 document.getElementById('btnSubmeterPedido').addEventListener('click', function () {
   const form = document.getElementById('pedido');
+  const operacao = document.getElementById('select-operacao').value;
+  const isPerfectDraft = (operacao === 'Instalação Punho Perfect Draft');
   
-  // 1. AVALIAÇÃO NATIVA DO NAVEGADOR
+  // 1. AVALIAÇÃO NATIVA DO NAVEGADOR (Ignorar required ocultos de equipamentos se for Perfect Draft)
+  const selectsRef = document.querySelectorAll('.select-ref-tipo');
+  if (isPerfectDraft) {
+    selectsRef.forEach(s => s.removeAttribute('required'));
+  } else {
+    selectsRef.forEach(s => s.setAttribute('required', 'required'));
+  }
+
   if (!form.reportValidity()) {
     return; 
   }
@@ -1448,11 +1604,13 @@ document.getElementById('btnSubmeterPedido').addEventListener('click', function 
   }
 
   // 3. VALIDAÇÃO DE DATAS OBRIGATÓRIAS
-  const operacao = document.getElementById('select-operacao').value;
+  const respPunho = document.getElementById('select-responsavel-punho')?.value;
   const dataPretendidaVal = document.getElementById('input-data-pretendida').value;
   const dataLevantamentoVal = document.getElementById('input-data-levantamento').value;
 
-  if ((operacao === 'Nova instalação' || operacao === 'Evento') && !dataPretendidaVal) {
+  const precisaDataPretendida = (operacao === 'Nova instalação' || operacao === 'Evento' || (isPerfectDraft && respPunho === 'tecnico'));
+
+  if (precisaDataPretendida && !dataPretendidaVal) {
     alert('⚠️ A "Data pretendida/instalação" é obrigatória para esta operação.');
     document.getElementById('input-data-pretendida').focus();
     return;
@@ -1463,7 +1621,7 @@ document.getElementById('btnSubmeterPedido').addEventListener('click', function 
     return;
   }
 
-  // 4. VALIDAÇÃO DE CERVEJAS E COLUNAS
+  // 4. VALIDAÇÃO DE CERVEJAS, QUANTIDADES E COLUNAS
   const cervejasSelecionadas = document.querySelectorAll('.chk-cerveja:checked');
   if (cervejasSelecionadas.length === 0) {
     alert('⚠️ OBRIGATÓRIO: Tem de selecionar pelo menos uma marca de cerveja.');
@@ -1471,47 +1629,60 @@ document.getElementById('btnSubmeterPedido').addEventListener('click', function 
     return;
   }
 
-  const seccaoColunas = document.getElementById('seccao-colunas');
-  const colunasChecadasList = Array.from(document.querySelectorAll('input[name="coluna_selecionada"]:checked'));
-  if (seccaoColunas.style.display === 'block' && colunasChecadasList.length === 0) {
-    alert('⚠️ OBRIGATÓRIO: Tem de selecionar a coluna pretendida.');
-    return;
-  }
-
-  const wrapMetrosCol = document.getElementById('wrap-metros-col-ref');
-  let rawMetrosCol = document.getElementById('input-metros-col-ref') ? document.getElementById('input-metros-col-ref').value.trim() : '';
-  if (wrapMetrosCol && wrapMetrosCol.style.display !== 'none' && !rawMetrosCol) {
-    alert('⚠️ OBRIGATÓRIO: Indique os metros de distância entre a coluna e o refrigerador.');
-    document.getElementById('input-metros-col-ref').focus();
-    return;
-  }
-
-  // 5. VALIDAÇÃO DE EQUIPAMENTOS
-  const boxesRef = document.querySelectorAll('.refrigerador-item-box');
-  for (let i = 0; i < boxesRef.length; i++) {
-    const box = boxesRef[i];
-    const tipo = box.querySelector('.select-ref-tipo');
-    if (!tipo.value) {
-      alert('⚠️ OBRIGATÓRIO: Selecione o tipo de refrigerador (ou "Não aplicável").');
-      tipo.focus();
-      return;
-    }
-    if (tipo.value === 'Refrigerador portátil') {
-      const portatil = box.querySelector('.select-ref-portatil');
-      if (!portatil.value) {
-        alert('⚠️ OBRIGATÓRIO: Selecione o modelo exato do refrigerador portátil.');
-        portatil.focus();
+  if (isPerfectDraft) {
+    for (let i = 0; i < cervejasSelecionadas.length; i++) {
+      const cb = cervejasSelecionadas[i];
+      const choiceBox = cb.closest('.choice');
+      const inputQtd = choiceBox?.querySelector('.input-qtd-punho');
+      if (!inputQtd || !inputQtd.value || parseInt(inputQtd.value, 10) < 1) {
+        alert(`⚠️ OBRIGATÓRIO: Indique uma quantidade válida de punhos para ${cb.value}.`);
+        if (inputQtd) inputQtd.focus();
         return;
       }
     }
-  }
+  } else {
+    const seccaoColunas = document.getElementById('seccao-colunas');
+    const colunasChecadasList = Array.from(document.querySelectorAll('input[name="coluna_selecionada"]:checked'));
+    if (seccaoColunas.style.display === 'block' && colunasChecadasList.length === 0) {
+      alert('⚠️ OBRIGATÓRIO: Tem de selecionar a coluna pretendida.');
+      return;
+    }
 
-  const wrapMetrosRefBar = document.getElementById('wrap-metros-ref-bar');
-  let rawMetrosRef = document.getElementById('input-metros-ref-bar') ? document.getElementById('input-metros-ref-bar').value.trim() : '';
-  if (wrapMetrosRefBar && wrapMetrosRefBar.style.display !== 'none' && !rawMetrosRef) {
-    alert('⚠️ OBRIGATÓRIO: Indique os metros de distância entre o refrigerador e o barril.');
-    document.getElementById('input-metros-ref-bar').focus();
-    return;
+    const wrapMetrosCol = document.getElementById('wrap-metros-col-ref');
+    let rawMetrosCol = document.getElementById('input-metros-col-ref') ? document.getElementById('input-metros-col-ref').value.trim() : '';
+    if (wrapMetrosCol && wrapMetrosCol.style.display !== 'none' && !rawMetrosCol) {
+      alert('⚠️ OBRIGATÓRIO: Indique os metros de distância entre a coluna e o refrigerador.');
+      document.getElementById('input-metros-col-ref').focus();
+      return;
+    }
+
+    // 5. VALIDAÇÃO DE EQUIPAMENTOS (Apenas fora de Perfect Draft)
+    const boxesRef = document.querySelectorAll('.refrigerador-item-box');
+    for (let i = 0; i < boxesRef.length; i++) {
+      const box = boxesRef[i];
+      const tipo = box.querySelector('.select-ref-tipo');
+      if (!tipo.value) {
+        alert('⚠️ OBRIGATÓRIO: Selecione o tipo de refrigerador (ou "Não aplicável").');
+        tipo.focus();
+        return;
+      }
+      if (tipo.value === 'Refrigerador portátil') {
+        const portatil = box.querySelector('.select-ref-portatil');
+        if (!portatil.value) {
+          alert('⚠️ OBRIGATÓRIO: Selecione o modelo exato do refrigerador portátil.');
+          portatil.focus();
+          return;
+        }
+      }
+    }
+
+    const wrapMetrosRefBar = document.getElementById('wrap-metros-ref-bar');
+    let rawMetrosRef = document.getElementById('input-metros-ref-bar') ? document.getElementById('input-metros-ref-bar').value.trim() : '';
+    if (wrapMetrosRefBar && wrapMetrosRefBar.style.display !== 'none' && !rawMetrosRef) {
+      alert('⚠️ OBRIGATÓRIO: Indique os metros de distância entre o refrigerador e o barril.');
+      document.getElementById('input-metros-ref-bar').focus();
+      return;
+    }
   }
 
   // GERAÇÃO DO EMAIL:
@@ -1539,42 +1710,6 @@ document.getElementById('btnSubmeterPedido').addEventListener('click', function 
   const queryMapa = encodeURIComponent(`${estabelecimento}, ${morada}, ${cp} ${localidade} Portugal`);
   const linkGoogleMaps = linkManualMaps !== '' ? linkManualMaps : `https://www.google.com/maps/search/?api=1&query=${queryMapa}`;
 
-  const cervejas = Array.from(cervejasSelecionadas).map(cb => {
-    if (cb.value === 'Leffe') {
-      const varLeffe = document.getElementById('select-variedade-leffe')?.value;
-      return varLeffe ? `Leffe (${varLeffe})` : 'Leffe';
-    }
-    return cb.value;
-  }).join(', ');
-
-  const temColunasSelecionadas = colunasChecadasList.length > 0;
-  let colunasTxt = '';
-  if (temColunasSelecionadas) {
-    colunasTxt = colunasChecadasList.map(c => {
-      const choiceBox = c.closest('.choice');
-      const fixacao = choiceBox ? choiceBox.querySelector('.select-fixacao').value : 'N/D';
-      return `   » ${c.value} (Fixação: ${fixacao})`;
-    }).join('\n');
-  }
-
-  const metrosColunaRef = rawMetrosCol ? (rawMetrosCol.toLowerCase().includes('metro') || rawMetrosCol.toLowerCase().endsWith('m') ? rawMetrosCol : rawMetrosCol + ' metros') : 'N/D';
-
-  let refrigeradoresTxt = '';
-  boxesRef.forEach((box) => {
-    const tipo = box.querySelector('.select-ref-tipo').value;
-    const portatil = box.querySelector('.select-ref-portatil') ? box.querySelector('.select-ref-portatil').value : '';
-    const qtd = box.querySelector('.input-ref-qtd').value || '1';
-    if (tipo) {
-      const modelo = (tipo === 'Refrigerador portátil' && portatil) ? portatil : tipo;
-      refrigeradoresTxt += `   » ${modelo} (Quantidade: ${qtd})\n`;
-    }
-  });
-
-  let metrosRefBarril = 'N/A';
-  if (wrapMetrosRefBar && wrapMetrosRefBar.style.display !== 'none' && operacao !== 'Vistoria Técnica') {
-    metrosRefBarril = rawMetrosRef ? (rawMetrosRef.toLowerCase().includes('metro') || rawMetrosRef.toLowerCase().endsWith('m') ? rawMetrosRef : rawMetrosRef + ' metros') : 'N/D';
-  }
-
   let prefixoAssunto = "Novo Pedido";
   if (operacao === 'Evento') {
     prefixoAssunto = "Novo Evento";
@@ -1584,6 +1719,8 @@ document.getElementById('btnSubmeterPedido').addEventListener('click', function 
     prefixoAssunto = "Pedido de Levantamento";
   } else if (operacao === 'Vistoria Técnica') {
     prefixoAssunto = "Pedido de Vistoria Técnica";
+  } else if (isPerfectDraft) {
+    prefixoAssunto = respPunho === 'comercial' ? "Requisição Punho Perfect Draft" : "Instalação Punho Perfect Draft";
   }
 
   const emailDestino = "at.cervejas@deltacafes.com";
@@ -1591,7 +1728,6 @@ document.getElementById('btnSubmeterPedido').addEventListener('click', function 
   const assunto = encodeURIComponent(tituloEmail);
   
   const displayProcessoSgc = processoSgc ? processoSgc : 'N/D';
-
   const divisor = "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n";
   
   let linhasDatas = "";
@@ -1604,14 +1740,14 @@ document.getElementById('btnSubmeterPedido').addEventListener('click', function 
                   `• DATA DE LEVANTAMENTO (Fim): ${dataLevantamentoVal}\n`;
   } else if (operacao === 'Vistoria Técnica') {
     linhasDatas = `• AGENDAMENTO: Técnico agenda diretamente com o cliente para a vistoria e posterior instalação\n`;
+  } else if (isPerfectDraft) {
+    if (respPunho === 'comercial') {
+      linhasDatas = `• MONTAGEM / ENTREGA: Montagem efetuada pelo comercial (Pedido apenas para requisitar o(s) punho(s))\n`;
+    } else {
+      linhasDatas = `• MONTAGEM: Instalação efetuada pelo técnico\n` +
+                    `• DATA PRETENDIDA: ${dataPretendidaVal}\n`;
+    }
   }
-
-  let blocoColunasTxt = `• MARCAS: ${cervejas}\n`;
-  if (temColunasSelecionadas) {
-    blocoColunasTxt += `• COLUNAS SELECIONADAS:\n${colunasTxt}\n`;
-  }
-
-  const mostrarDistanciaColuna = (operacao !== 'Levantamento' && operacao !== 'Vistoria Técnica' && temColunasSelecionadas);
 
   let textoCorpo = 
     `📌 ${tituloEmail}\n\n` +
@@ -1635,27 +1771,102 @@ document.getElementById('btnSubmeterPedido').addEventListener('click', function 
     divisor +
     `• OPERAÇÃO: ${operacao}\n` +
     linhasDatas +
-    (obsTipoPedido ? `• OBSERVAÇÕES (Tipo de pedido): ${obsTipoPedido}\n\n` : '\n') +
-    
-    divisor +
-    "🍺 3. CERVEJA E COLUNAS\n" +
-    divisor +
-    blocoColunasTxt +
-    (mostrarDistanciaColuna ? `• DISTÂNCIA (Coluna -> Refrigerador): ${metrosColunaRef}\n` : '') +
-    (obsCervejaColunas ? `• OBSERVAÇÕES (Cerveja/Colunas): ${obsCervejaColunas}\n\n` : '\n') +
-    
-    divisor +
-    "❄️ 4. REFRIGERADORES E EQUIPAMENTOS\n" +
-    divisor +
-    `• EQUIPAMENTOS:\n${refrigeradoresTxt}` +
-    (metrosRefBarril.includes('N/A') ? '' : `• DISTÂNCIA (Refrigerador -> Barril): ${metrosRefBarril}\n`) +
-    (obsEquipamentos ? `• OBSERVAÇÕES (Equipamentos): ${obsEquipamentos}\n\n` : '\n') +
-    
-    divisor +
-    "💬 5. OBSERVAÇÕES GERAIS\n" +
-    divisor +
-    `${obsGeral || 'Nenhuma'}\n\n` +
-    
+    (obsTipoPedido ? `• OBSERVAÇÕES (Tipo de pedido): ${obsTipoPedido}\n\n` : '\n');
+
+  if (isPerfectDraft) {
+    let punhosTxt = Array.from(cervejasSelecionadas).map(cb => {
+      let nomeMarca = cb.value;
+      if (cb.value === 'Leffe') {
+        const varLeffe = document.getElementById('select-variedade-leffe')?.value;
+        nomeMarca = varLeffe ? `Leffe (${varLeffe})` : 'Leffe';
+      }
+      const choiceBox = cb.closest('.choice');
+      const qtdPunho = choiceBox?.querySelector('.input-qtd-punho')?.value || 1;
+      return `   » ${nomeMarca} — Quantidade: ${qtdPunho} punho(s)`;
+    }).join('\n');
+
+    textoCorpo +=
+      divisor +
+      "🍺 3. PUNHOS DE CERVEJA PERFECT DRAFT\n" +
+      divisor +
+      `• RESPONSÁVEL PELA MONTAGEM: ${respPunho === 'comercial' ? 'Comercial (Requisição de equipamento)' : 'Técnico AT Cervejas'}\n` +
+      `• PUNHOS REQUISITADOS:\n${punhosTxt}\n` +
+      (obsCervejaColunas ? `• OBSERVAÇÕES (Punhos): ${obsCervejaColunas}\n\n` : '\n') +
+      divisor +
+      "💬 4. OBSERVAÇÕES GERAIS\n" +
+      divisor +
+      `${obsGeral || 'Nenhuma'}\n\n`;
+  } else {
+    const cervejas = Array.from(cervejasSelecionadas).map(cb => {
+      if (cb.value === 'Leffe') {
+        const varLeffe = document.getElementById('select-variedade-leffe')?.value;
+        return varLeffe ? `Leffe (${varLeffe})` : 'Leffe';
+      }
+      return cb.value;
+    }).join(', ');
+
+    const colunasChecadasList = Array.from(document.querySelectorAll('input[name="coluna_selecionada"]:checked'));
+    const temColunasSelecionadas = colunasChecadasList.length > 0;
+    let colunasTxt = '';
+    if (temColunasSelecionadas) {
+      colunasTxt = colunasChecadasList.map(c => {
+        const choiceBox = c.closest('.choice');
+        const fixacao = choiceBox ? choiceBox.querySelector('.select-fixacao').value : 'N/D';
+        return `   » ${c.value} (Fixação: ${fixacao})`;
+      }).join('\n');
+    }
+
+    let rawMetrosCol = document.getElementById('input-metros-col-ref') ? document.getElementById('input-metros-col-ref').value.trim() : '';
+    const metrosColunaRef = rawMetrosCol ? (rawMetrosCol.toLowerCase().includes('metro') || rawMetrosCol.toLowerCase().endsWith('m') ? rawMetrosCol : rawMetrosCol + ' metros') : 'N/D';
+
+    const boxesRef = document.querySelectorAll('.refrigerador-item-box');
+    let refrigeradoresTxt = '';
+    boxesRef.forEach((box) => {
+      const tipo = box.querySelector('.select-ref-tipo').value;
+      const portatil = box.querySelector('.select-ref-portatil') ? box.querySelector('.select-ref-portatil').value : '';
+      const qtd = box.querySelector('.input-ref-qtd').value || '1';
+      if (tipo) {
+        const modelo = (tipo === 'Refrigerador portátil' && portatil) ? portatil : tipo;
+        refrigeradoresTxt += `   » ${modelo} (Quantidade: ${qtd})\n`;
+      }
+    });
+
+    const wrapMetrosRefBar = document.getElementById('wrap-metros-ref-bar');
+    let rawMetrosRef = document.getElementById('input-metros-ref-bar') ? document.getElementById('input-metros-ref-bar').value.trim() : '';
+    let metrosRefBarril = 'N/A';
+    if (wrapMetrosRefBar && wrapMetrosRefBar.style.display !== 'none' && operacao !== 'Vistoria Técnica') {
+      metrosRefBarril = rawMetrosRef ? (rawMetrosRef.toLowerCase().includes('metro') || rawMetrosRef.toLowerCase().endsWith('m') ? rawMetrosRef : rawMetrosRef + ' metros') : 'N/D';
+    }
+
+    let blocoColunasTxt = `• MARCAS: ${cervejas}\n`;
+    if (temColunasSelecionadas) {
+      blocoColunasTxt += `• COLUNAS SELECIONADAS:\n${colunasTxt}\n`;
+    }
+
+    const mostrarDistanciaColuna = (operacao !== 'Levantamento' && operacao !== 'Vistoria Técnica' && temColunasSelecionadas);
+
+    textoCorpo +=
+      divisor +
+      "🍺 3. CERVEJA E COLUNAS\n" +
+      divisor +
+      blocoColunasTxt +
+      (mostrarDistanciaColuna ? `• DISTÂNCIA (Coluna -> Refrigerador): ${metrosColunaRef}\n` : '') +
+      (obsCervejaColunas ? `• OBSERVAÇÕES (Cerveja/Colunas): ${obsCervejaColunas}\n\n` : '\n') +
+      
+      divisor +
+      "❄️ 4. REFRIGERADORES E EQUIPAMENTOS\n" +
+      divisor +
+      `• EQUIPAMENTOS:\n${refrigeradoresTxt}` +
+      (metrosRefBarril.includes('N/A') ? '' : `• DISTÂNCIA (Refrigerador -> Barril): ${metrosRefBarril}\n`) +
+      (obsEquipamentos ? `• OBSERVAÇÕES (Equipamentos): ${obsEquipamentos}\n\n` : '\n') +
+      
+      divisor +
+      "💬 5. OBSERVAÇÕES GERAIS\n" +
+      divisor +
+      `${obsGeral || 'Nenhuma'}\n\n`;
+  }
+
+  textoCorpo +=
     "--\n" +
     "Com os melhores cumprimentos,";
 
