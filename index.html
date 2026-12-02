@@ -48,6 +48,7 @@ main{padding:28px 22px 60px}.layout{display:grid;grid-template-columns:minmax(0,
 .zoom-btn{position:absolute;top:8px;left:8px;background:rgba(16,27,39,0.75);color:white;border:0;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;transition:background 0.2s;z-index:3}
 .zoom-btn:hover{background:var(--gold)}
 .choice .title-choice{padding:8px 8px 2px;font-size:13px;font-weight:700;text-align:center}
+.choice .subtitle-choice{font-size:11px;font-weight:700;color:var(--gold);text-align:center;margin-top:1px}
 .choice .subchoice-wrap{padding:0 8px;margin-top:6px}
 .choice .subchoice-wrap select, .choice .subchoice-wrap input{padding:4px 6px;font-size:11px;border-radius:6px;border:1px solid #d9dfe6;background:#fffdfa}
 .choice .fixacao-wrap{padding:0 10px;margin-top:auto}
@@ -291,10 +292,11 @@ input.invalid{border-color:#d9534f}
     </div>
   </label>
 
-  <label class="choice">
+  <label class="choice" id="card-cerveja-leffe">
     <input type="checkbox" name="marca" value="Leffe" id="chk-leffe" class="chk-cerveja" data-logo="image3.png" onchange="atualizarSelecaoCervejas()">
     <div class="img-wrapper"><img src="image3.png" alt="Leffe"></div>
     <div class="title-choice">Leffe</div>
+    <div class="subtitle-choice" id="subtitle-leffe-brune" style="display:none;">Brune</div>
     <div class="subchoice-wrap" id="wrap-sub-leffe" style="display:none;">
       <select name="variedade_leffe" id="select-variedade-leffe" onclick="event.stopPropagation()" onchange="atualizarResumoLateral()">
         <option value="">Variedade...</option>
@@ -305,7 +307,18 @@ input.invalid{border-color:#d9534f}
     </div>
     <div class="subchoice-wrap pd-qtd-wrap" style="display:none;" onclick="event.stopPropagation()">
       <label style="font-size:10px; color:var(--gold); display:block; margin-bottom:2px; text-align:center;">Qtd. Punhos *</label>
-      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Leffe" oninput="atualizarResumoLateral()" style="text-align:center; font-weight:bold;">
+      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Leffe (Brune)" oninput="atualizarResumoLateral()" style="text-align:center; font-weight:bold;">
+    </div>
+  </label>
+
+  <label class="choice" id="card-cerveja-leffe-blonde" style="display:none;">
+    <input type="checkbox" name="marca" value="Leffe (Blonde)" id="chk-leffe-blonde" class="chk-cerveja" data-logo="image3.png" onchange="atualizarSelecaoCervejas()">
+    <div class="img-wrapper"><img src="image3.png" alt="Leffe Blonde"></div>
+    <div class="title-choice">Leffe</div>
+    <div class="subtitle-choice">Blonde</div>
+    <div class="subchoice-wrap pd-qtd-wrap" style="display:none;" onclick="event.stopPropagation()">
+      <label style="font-size:10px; color:var(--gold); display:block; margin-bottom:2px; text-align:center;">Qtd. Punhos *</label>
+      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Leffe (Blonde)" oninput="atualizarResumoLateral()" style="text-align:center; font-weight:bold;">
     </div>
   </label>
 
@@ -637,6 +650,19 @@ input.invalid{border-color:#d9534f}
 <script>
 let refItemCounter = 1;
 
+function obterNomeMarcaFormatado(cb, isPerfectDraft) {
+  let nomeMarca = cb.value;
+  if (cb.value === 'Leffe') {
+    if (isPerfectDraft) {
+      nomeMarca = 'Leffe (Brune)';
+    } else {
+      const varLeffe = document.getElementById('select-variedade-leffe')?.value;
+      nomeMarca = varLeffe ? `Leffe (${varLeffe})` : 'Leffe';
+    }
+  }
+  return nomeMarca;
+}
+
 function atualizarResumoLateral() {
   const codCliente = document.getElementById('input-codigo-cliente')?.value.trim();
   const departamento = document.getElementById('input-departamento')?.value.trim();
@@ -687,11 +713,7 @@ function atualizarResumoLateral() {
 
   const isPerfectDraft = (operacaoVal === 'Instalação Punho Perfect Draft');
   const marcasChecadas = Array.from(document.querySelectorAll('.chk-cerveja:checked')).map(cb => {
-    let nomeMarca = cb.value;
-    if (cb.value === 'Leffe') {
-      const varLeffe = document.getElementById('select-variedade-leffe')?.value;
-      nomeMarca = varLeffe ? `Leffe (${varLeffe})` : 'Leffe';
-    }
+    const nomeMarca = obterNomeMarcaFormatado(cb, isPerfectDraft);
     if (isPerfectDraft) {
       const choiceBox = cb.closest('.choice');
       const qtdPunho = choiceBox?.querySelector('.input-qtd-punho')?.value || 1;
@@ -993,7 +1015,7 @@ function atualizarSelecaoCervejas() {
     }
   });
 
-  if (selecionadas.includes('Leffe')) {
+  if (!isPerfectDraft && selecionadas.includes('Leffe')) {
     wrapSubLeffe.style.display = 'block';
   } else {
     wrapSubLeffe.style.display = 'none';
@@ -1422,6 +1444,9 @@ function atualizarExibicaoDatas() {
   const labelObsPainel3 = document.getElementById('label-obs-painel-3');
   const textareaObsPainel3 = document.getElementById('textarea-obs-painel-3');
   
+  const subtitleLeffeBrune = document.getElementById('subtitle-leffe-brune');
+  const cardLeffeBlonde = document.getElementById('card-cerveja-leffe-blonde');
+  const chkLeffeBlonde = document.getElementById('chk-leffe-blonde');
   const cardCervejaOutra = document.getElementById('card-cerveja-outra');
   const chkOutra = document.getElementById('chk-outra');
   const wrapPerfectDraftResp = document.getElementById('wrap-perfect-draft-responsavel');
@@ -1445,6 +1470,8 @@ function atualizarExibicaoDatas() {
     labelObsPainel3.textContent = 'Observações (Punhos Perfect Draft)';
     textareaObsPainel3.placeholder = 'Notas específicas sobre os punhos ou entrega...';
 
+    subtitleLeffeBrune.style.display = 'block';
+    cardLeffeBlonde.style.display = 'flex';
     cardCervejaOutra.style.display = 'none';
     if (chkOutra) chkOutra.checked = false;
     wrapPerfectDraftResp.style.display = 'block';
@@ -1463,6 +1490,9 @@ function atualizarExibicaoDatas() {
     labelObsPainel3.textContent = 'Observações (Cerveja e Colunas)';
     textareaObsPainel3.placeholder = 'Notas específicas sobre marcas, colunas ou fixação...';
 
+    subtitleLeffeBrune.style.display = 'none';
+    cardLeffeBlonde.style.display = 'none';
+    if (chkLeffeBlonde) chkLeffeBlonde.checked = false;
     cardCervejaOutra.style.display = 'flex';
     wrapPerfectDraftResp.style.display = 'none';
 
@@ -1632,10 +1662,11 @@ document.getElementById('btnSubmeterPedido').addEventListener('click', function 
   if (isPerfectDraft) {
     for (let i = 0; i < cervejasSelecionadas.length; i++) {
       const cb = cervejasSelecionadas[i];
+      const nomeMarca = obterNomeMarcaFormatado(cb, true);
       const choiceBox = cb.closest('.choice');
       const inputQtd = choiceBox?.querySelector('.input-qtd-punho');
       if (!inputQtd || !inputQtd.value || parseInt(inputQtd.value, 10) < 1) {
-        alert(`⚠️ OBRIGATÓRIO: Indique uma quantidade válida de punhos para ${cb.value}.`);
+        alert(`⚠️ OBRIGATÓRIO: Indique uma quantidade válida de punhos para ${nomeMarca}.`);
         if (inputQtd) inputQtd.focus();
         return;
       }
@@ -1775,11 +1806,7 @@ document.getElementById('btnSubmeterPedido').addEventListener('click', function 
 
   if (isPerfectDraft) {
     let punhosTxt = Array.from(cervejasSelecionadas).map(cb => {
-      let nomeMarca = cb.value;
-      if (cb.value === 'Leffe') {
-        const varLeffe = document.getElementById('select-variedade-leffe')?.value;
-        nomeMarca = varLeffe ? `Leffe (${varLeffe})` : 'Leffe';
-      }
+      const nomeMarca = obterNomeMarcaFormatado(cb, true);
       const choiceBox = cb.closest('.choice');
       const qtdPunho = choiceBox?.querySelector('.input-qtd-punho')?.value || 1;
       return `   » ${nomeMarca} — Quantidade: ${qtdPunho} punho(s)`;
@@ -1797,13 +1824,7 @@ document.getElementById('btnSubmeterPedido').addEventListener('click', function 
       divisor +
       `${obsGeral || 'Nenhuma'}\n\n`;
   } else {
-    const cervejas = Array.from(cervejasSelecionadas).map(cb => {
-      if (cb.value === 'Leffe') {
-        const varLeffe = document.getElementById('select-variedade-leffe')?.value;
-        return varLeffe ? `Leffe (${varLeffe})` : 'Leffe';
-      }
-      return cb.value;
-    }).join(', ');
+    const cervejas = Array.from(cervejasSelecionadas).map(cb => obterNomeMarcaFormatado(cb, false)).join(', ');
 
     const colunasChecadasList = Array.from(document.querySelectorAll('input[name="coluna_selecionada"]:checked'));
     const temColunasSelecionadas = colunasChecadasList.length > 0;
