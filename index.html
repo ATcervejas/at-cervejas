@@ -6,22 +6,37 @@
 <title>AT Cervejas | Pedido de Equipamentos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --navy:#101b27;
   --gold:#b78a45;
-  --ink:#172332;
-  --muted:#6d7783;
+  --ink:#1d1d1f;
+  --muted:#6e6e73;
   --line:#e5e8ec;
-  --soft:#f6f8fa;
-  --font-main:'Geometria', 'Plus Jakarta Sans', 'Montserrat', Arial, sans-serif;
+  --soft:#f5f5f7;
+  --font-display:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-text:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:var(--font-main);color:var(--ink);background:#f5f6f8;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:var(--font-text);color:var(--ink);background:var(--soft);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:-0.01em}
 .hero{background:linear-gradient(110deg,rgba(8,17,27,.97),rgba(8,17,27,.72)),url('fundo.png') center/cover;color:white;padding:48px 22px 42px}
-.wrap{max-width:1120px;margin:auto}.eyebrow{letter-spacing:3px;text-transform:uppercase;font-size:12px;color:#e7c78f;font-weight:700}.hero h1{font-size:clamp(32px,5vw,58px);line-height:1.05;margin:14px 0;max-width:700px;font-weight:800;letter-spacing:-0.02em}.hero p{max-width:640px;font-size:16px;line-height:1.6;color:#e6ebf0}.brand{font-weight:800;letter-spacing:1.5px;font-size:22px}.hero-top{display:flex;justify-content:space-between;gap:20px;align-items:center}.benefits{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}.benefits span{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 13px;font-size:13px;font-weight:500}
-main{padding:28px 22px 60px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 8px 30px rgba(16,27,39,.04);margin-bottom:20px}.panel h2{font-size:21px;margin:0 0 7px;font-weight:700;letter-spacing:-0.01em}.panel .sub{color:var(--muted);font-size:14px;margin:0 0 22px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:flex;flex-direction:column;gap:7px;position:relative}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:700}input,select,textarea,button{font-family:var(--font-main)}input,select,textarea{font-size:14px;border:1px solid #d9dfe6;border-radius:10px;padding:12px;background:#fff;color:var(--ink);width:100%}textarea{min-height:100px;resize:vertical}input:focus,select:focus,textarea:focus{outline:3px solid rgba(183,138,69,.2);border-color:var(--gold)}
+.wrap{max-width:1120px;margin:auto}
+.eyebrow{letter-spacing:0.08em;text-transform:uppercase;font-size:12px;color:#e7c78f;font-weight:600}
+.hero h1{font-family:var(--font-display);font-size:clamp(34px,5vw,56px);line-height:1.07;margin:12px 0 14px;max-width:720px;font-weight:600;letter-spacing:-0.025em}
+.hero p{font-family:var(--font-display);max-width:640px;font-size:18px;line-height:1.45;color:#e6ebf0;font-weight:400;letter-spacing:-0.012em}
+.brand{font-family:var(--font-display);font-weight:600;letter-spacing:-0.01em;font-size:21px}
+.hero-top{display:flex;justify-content:space-between;gap:20px;align-items:center}
+.benefits{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+.benefits span{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:400;letter-spacing:-0.01em}
+main{padding:28px 22px 60px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 8px 30px rgba(16,27,39,.04);margin-bottom:20px}
+.panel h2{font-family:var(--font-display);font-size:22px;margin:0 0 6px;font-weight:600;letter-spacing:-0.018em}
+.panel .sub{color:var(--muted);font-size:14px;margin:0 0 22px;font-weight:400;letter-spacing:-0.01em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:flex;flex-direction:column;gap:7px;position:relative}.field.full{grid-column:1/-1}
+label{font-size:13px;font-weight:500;letter-spacing:-0.01em}
+input,select,textarea,button{font-family:var(--font-text);letter-spacing:-0.01em}
+input,select,textarea{font-size:14px;border:1px solid #d9dfe6;border-radius:10px;padding:12px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:100px;resize:vertical}input:focus,select:focus,textarea:focus{outline:3px solid rgba(183,138,69,.2);border-color:var(--gold)}
 
 /* Caixa de sugestões de resultados da pesquisa */
 #sugestoesEspacos {
@@ -59,27 +74,27 @@ main{padding:28px 22px 60px}.layout{display:grid;grid-template-columns:minmax(0,
 .choice .img-wrapper img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 .zoom-btn{position:absolute;top:8px;left:8px;background:rgba(16,27,39,0.75);color:white;border:0;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;transition:background 0.2s;z-index:3}
 .zoom-btn:hover{background:var(--gold)}
-.choice .title-choice{padding:8px 8px 2px;font-size:13px;font-weight:700;text-align:center}
-.choice .subtitle-choice{font-size:11px;font-weight:700;color:var(--gold);text-align:center;margin-top:1px}
+.choice .title-choice{padding:8px 8px 2px;font-size:13px;font-weight:600;text-align:center;letter-spacing:-0.01em}
+.choice .subtitle-choice{font-size:11px;font-weight:600;color:var(--gold);text-align:center;margin-top:1px}
 .choice .subchoice-wrap{padding:0 8px;margin-top:6px}
 .choice .subchoice-wrap select, .choice .subchoice-wrap input{padding:4px 6px;font-size:11px;border-radius:6px;border:1px solid #d9dfe6;background:#fffdfa}
 .choice .fixacao-wrap{padding:0 10px;margin-top:auto}
 .choice select{padding:6px 8px;font-size:12px;border-radius:6px}
 .choice:has(input:checked){border:2px solid var(--gold);box-shadow:0 0 0 3px rgba(183,138,69,.15);background:#fffdf9}
 
-.badge-stock{display:block;font-size:11px;color:#d9534f;font-weight:700;text-align:center;margin-top:4px}
+.badge-stock{display:block;font-size:11px;color:#d9534f;font-weight:600;text-align:center;margin-top:4px}
 
 .refrigerador-item-box{background:#fdfdfd;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;position:relative}
-.btn-remove-ref{position:absolute;top:10px;right:10px;background:#dc3545;color:white;border:0;border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer;font-weight:bold}
-.btn-add-ref{background:#f8f9fa;border:2px dashed var(--gold);color:var(--navy);font-weight:700;padding:10px;border-radius:10px;cursor:pointer;width:100%;margin-top:6px;transition:all 0.2s}
+.btn-remove-ref{position:absolute;top:10px;right:10px;background:#dc3545;color:white;border:0;border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer;font-weight:600}
+.btn-add-ref{background:#f8f9fa;border:2px dashed var(--gold);color:var(--navy);font-weight:600;padding:10px;border-radius:10px;cursor:pointer;width:100%;margin-top:6px;transition:all 0.2s}
 .btn-add-ref:hover{background:#fffdf9}
 
 .resumo-flow{display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:10px;margin-top:15px;align-items:stretch}
 .resumo-card-box{border:2px solid var(--line);border-radius:12px;background:#fff;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;box-shadow:0 4px 12px rgba(0,0,0,0.03)}
-.resumo-card-box .tag-step{font-size:9px;text-transform:uppercase;font-weight:800;letter-spacing:0.5px;color:var(--gold);margin-bottom:6px}
+.resumo-card-box .tag-step{font-size:9px;text-transform:uppercase;font-weight:600;letter-spacing:0.04em;color:var(--gold);margin-bottom:6px}
 .resumo-card-box .img-thumb{width:100%;height:70px;object-fit:contain;margin-bottom:4px}
-.resumo-card-box .desc-label{font-size:11px;font-weight:700;color:var(--ink)}
-.resumo-card-box .badge-qtd{background:var(--navy);color:white;font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;margin-top:3px}
+.resumo-card-box .desc-label{font-size:11px;font-weight:600;color:var(--ink)}
+.resumo-card-box .badge-qtd{background:var(--navy);color:white;font-size:10px;font-weight:600;padding:2px 6px;border-radius:6px;margin-top:3px}
 
 .barril-container{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:100%;height:100%;position:relative;padding-top:6px}
 .barril-logos-wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-bottom:4px;max-height:45px;overflow:hidden}
@@ -90,25 +105,26 @@ main{padding:28px 22px 60px}.layout{display:grid;grid-template-columns:minmax(0,
 
 .modal-zoom{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:9999;align-items:center;justify-content:center;padding:20px}
 .modal-zoom img{max-width:90%;max-height:85vh;object-fit:contain;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.5)}
-.modal-close{position:absolute;top:20px;right:25px;color:white;font-size:32px;font-weight:bold;cursor:pointer;user-select:none}
+.modal-close{position:absolute;top:20px;right:25px;color:white;font-size:32px;font-weight:400;cursor:pointer;user-select:none}
 
 .side{position:sticky;top:20px;align-self:start}
 .summary{background:var(--navy);color:white;border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,0.1)}
-.summary h3{margin:0 0 12px;font-size:20px;color:#fff;border-bottom:1px solid rgba(255,255,255,0.15);padding-bottom:10px;display:flex;align-items:center;gap:8px;font-weight:700}
+.summary h3{font-family:var(--font-display);margin:0 0 12px;font-size:20px;color:#fff;border-bottom:1px solid rgba(255,255,255,0.15);padding-bottom:10px;display:flex;align-items:center;gap:8px;font-weight:600;letter-spacing:-0.015em}
 .summary-sec{margin-bottom:14px;background:rgba(255,255,255,0.05);padding:10px 12px;border-radius:10px;border-left:3px solid var(--gold)}
-.summary-sec-title{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--gold);font-weight:800;margin-bottom:4px}
-.summary-val{font-size:13px;color:#e6ebf0;line-height:1.4;word-break:break-word}
-.summary-val strong{color:#fff}
+.summary-sec-title{font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:var(--gold);font-weight:600;margin-bottom:4px}
+.summary-val{font-size:13px;color:#e6ebf0;line-height:1.4;word-break:break-word;font-weight:400}
+.summary-val strong{color:#fff;font-weight:600}
 .summary-list{margin:4px 0 0;padding-left:16px;font-size:12px;color:#dbe3eb;line-height:1.5}
 .notice{background:#edf7f1;color:#245b3c;border-radius:12px;padding:12px;font-size:12px;margin-top:15px;line-height:1.4}
-.button{border:0;background:var(--gold);color:white;padding:15px 18px;border-radius:11px;font-weight:800;font-size:15px;cursor:pointer;width:100%;margin-top:18px;letter-spacing:0.3px}.button:hover{filter:brightness(.95)}.small{font-size:12px;color:var(--muted);line-height:1.5}.footer{background:var(--navy);color:#dbe3eb;padding:28px 22px;text-align:center;font-size:13px}
-.error-msg{color:#d9534f;display:none;font-size:12px;font-weight:bold;margin-top:2px}
+.button{font-family:var(--font-display);border:0;background:var(--gold);color:white;padding:15px 18px;border-radius:980px;font-weight:500;font-size:15px;cursor:pointer;width:100%;margin-top:18px;letter-spacing:-0.01em;transition:filter .2s}.button:hover{filter:brightness(.95)}
+.small{font-size:12px;color:var(--muted);line-height:1.5}.footer{background:var(--navy);color:#dbe3eb;padding:28px 22px;text-align:center;font-size:13px}
+.error-msg{color:#d9534f;display:none;font-size:12px;font-weight:500;margin-top:2px}
 input.invalid{border-color:#d9534f}
 
 .confirm-box{background:#f8f9fa;border:1px solid #d9dfe6;border-radius:8px;padding:12px;margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.confirm-box p{margin:0;font-size:13px;font-weight:600}
+.confirm-box p{margin:0;font-size:13px;font-weight:500}
 .btn-confirm-group{display:flex;gap:8px}
-.btn-confirm{border:0;padding:8px 12px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer}
+.btn-confirm{border:0;padding:8px 14px;border-radius:980px;font-size:12px;font-weight:500;cursor:pointer}
 .btn-yes{background:#28a745;color:white}
 .btn-no{background:#dc3545;color:white}
 @media(max-width:980px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.resumo-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}.side{position:static}}
@@ -151,8 +167,8 @@ input.invalid{border-color:#d9534f}
 <div class="field full" style="position: relative; margin-top: 4px;">
   <label style="color: var(--gold); font-size: 14px;">🔍 Pesquisar Estabelecimento / Local</label>
   <div style="display: flex; gap: 8px;">
-    <input type="text" id="input-pesquisa-maps" placeholder="Ex: Restaurante Tasca da Avenida, Setúbal..." autocomplete="off" style="border: 2px solid var(--gold); background: #fffdf9; font-weight: 500; font-size: 14px; padding: 12px; flex: 1;">
-    <button type="button" id="btn-executar-pesquisa" style="background: var(--gold); color: white; border: 0; border-radius: 10px; padding: 0 24px; font-weight: bold; cursor: pointer; white-space: nowrap; font-size: 14px;">Pesquisar</button>
+    <input type="text" id="input-pesquisa-maps" placeholder="Ex: Restaurante Tasca da Avenida, Setúbal..." autocomplete="off" style="border: 2px solid var(--gold); background: #fffdf9; font-weight: 400; font-size: 14px; padding: 12px; flex: 1;">
+    <button type="button" id="btn-executar-pesquisa" style="background: var(--gold); color: white; border: 0; border-radius: 980px; padding: 0 24px; font-weight: 500; cursor: pointer; white-space: nowrap; font-size: 14px;">Pesquisar</button>
   </div>
   <div id="sugestoesEspacos"></div>
   <small style="color: var(--muted); font-size: 11px;">Escreva o nome do espaço e clique em <strong>Pesquisar</strong> para preencher a morada automaticamente.</small>
@@ -271,7 +287,7 @@ input.invalid{border-color:#d9534f}
     <div class="title-choice">Budweiser</div>
     <div class="subchoice-wrap pd-qtd-wrap" style="display:none;" onclick="event.stopPropagation()">
       <label style="font-size:10px; color:var(--gold); display:block; margin-bottom:2px; text-align:center;">Qtd. Punhos *</label>
-      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Budweiser" oninput="atualizarResumoLateral()" style="text-align:center; font-weight:bold;">
+      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Budweiser" oninput="atualizarResumoLateral()" style="text-align:center; font-weight:600;">
     </div>
   </label>
 
@@ -281,7 +297,7 @@ input.invalid{border-color:#d9534f}
     <div class="title-choice">Stella Artois</div>
     <div class="subchoice-wrap pd-qtd-wrap" style="display:none;" onclick="event.stopPropagation()">
       <label style="font-size:10px; color:var(--gold); display:block; margin-bottom:2px; text-align:center;">Qtd. Punhos *</label>
-      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Stella Artois" oninput="atualizarResumoLateral()" style="text-align:center; font-weight:bold;">
+      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Stella Artois" oninput="atualizarResumoLateral()" style="text-align:center; font-weight:600;">
     </div>
   </label>
 
@@ -291,7 +307,7 @@ input.invalid{border-color:#d9534f}
     <div class="title-choice">Franziskaner</div>
     <div class="subchoice-wrap pd-qtd-wrap" style="display:none;" onclick="event.stopPropagation()">
       <label style="font-size:10px; color:var(--gold); display:block; margin-bottom:2px; text-align:center;">Qtd. Punhos *</label>
-      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Franziskaner" oninput="atualizarResumoLateral()" style="text-align:center; font-weight:bold;">
+      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Franziskaner" oninput="atualizarResumoLateral()" style="text-align:center; font-weight:600;">
     </div>
   </label>
 
@@ -301,7 +317,7 @@ input.invalid{border-color:#d9534f}
     <div class="title-choice">Beck's</div>
     <div class="subchoice-wrap pd-qtd-wrap" style="display:none;" onclick="event.stopPropagation()">
       <label style="font-size:10px; color:var(--gold); display:block; margin-bottom:2px; text-align:center;">Qtd. Punhos *</label>
-      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Beck's" oninput="atualizarResumoLateral()" style="text-align:center; font-weight:bold;">
+      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Beck's" oninput="atualizarResumoLateral()" style="text-align:center; font-weight:600;">
     </div>
   </label>
 
@@ -320,7 +336,7 @@ input.invalid{border-color:#d9534f}
     </div>
     <div class="subchoice-wrap pd-qtd-wrap" style="display:none;" onclick="event.stopPropagation()">
       <label style="font-size:10px; color:var(--gold); display:block; margin-bottom:2px; text-align:center;">Qtd. Punhos *</label>
-      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Leffe (Brune)" oninput="atualizarResumoLateral()" style="text-align:center; font-weight:bold;">
+      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Leffe (Brune)" oninput="atualizarResumoLateral()" style="text-align:center; font-weight:600;">
     </div>
   </label>
 
@@ -331,7 +347,7 @@ input.invalid{border-color:#d9534f}
     <div class="subtitle-choice">Blonde</div>
     <div class="subchoice-wrap pd-qtd-wrap" style="display:none;" onclick="event.stopPropagation()">
       <label style="font-size:10px; color:var(--gold); display:block; margin-bottom:2px; text-align:center;">Qtd. Punhos *</label>
-      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Leffe (Blonde)" oninput="atualizarResumoLateral()" style="text-align:center; font-weight:bold;">
+      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Leffe (Blonde)" oninput="atualizarResumoLateral()" style="text-align:center; font-weight:600;">
     </div>
   </label>
 
@@ -345,7 +361,7 @@ input.invalid{border-color:#d9534f}
 <!-- Opção específica Perfect Draft: Responsável pela montagem/requisição do punho -->
 <div id="wrap-perfect-draft-responsavel" class="field full" style="display:none; background:#fffdf9; padding:16px; border:2px solid var(--gold); border-radius:12px; margin-bottom:16px;">
   <label style="color:var(--gold); font-size:14px;">🍺 Responsável pela Montagem / Requisição do Punho Perfect Draft *</label>
-  <select id="select-responsavel-punho" onchange="atualizarModoPerfectDraft()" style="margin-top:6px; border-color:var(--gold); font-weight:600;">
+  <select id="select-responsavel-punho" onchange="atualizarModoPerfectDraft()" style="margin-top:6px; border-color:var(--gold); font-weight:500;">
     <option value="tecnico">Instalação efetuada pelo técnico</option>
     <option value="comercial">Montagem efetuada pelo comercial (Pedido apenas para requisitar o(s) punho(s))</option>
   </select>
@@ -591,7 +607,7 @@ input.invalid{border-color:#d9534f}
     <div class="barril-container">
       <div class="barril-logos-wrap" id="box-barril-logos"></div>
       <img src="barril.png" class="barril-img-main" alt="Barril de Cerveja" id="img-barril-resumo">
-      <div class="desc-label" style="font-weight:800; color:var(--gold); font-size:10px;">BARRIL</div>
+      <div class="desc-label" style="font-weight:600; color:var(--gold); font-size:10px;">BARRIL</div>
     </div>
   </div>
 </div>
@@ -610,7 +626,7 @@ input.invalid{border-color:#d9534f}
   <button class="button" type="button" id="btnSubmeterPedido" style="margin-top:10px; width:100%;">
     Submeter Pedido e Abrir E-mail
   </button>
-  <p class="small" id="status-envio" style="margin-top:10px; font-weight:bold; color:var(--navy);"></p>
+  <p class="small" id="status-envio" style="margin-top:10px; font-weight:500; color:var(--navy);"></p>
 </div>
 
 </form>
@@ -1154,7 +1170,7 @@ function atualizarResumoInstalacao() {
       const choiceBox = c.closest('.choice');
       const selectFix = choiceBox.querySelector('.select-fixacao');
       const fixacaoVal = selectFix ? selectFix.value : 'Grampo';
-      return `<img src="${imgPath}" class="img-thumb" alt="${c.value}"><div class="desc-label">${c.value}</div><span style="font-size:10px; color:var(--gold); font-weight:bold;">Fixação: ${fixacaoVal}</span>`;
+      return `<img src="${imgPath}" class="img-thumb" alt="${c.value}"><div class="desc-label">${c.value}</div><span style="font-size:10px; color:var(--gold); font-weight:600;">Fixação: ${fixacaoVal}</span>`;
     }).join('<hr style="border:0;border-top:1px solid #f0f0f0;margin:4px 0;">');
   } else {
     boxColunas.innerHTML = '<p style="font-size:11px; color:var(--muted); margin:15px 0;">Pendente</p>';
@@ -1328,7 +1344,7 @@ function fecharZoom() {
       return;
     }
 
-    sugestoesBox.innerHTML = '<div class="sugestao-item" style="justify-content:center; color:var(--gold); font-weight:bold;">A procurar locais... ⏳</div>';
+    sugestoesBox.innerHTML = '<div class="sugestao-item" style="justify-content:center; color:var(--gold); font-weight:600;">A procurar locais... ⏳</div>';
     let urlArcGIS = `https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?singleLine=${encodeURIComponent(query + ', Portugal')}&f=json&maxLocations=8&outFields=PlaceName,StAddr,Postal,City,Region`;
 
     fetch(urlArcGIS)
@@ -1339,7 +1355,7 @@ function fecharZoom() {
       .then(data => {
         sugestoesBox.innerHTML = '';
         if (!data.candidates || data.candidates.length === 0) {
-            sugestoesBox.innerHTML = '<div class="sugestao-item" style="color:#d9534f; font-weight:bold;">Nenhum local encontrado. Verifique o nome ou preencha a morada manualmente em baixo.</div>';
+            sugestoesBox.innerHTML = '<div class="sugestao-item" style="color:#d9534f; font-weight:600;">Nenhum local encontrado. Verifique o nome ou preencha a morada manualmente em baixo.</div>';
             return;
         }
 
@@ -1378,7 +1394,7 @@ function fecharZoom() {
         .then(data => {
             sugestoesBox.innerHTML = '';
             if (data.length === 0) {
-                sugestoesBox.innerHTML = '<div class="sugestao-item" style="color:#d9534f; font-weight:bold;">Nenhum local encontrado. Tente outro nome ou preencha os dados manualmente.</div>';
+                sugestoesBox.innerHTML = '<div class="sugestao-item" style="color:#d9534f; font-weight:600;">Nenhum local encontrado. Tente outro nome ou preencha os dados manualmente.</div>';
                 return;
             }
             
@@ -1401,7 +1417,7 @@ function fecharZoom() {
             });
         })
         .catch(finalErr => {
-            sugestoesBox.innerHTML = '<div class="sugestao-item" style="color:#d9534f; font-weight:bold;">⚠️ A firewall/rede bloqueou a pesquisa automática. Por favor, preencha a morada manualmente em baixo.</div>';
+            sugestoesBox.innerHTML = '<div class="sugestao-item" style="color:#d9534f; font-weight:600;">⚠️ A firewall/rede bloqueou a pesquisa automática. Por favor, preencha a morada manualmente em baixo.</div>';
         });
   }
 
