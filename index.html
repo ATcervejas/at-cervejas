@@ -200,7 +200,8 @@ input.invalid{border-color:#d9534f}
 
 <div class="field">
   <label>📮 Código Postal *</label>
-  <input required name="codigo_postal" id="input-cp" placeholder="Preenchido automaticamente ou digitar CP" oninput="atualizarResumoLateral()">
+  <input required name="codigo_postal" id="input-cp" placeholder="Ex: 4578-456" maxlength="8" inputmode="numeric">
+  <small id="aviso-cp" class="error-msg">⚠️ Formato inválido (ex: 4578-456)</small>
 </div>
 
 <div class="field">
@@ -661,6 +662,46 @@ input.invalid{border-color:#d9534f}
 
 <script>
 let refItemCounter = 1;
+
+function formatarCodigoPostal(valor) {
+  const digitos = (valor || '').replace(/\D/g, '').substring(0, 7);
+  if (digitos.length > 4) {
+    return digitos.substring(0, 4) + '-' + digitos.substring(4);
+  }
+  return digitos;
+}
+
+function capitalizarPalavras(str) {
+  return str.replace(/(^|[\s\-/('"])(\p{L})/gu, (match, sep, letra) => sep + letra.toUpperCase());
+}
+
+function capitalizarPrimeiraLetra(str) {
+  return str.replace(/(^\s*|[.!?]\s+)(\p{L})/gu, (match, sep, letra) => sep + letra.toUpperCase());
+}
+
+function aplicarCapitalizacao(el, modo) {
+  if (!el) return;
+  el.addEventListener('input', function() {
+    const start = this.selectionStart;
+    const end = this.selectionEnd;
+    const antigo = this.value;
+    let novo = antigo;
+
+    if (modo === 'palavras') {
+      novo = capitalizarPalavras(antigo);
+    } else if (modo === 'frase') {
+      novo = capitalizarPrimeiraLetra(antigo);
+    } else if (modo === 'tudo') {
+      novo = antigo.toUpperCase();
+    }
+
+    if (novo !== antigo) {
+      this.value = novo;
+      this.setSelectionRange(start, end);
+    }
+    atualizarResumoLateral();
+  });
+}
 
 function obterNomeMarcaFormatado(cb, isPerfectDraft) {
   let nomeMarca = cb.value;
@@ -1241,16 +1282,36 @@ function fecharZoom() {
   const btnSim = document.getElementById('btn-morada-sim');
   const btnNao = document.getElementById('btn-morada-nao');
 
+  const inputDepartamento = document.getElementById('input-departamento');
+  const inputProcessoSGC = document.getElementById('input-processo-sgc');
   const inputRespLocal = document.getElementById('input-resp-local');
   const inputRespComercial = document.getElementById('input-resp-comercial');
-  const inputProcessoSGC = document.getElementById('input-processo-sgc');
+
+  // Regras de capitalização para todos os inputs e textareas de texto
+  aplicarCapitalizacao(inputDepartamento, 'tudo');
+  aplicarCapitalizacao(inputProcessoSGC, 'tudo');
+  aplicarCapitalizacao(inputPesquisaMaps, 'frase');
+  aplicarCapitalizacao(inputEstabelecimento, 'palavras');
+  aplicarCapitalizacao(inputMorada, 'palavras');
+  aplicarCapitalizacao(inputLocalidade, 'palavras');
+  aplicarCapitalizacao(inputRespLocal, 'palavras');
+  aplicarCapitalizacao(inputRespComercial, 'palavras');
+
+  document.querySelectorAll('#pedido textarea').forEach(ta => {
+    aplicarCapitalizacao(ta, 'frase');
+  });
 
   function preencherMoradaAutomaticamente(nome, morada, cp, localidade, rawName) {
-    inputPesquisaMaps.value = rawName;
-    inputEstabelecimento.value = nome;
-    inputMorada.value = morada;
-    inputCP.value = cp;
-    inputLocalidade.value = localidade;
+    inputPesquisaMaps.value = capitalizarPrimeiraLetra(rawName);
+    inputEstabelecimento.value = capitalizarPalavras(nome);
+    inputMorada.value = capitalizarPalavras(morada);
+    inputCP.value = formatarCodigoPostal(cp);
+    const avisoCP = document.getElementById('aviso-cp');
+    if (avisoCP) {
+      avisoCP.style.display = 'none';
+      inputCP.classList.remove('invalid');
+    }
+    inputLocalidade.value = capitalizarPalavras(localidade);
     sugestoesBox.innerHTML = '';
     mapaFrame.src = `https://maps.google.com/maps?q=${encodeURIComponent(rawName + ', Portugal')}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
     mapContainer.style.borderColor = '#b78a45';
@@ -1362,36 +1423,6 @@ function fecharZoom() {
       sugestoesBox.innerHTML = '';
     }
   });
-
-  if (inputProcessoSGC) {
-    inputProcessoSGC.addEventListener('input', function() {
-      let start = this.selectionStart;
-      let end = this.selectionEnd;
-      this.value = this.value.toUpperCase();
-      this.setSelectionRange(start, end);
-      atualizarResumoLateral();
-    });
-  }
-
-  if (inputRespLocal) {
-    inputRespLocal.addEventListener('input', function() {
-      let start = this.selectionStart;
-      let end = this.selectionEnd;
-      this.value = this.value.replace(/\w\S*/g, (txt) => txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase());
-      this.setSelectionRange(start, end);
-      atualizarResumoLateral();
-    });
-  }
-
-  if (inputRespComercial) {
-    inputRespComercial.addEventListener('input', function() {
-      let start = this.selectionStart;
-      let end = this.selectionEnd;
-      this.value = this.value.replace(/\w\S*/g, (txt) => txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase());
-      this.setSelectionRange(start, end);
-      atualizarResumoLateral();
-    });
-  }
 
   if (btnSim) {
     btnSim.addEventListener('click', function() {
@@ -1561,10 +1592,22 @@ function atualizarExibicaoDatas() {
   atualizarResumoInstalacao();
 }
 
-const inputDepartamento = document.getElementById('input-departamento');
-if (inputDepartamento) {
-  inputDepartamento.addEventListener('input', function(e) {
-    e.target.value = e.target.value.toUpperCase();
+const inputCP = document.getElementById('input-cp');
+const avisoCP = document.getElementById('aviso-cp');
+if (inputCP) {
+  inputCP.addEventListener('input', function(e) {
+    const formatado = formatarCodigoPostal(e.target.value);
+    e.target.value = formatado;
+    const cpRegex = /^\d{4}-\d{3}$/;
+    if (avisoCP) {
+      if (formatado.length > 0 && !cpRegex.test(formatado)) {
+        avisoCP.style.display = 'block';
+        inputCP.classList.add('invalid');
+      } else {
+        avisoCP.style.display = 'none';
+        inputCP.classList.remove('invalid');
+      }
+    }
     atualizarResumoLateral();
   });
 }
@@ -1625,6 +1668,13 @@ document.getElementById('btnSubmeterPedido').addEventListener('click', function 
 
   if (!form.reportValidity()) {
     return; 
+  }
+
+  const inputCPVal = document.getElementById('input-cp');
+  if (inputCPVal && !/^\d{4}-\d{3}$/.test(inputCPVal.value.trim())) {
+    alert('⚠️ O Código Postal tem de ter o formato 0000-000 (ex: 4578-456).');
+    inputCPVal.focus();
+    return;
   }
 
   const inputContacto = document.getElementById('input-contacto');
