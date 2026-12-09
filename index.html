@@ -4,12 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AT Cervejas | Pedido de Equipamentos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#101b27;--gold:#b78a45;--ink:#172332;--muted:#6d7783;--line:#e5e8ec;--soft:#f6f8fa}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:#f5f6f8}
+:root{
+  --navy:#101b27;
+  --gold:#b78a45;
+  --ink:#172332;
+  --muted:#6d7783;
+  --line:#e5e8ec;
+  --soft:#f6f8fa;
+  --font-main:'Geometria', 'Plus Jakarta Sans', 'Montserrat', Arial, sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font-main);color:var(--ink);background:#f5f6f8;-webkit-font-smoothing:antialiased}
 .hero{background:linear-gradient(110deg,rgba(8,17,27,.97),rgba(8,17,27,.72)),url('fundo.png') center/cover;color:white;padding:48px 22px 42px}
-.wrap{max-width:1120px;margin:auto}.eyebrow{letter-spacing:3px;text-transform:uppercase;font-size:12px;color:#e7c78f;font-weight:700}.hero h1{font-size:clamp(32px,5vw,58px);line-height:1.03;margin:14px 0;max-width:700px}.hero p{max-width:640px;font-size:16px;line-height:1.6;color:#e6ebf0}.brand{font-weight:800;letter-spacing:1px;font-size:22px}.hero-top{display:flex;justify-content:space-between;gap:20px;align-items:center}.benefits{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}.benefits span{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 13px;font-size:13px}
-main{padding:28px 22px 60px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 8px 30px rgba(16,27,39,.04);margin-bottom:20px}.panel h2{font-size:21px;margin:0 0 7px}.panel .sub{color:var(--muted);font-size:14px;margin:0 0 22px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:flex;flex-direction:column;gap:7px;position:relative}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:700}input,select,textarea{font:inherit;border:1px solid #d9dfe6;border-radius:10px;padding:12px;background:#fff;color:var(--ink);width:100%}textarea{min-height:100px;resize:vertical}input:focus,select:focus,textarea:focus{outline:3px solid rgba(183,138,69,.2);border-color:var(--gold)}
+.wrap{max-width:1120px;margin:auto}.eyebrow{letter-spacing:3px;text-transform:uppercase;font-size:12px;color:#e7c78f;font-weight:700}.hero h1{font-size:clamp(32px,5vw,58px);line-height:1.05;margin:14px 0;max-width:700px;font-weight:800;letter-spacing:-0.02em}.hero p{max-width:640px;font-size:16px;line-height:1.6;color:#e6ebf0}.brand{font-weight:800;letter-spacing:1.5px;font-size:22px}.hero-top{display:flex;justify-content:space-between;gap:20px;align-items:center}.benefits{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}.benefits span{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 13px;font-size:13px;font-weight:500}
+main{padding:28px 22px 60px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 8px 30px rgba(16,27,39,.04);margin-bottom:20px}.panel h2{font-size:21px;margin:0 0 7px;font-weight:700;letter-spacing:-0.01em}.panel .sub{color:var(--muted);font-size:14px;margin:0 0 22px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:flex;flex-direction:column;gap:7px;position:relative}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:700}input,select,textarea,button{font-family:var(--font-main)}input,select,textarea{font-size:14px;border:1px solid #d9dfe6;border-radius:10px;padding:12px;background:#fff;color:var(--ink);width:100%}textarea{min-height:100px;resize:vertical}input:focus,select:focus,textarea:focus{outline:3px solid rgba(183,138,69,.2);border-color:var(--gold)}
 
 /* Caixa de sugestões de resultados da pesquisa */
 #sugestoesEspacos {
@@ -82,14 +94,14 @@ main{padding:28px 22px 60px}.layout{display:grid;grid-template-columns:minmax(0,
 
 .side{position:sticky;top:20px;align-self:start}
 .summary{background:var(--navy);color:white;border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,0.1)}
-.summary h3{margin:0 0 12px;font-size:20px;color:#fff;border-bottom:1px solid rgba(255,255,255,0.15);padding-bottom:10px;display:flex;align-items:center;gap:8px}
+.summary h3{margin:0 0 12px;font-size:20px;color:#fff;border-bottom:1px solid rgba(255,255,255,0.15);padding-bottom:10px;display:flex;align-items:center;gap:8px;font-weight:700}
 .summary-sec{margin-bottom:14px;background:rgba(255,255,255,0.05);padding:10px 12px;border-radius:10px;border-left:3px solid var(--gold)}
 .summary-sec-title{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--gold);font-weight:800;margin-bottom:4px}
 .summary-val{font-size:13px;color:#e6ebf0;line-height:1.4;word-break:break-word}
 .summary-val strong{color:#fff}
 .summary-list{margin:4px 0 0;padding-left:16px;font-size:12px;color:#dbe3eb;line-height:1.5}
 .notice{background:#edf7f1;color:#245b3c;border-radius:12px;padding:12px;font-size:12px;margin-top:15px;line-height:1.4}
-.button{border:0;background:var(--gold);color:white;padding:15px 18px;border-radius:11px;font-weight:800;font-size:15px;cursor:pointer;width:100%;margin-top:18px}.button:hover{filter:brightness(.95)}.small{font-size:12px;color:var(--muted);line-height:1.5}.footer{background:var(--navy);color:#dbe3eb;padding:28px 22px;text-align:center;font-size:13px}
+.button{border:0;background:var(--gold);color:white;padding:15px 18px;border-radius:11px;font-weight:800;font-size:15px;cursor:pointer;width:100%;margin-top:18px;letter-spacing:0.3px}.button:hover{filter:brightness(.95)}.small{font-size:12px;color:var(--muted);line-height:1.5}.footer{background:var(--navy);color:#dbe3eb;padding:28px 22px;text-align:center;font-size:13px}
 .error-msg{color:#d9534f;display:none;font-size:12px;font-weight:bold;margin-top:2px}
 input.invalid{border-color:#d9534f}
 
