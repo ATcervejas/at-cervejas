@@ -96,10 +96,12 @@ textarea{min-height:100px;resize:vertical}input:focus,select:focus,textarea:focu
 .resumo-card-box .desc-label{font-size:11px;font-weight:600;color:var(--ink)}
 .resumo-card-box .badge-qtd{background:var(--navy);color:white;font-size:10px;font-weight:600;padding:2px 6px;border-radius:6px;margin-top:3px}
 
-.barril-container{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:100%;height:100%;position:relative;padding-top:6px}
-.barril-logos-wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-bottom:4px;max-height:45px;overflow:hidden}
-.barril-logos-wrap img{height:28px;object-fit:contain}
-.barril-img-main{height:65px;object-fit:contain;margin-bottom:4px}
+.barril-container{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:100%;height:100%;position:relative;padding-top:4px}
+.barril-logos-wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-bottom:6px;width:100%}
+.barril-logos-wrap img{height:26px;max-width:48px;object-fit:contain;display:block}
+.barril-logos-wrap.multi-2 img{height:22px;max-width:44px}
+.barril-logos-wrap.multi-3 img{height:18px;max-width:38px}
+.barril-img-main{height:60px;object-fit:contain;margin-bottom:4px}
 
 #seccao-colunas{display:none;margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}
 
@@ -328,7 +330,7 @@ input.invalid, select.invalid{border-color:#d9534f !important}
     <div class="subtitle-choice" id="subtitle-leffe-brune" style="display:none;">Brune</div>
     <div class="subchoice-wrap" id="wrap-sub-leffe" style="display:none;">
       <select name="variedade_leffe" id="select-variedade-leffe" onclick="event.stopPropagation()" onchange="atualizarSelecaoCervejas()">
-        <option value="">Variedade *...</option>
+        <option value="" id="opt-leffe-placeholder">Variedade *...</option>
         <option value="Brune">Brune</option>
         <option value="Blonde">Blonde</option>
         <option value="Ambas" id="opt-leffe-ambas">Ambas</option>
@@ -1058,6 +1060,7 @@ function atualizarSelecaoCervejas() {
   const seccaoColunas = document.getElementById('seccao-colunas');
   const wrapSubLeffe = document.getElementById('wrap-sub-leffe');
   const selectVarLeffe = document.getElementById('select-variedade-leffe');
+  const optLeffePlaceholder = document.getElementById('opt-leffe-placeholder');
   const optLeffeAmbas = document.getElementById('opt-leffe-ambas');
   const wrapEventoColuna = document.getElementById('wrap-evento-coluna');
   const selectEventoColuna = document.getElementById('select-evento-coluna');
@@ -1098,9 +1101,11 @@ function atualizarSelecaoCervejas() {
       if (apenasLeffeSelecionada) {
         optLeffeAmbas.style.display = 'block';
         optLeffeAmbas.disabled = false;
+        if (optLeffePlaceholder) optLeffePlaceholder.textContent = 'Variedade *...';
       } else {
         optLeffeAmbas.style.display = 'none';
         optLeffeAmbas.disabled = true;
+        if (optLeffePlaceholder) optLeffePlaceholder.textContent = 'Blonde ou Brune *';
         if (selectVarLeffe && selectVarLeffe.value === 'Ambas') {
           selectVarLeffe.value = '';
         }
@@ -1287,6 +1292,13 @@ function atualizarResumoInstalacao() {
   const cervejasChecadas = Array.from(document.querySelectorAll('.chk-cerveja:checked'));
   const boxBarrilLogos = document.getElementById('box-barril-logos');
   
+  boxBarrilLogos.classList.remove('multi-2', 'multi-3');
+  if (cervejasChecadas.length === 2) {
+    boxBarrilLogos.classList.add('multi-2');
+  } else if (cervejasChecadas.length >= 3) {
+    boxBarrilLogos.classList.add('multi-3');
+  }
+
   if (cervejasChecadas.length > 0) {
     boxBarrilLogos.innerHTML = cervejasChecadas.map(c => {
       const logoPath = c.getAttribute('data-logo');
@@ -1717,6 +1729,14 @@ document.getElementById('btnSubmeterPedido').addEventListener('click', function 
     selectsRef.forEach(s => s.setAttribute('required', 'required'));
   }
 
+  const chkLeffe = document.getElementById('chk-leffe');
+  const selectVarLeffe = document.getElementById('select-variedade-leffe');
+  if (!isPerfectDraft && chkLeffe && chkLeffe.checked && selectVarLeffe) {
+    selectVarLeffe.setAttribute('required', 'required');
+  } else if (selectVarLeffe) {
+    selectVarLeffe.removeAttribute('required');
+  }
+
   if (!form.reportValidity()) {
     return; 
   }
@@ -1766,15 +1786,15 @@ document.getElementById('btnSubmeterPedido').addEventListener('click', function 
     return;
   }
 
-  if (!isPerfectDraft) {
-    const chkLeffe = document.getElementById('chk-leffe');
-    const selectVarLeffe = document.getElementById('select-variedade-leffe');
-    if (chkLeffe && chkLeffe.checked && selectVarLeffe && !selectVarLeffe.value) {
-      selectVarLeffe.classList.add('invalid');
-      alert('⚠️ OBRIGATÓRIO: Selecione a variedade de Leffe pretendida (Brune ou Blonde).');
-      selectVarLeffe.focus();
-      return;
-    }
+  if (!isPerfectDraft && chkLeffe && chkLeffe.checked && selectVarLeffe && !selectVarLeffe.value) {
+    selectVarLeffe.classList.add('invalid');
+    const apenasLeffe = (cervejasSelecionadas.length === 1);
+    alert(apenasLeffe
+      ? '⚠️ OBRIGATÓRIO: Selecione a variedade de Leffe pretendida (Brune, Blonde ou Ambas).'
+      : '⚠️ OBRIGATÓRIO: Selecione a variedade de Leffe pretendida (Brune ou Blonde).'
+    );
+    selectVarLeffe.focus();
+    return;
   }
 
   if (isPerfectDraft) {
