@@ -708,7 +708,7 @@ document.getElementById('btnSubmeterPedido').addEventListener('click',function()
   if(operacao==='Evento')prefixo="Novo Evento";else if(operacao==='Nova instalação')prefixo="Novo Pedido Instalação";else if(operacao==='Levantamento')prefixo="Pedido de Levantamento";else if(operacao==='Vistoria Técnica')prefixo="Pedido de Vistoria Técnica";else if(isPD)prefixo=respPunho==='comercial'?"Requisição Punho Perfect Draft":"Instalação Punho Perfect Draft";
 
   const tituloEmail=`${prefixo} - ${estabelecimento} (${departamento}) - ${codCliente}`;
-  const divisor="━━━━━━━━━━━━━━━━━━━━━━━━━\n";
+  const divisor="━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n";
 
   let linhasDatas="";
   if(operacao==='Nova instalação')linhasDatas=`• DATA DA INSTALAÇÃO: ${dpVal}\n`;
