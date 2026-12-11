@@ -111,6 +111,21 @@ textarea{min-height:100px;resize:vertical}input:focus,select:focus,textarea:focu
 .modal-zoom img{max-width:90%;max-height:85vh;object-fit:contain;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.5)}
 .modal-close{position:absolute;top:20px;right:25px;color:white;font-size:32px;font-weight:400;cursor:pointer;user-select:none}
 
+/* Modal de Confirmação do Nome do Estabelecimento */
+.modal-alerta-overlay{display:none;position:fixed;inset:0;background:rgba(16,27,39,0.72);backdrop-filter:blur(3px);z-index:10000;align-items:center;justify-content:center;padding:20px}
+.modal-alerta-card{background:#fff;border-radius:18px;max-width:480px;width:100%;padding:26px;box-shadow:0 20px 50px rgba(0,0,0,0.28);border-top:5px solid var(--gold);animation:popIn .18s ease-out}
+@keyframes popIn{from{transform:scale(.95);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-alerta-card h3{margin:0 0 8px;font-family:var(--font-display);font-size:19px;color:var(--navy);display:flex;align-items:center;gap:8px}
+.modal-alerta-card p{margin:0 0 14px;font-size:13.5px;color:var(--muted);line-height:1.5}
+.modal-alerta-destaque{background:#fff8eb;border:1px solid #f0d7a7;border-radius:10px;padding:11px 13px;font-size:13px;color:var(--ink);margin-bottom:14px;line-height:1.45}
+.modal-alerta-actions{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.btn-modal-primary{background:var(--gold);color:#fff;border:0;border-radius:980px;padding:12px 16px;font-size:14px;font-weight:600;cursor:pointer}
+.btn-modal-primary:hover{filter:brightness(.95)}
+.btn-modal-secondary{background:#f2f4f7;color:var(--navy);border:1px solid #d9dfe6;border-radius:980px;padding:10px 16px;font-size:13px;font-weight:500;cursor:pointer}
+.btn-modal-secondary:hover{background:#e7ebf0}
+
+.aviso-inline-estab{display:none;background:#fff8eb;border:1px solid var(--gold);color:#7a561d;border-radius:8px;padding:9px 12px;font-size:12px;line-height:1.45;margin-top:2px}
+
 .side{position:sticky;top:20px;align-self:start}
 .summary{background:var(--navy);color:white;border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,0.1)}
 .summary h3{font-family:var(--font-display);margin:0 0 12px;font-size:20px;color:#fff;border-bottom:1px solid rgba(255,255,255,0.15);padding-bottom:10px;display:flex;align-items:center;gap:8px;font-weight:600;letter-spacing:-0.015em}
@@ -209,13 +224,14 @@ input.invalid, select.invalid{border-color:#d9534f !important}
 
 <!-- OBRIGATÓRIOS -->
 <div class="field full">
-  <label>🏢 Nome do Estabelecimento *</label>
-  <input required name="estabelecimento" id="input-estabelecimento" placeholder="Preenchido automaticamente ou digitar nome" autocomplete="off" oninput="atualizarResumoLateral()">
+  <label>🏢 Nome do Estabelecimento (Nome Comercial do Café / Restaurante) *</label>
+  <input required name="estabelecimento" id="input-estabelecimento" placeholder="Ex: Café Central, Restaurante O Miradouro (NÃO colocar a rua aqui)" autocomplete="off" oninput="verificarAvisoInlineEstabelecimento(); atualizarResumoLateral();">
+  <div id="aviso-inline-estab" class="aviso-inline-estab"></div>
 </div>
 
 <div class="field full">
   <label>Morada de Instalação *</label>
-  <input required name="morada" id="input-morada" placeholder="Preenchido automaticamente ou digitar morada" oninput="atualizarResumoLateral()">
+  <input required name="morada" id="input-morada" placeholder="Preenchido automaticamente ou digitar morada" oninput="verificarAvisoInlineEstabelecimento(); atualizarResumoLateral();">
 </div>
 
 <div class="field">
@@ -683,8 +699,77 @@ input.invalid, select.invalid{border-color:#d9534f !important}
   <img id="img-zoom" src="" alt="Zoom Equipamento">
 </div>
 
+<!-- JANELA DE CONFIRMAÇÃO DO NOME DO ESTABELECIMENTO -->
+<div class="modal-alerta-overlay" id="modal-confirmar-estab">
+  <div class="modal-alerta-card">
+    <h3>⚠️ Confirme o Nome do Estabelecimento</h3>
+    <p>O texto introduzido no campo <strong>Nome do Estabelecimento</strong> parece ser uma morada ou via pública em vez do nome comercial do espaço.</p>
+    <div class="modal-alerta-destaque" id="modal-estab-detalhe"></div>
+    <div class="field">
+      <label style="color:var(--navy); font-weight:600;">Corrigir Nome do Estabelecimento (ex: Café Central, Tasca do Zé):</label>
+      <input type="text" id="modal-input-novo-estab" placeholder="Escreva aqui o nome comercial do espaço...">
+    </div>
+    <div class="modal-alerta-actions">
+      <button type="button" class="btn-modal-primary" id="btn-modal-estab-corrigir">Atualizar Nome e Submeter Pedido</button>
+      <button type="button" class="btn-modal-secondary" id="btn-modal-estab-manter">O estabelecimento chama-se mesmo assim, avançar</button>
+    </div>
+  </div>
+</div>
+
 <script>
 let refItemCounter = 1;
+let ignorarValidacaoEstabUmaVez = false;
+
+function normalizarTextoComparacao(str) {
+  return (str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function pareceSerMorada(texto, moradaAtual) {
+  const norm = normalizarTextoComparacao(texto);
+  if (!norm) return false;
+
+  // Prefixos típicos de vias públicas, estradas e moradas em Portugal
+  const regexVia = /^(rua|r|avenida|av|estrada|estr|estrada municipal|em|estrada nacional|en|ic|ip|travessa|tv|largo|lg|praceta|pct|praca|pr|alameda|alam|calcada|cc|beco|lote|loteamento|urbanizacao|urb|zona industrial|zi|parque industrial|quinta|qta|herdade|monte|lugar|sitio|aldeia|bairro|br|rotunda|via|caminho|cm|azinhaga|beco)\b/;
+  if (regexVia.test(norm)) return true;
+
+  // Código postal dentro do nome (ex: 2100-651)
+  if (/\b\d{4}\s*-\s*\d{3}\b/.test(texto)) return true;
+
+  // Igual ou quase idêntico ao campo Morada (ignorando o código postal)
+  if (moradaAtual) {
+    const normMorada = normalizarTextoComparacao(moradaAtual.replace(/\b\d{4}\s*-\s*\d{3}\b/g, ''));
+    if (normMorada.length >= 6) {
+      if (norm === normMorada || normMorada.startsWith(norm) || norm.startsWith(normMorada)) {
+        return true;
+      }
+    }
+  }
+
+  return false;
+}
+
+function verificarAvisoInlineEstabelecimento() {
+  const inputEstab = document.getElementById('input-estabelecimento');
+  const inputMor = document.getElementById('input-morada');
+  const aviso = document.getElementById('aviso-inline-estab');
+  if (!inputEstab || !aviso) return;
+
+  const valEstab = inputEstab.value.trim();
+  const valMor = inputMor ? inputMor.value.trim() : '';
+
+  if (valEstab && pareceSerMorada(valEstab, valMor)) {
+    aviso.innerHTML = '⚠️ <strong>Atenção:</strong> Parece que colocou a morada neste campo. Indique apenas o <strong>nome comercial do espaço</strong> (ex: <em>Café Central</em>, <em>Restaurante O Miradouro</em>).';
+    aviso.style.display = 'block';
+  } else {
+    aviso.style.display = 'none';
+  }
+}
 
 function formatarCodigoPostal(valor) {
   const digitos = (valor || '').replace(/\D/g, '').substring(0, 7);
@@ -721,6 +806,9 @@ function aplicarCapitalizacao(el, modo) {
     if (novo !== antigo) {
       this.value = novo;
       this.setSelectionRange(start, end);
+    }
+    if (this.id === 'input-estabelecimento' || this.id === 'input-morada') {
+      verificarAvisoInlineEstabelecimento();
     }
     atualizarResumoLateral();
   });
@@ -1167,7 +1255,6 @@ function atualizarSelecaoCervejas() {
     colKioto3.style.display = (qtd >= 3 || leffeAmbasAtivo) ? 'flex' : 'none';
   }
 
-  // Desmarcar automaticamente colunas que ficaram ocultas
   document.querySelectorAll('.item-coluna').forEach(colLabel => {
     if (colLabel.style.display === 'none') {
       const cb = colLabel.querySelector('input[name="coluna_selecionada"]');
@@ -1366,7 +1453,6 @@ function fecharZoom() {
   const inputRespLocal = document.getElementById('input-resp-local');
   const inputRespComercial = document.getElementById('input-resp-comercial');
 
-  // Regras de capitalização para todos os inputs e textareas de texto
   aplicarCapitalizacao(inputDepartamento, 'tudo');
   aplicarCapitalizacao(inputProcessoSGC, 'tudo');
   aplicarCapitalizacao(inputPesquisaMaps, 'frase');
@@ -1382,7 +1468,6 @@ function fecharZoom() {
 
   function preencherMoradaAutomaticamente(nome, morada, cp, localidade, rawName) {
     inputPesquisaMaps.value = capitalizarPrimeiraLetra(rawName);
-    inputEstabelecimento.value = capitalizarPalavras(nome);
     inputMorada.value = capitalizarPalavras(morada);
     inputCP.value = formatarCodigoPostal(cp);
     const avisoCP = document.getElementById('aviso-cp');
@@ -1391,6 +1476,20 @@ function fecharZoom() {
       inputCP.classList.remove('invalid');
     }
     inputLocalidade.value = capitalizarPalavras(localidade);
+
+    const avisoInline = document.getElementById('aviso-inline-estab');
+    if (pareceSerMorada(nome, morada)) {
+      inputEstabelecimento.value = '';
+      if (avisoInline) {
+        avisoInline.innerHTML = '📍 <strong>Morada preenchida!</strong> Escreva agora acima o <strong>Nome Comercial do Estabelecimento</strong> (ex: <em>Café Central</em>, <em>Restaurante X</em>).';
+        avisoInline.style.display = 'block';
+      }
+      setTimeout(() => inputEstabelecimento.focus(), 100);
+    } else {
+      inputEstabelecimento.value = capitalizarPalavras(nome);
+      if (avisoInline) avisoInline.style.display = 'none';
+    }
+
     sugestoesBox.innerHTML = '';
     mapaFrame.src = `https://maps.google.com/maps?q=${encodeURIComponent(rawName + ', Portugal')}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
     mapContainer.style.borderColor = '#b78a45';
@@ -1733,6 +1832,32 @@ document.addEventListener('DOMContentLoaded', function() {
   atualizarResumoLateral();
 });
 
+// Eventos da Modal de Confirmação do Estabelecimento
+const modalConfirmarEstab = document.getElementById('modal-confirmar-estab');
+const modalInputNovoEstab = document.getElementById('modal-input-novo-estab');
+aplicarCapitalizacao(modalInputNovoEstab, 'palavras');
+
+document.getElementById('btn-modal-estab-corrigir').addEventListener('click', function() {
+  const novoNome = modalInputNovoEstab.value.trim();
+  if (!novoNome) {
+    alert('⚠️ Escreva o nome comercial do estabelecimento antes de continuar.');
+    modalInputNovoEstab.focus();
+    return;
+  }
+  const inputEstab = document.getElementById('input-estabelecimento');
+  inputEstab.value = capitalizarPalavras(novoNome);
+  verificarAvisoInlineEstabelecimento();
+  atualizarResumoLateral();
+  modalConfirmarEstab.style.display = 'none';
+  document.getElementById('btnSubmeterPedido').click();
+});
+
+document.getElementById('btn-modal-estab-manter').addEventListener('click', function() {
+  modalConfirmarEstab.style.display = 'none';
+  ignorarValidacaoEstabUmaVez = true;
+  document.getElementById('btnSubmeterPedido').click();
+});
+
 document.getElementById('btnSubmeterPedido').addEventListener('click', function () {
   const form = document.getElementById('pedido');
   const operacao = document.getElementById('select-operacao').value;
@@ -1756,6 +1881,22 @@ document.getElementById('btnSubmeterPedido').addEventListener('click', function 
   if (!form.reportValidity()) {
     return; 
   }
+
+  const inputEstabVal = document.getElementById('input-estabelecimento').value.trim();
+  const inputMoradaVal = document.getElementById('input-morada').value.trim();
+
+  if (!ignorarValidacaoEstabUmaVez && pareceSerMorada(inputEstabVal, inputMoradaVal)) {
+    const detalheBox = document.getElementById('modal-estab-detalhe');
+    detalheBox.innerHTML = `
+      <div><strong>Estabelecimento indicado:</strong> ${inputEstabVal}</div>
+      <div style="margin-top:4px; font-size:12px; color:var(--muted);"><strong>Morada indicada:</strong> ${inputMoradaVal || 'N/D'}</div>
+    `;
+    modalInputNovoEstab.value = '';
+    modalConfirmarEstab.style.display = 'flex';
+    setTimeout(() => modalInputNovoEstab.focus(), 80);
+    return;
+  }
+  ignorarValidacaoEstabUmaVez = false;
 
   const inputCPVal = document.getElementById('input-cp');
   if (inputCPVal && !/^\d{4}-\d{3}$/.test(inputCPVal.value.trim())) {
