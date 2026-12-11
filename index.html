@@ -9,14 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#101b27;
-  --gold:#b78a45;
-  --ink:#1d1d1f;
-  --muted:#6e6e73;
-  --line:#e5e8ec;
-  --soft:#f5f5f7;
-  --font-display:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
-  --font-text:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --navy:#101b27;--gold:#b78a45;--ink:#1d1d1f;--muted:#6e6e73;--line:#e5e8ec;--soft:#f5f5f7;
+  --font-display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Helvetica Neue",Arial,sans-serif;
+  --font-text:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:var(--font-text);color:var(--ink);background:var(--soft);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:-0.01em}
@@ -37,35 +32,9 @@ label{font-size:13px;font-weight:500;letter-spacing:-0.01em}
 input,select,textarea,button{font-family:var(--font-text);letter-spacing:-0.01em}
 input,select,textarea{font-size:15px;border:1px solid #d9dfe6;border-radius:10px;padding:12px;background:#fff;color:var(--ink);width:100%}
 textarea{min-height:110px;resize:vertical}input:focus,select:focus,textarea:focus{outline:3px solid rgba(183,138,69,.2);border-color:var(--gold)}
-
-#sugestoesEspacos {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: white;
-    border: 1px solid #d9dfe6;
-    border-top: none;
-    z-index: 1000;
-    max-height: 260px;
-    overflow-y: auto;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-    border-radius: 0 0 10px 10px;
-}
-.sugestao-item {
-    padding: 12px 14px;
-    cursor: pointer;
-    border-bottom: 1px solid #f0f0f0;
-    font-size: 13px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-.sugestao-item:hover {
-    background-color: #f8f9fa;
-    color: var(--gold);
-}
-
+#sugestoesEspacos{position:absolute;top:100%;left:0;right:0;background:white;border:1px solid #d9dfe6;border-top:none;z-index:1000;max-height:260px;overflow-y:auto;box-shadow:0 8px 24px rgba(0,0,0,0.12);border-radius:0 0 10px 10px}
+.sugestao-item{padding:12px 14px;cursor:pointer;border-bottom:1px solid #f0f0f0;font-size:13px;display:flex;align-items:center;gap:8px}
+.sugestao-item:hover{background-color:#f8f9fa;color:var(--gold)}
 .cards{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
 .choice{position:relative;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:white;cursor:pointer;padding-bottom:12px;display:flex;flex-direction:column;transition:all 0.2s ease}
 .choice input[type="checkbox"]{position:absolute;top:10px;right:10px;accent-color:var(--gold);width:18px;height:18px;z-index:2}
@@ -76,25 +45,21 @@ textarea{min-height:110px;resize:vertical}input:focus,select:focus,textarea:focu
 .choice .title-choice{padding:8px 8px 2px;font-size:13px;font-weight:600;text-align:center;letter-spacing:-0.01em}
 .choice .subtitle-choice{font-size:11px;font-weight:600;color:var(--gold);text-align:center;margin-top:1px}
 .choice .subchoice-wrap{padding:0 8px;margin-top:6px}
-.choice .subchoice-wrap select, .choice .subchoice-wrap input{padding:5px 6px;font-size:12px;border-radius:6px;border:1px solid #d9dfe6;background:#fffdfa}
+.choice .subchoice-wrap select,.choice .subchoice-wrap input{padding:5px 6px;font-size:12px;border-radius:6px;border:1px solid #d9dfe6;background:#fffdfa}
 .choice .fixacao-wrap{padding:0 10px;margin-top:auto}
 .choice select{padding:5px 8px;font-size:12px;border-radius:6px}
 .choice:has(input:checked){border:2px solid var(--gold);box-shadow:0 0 0 3px rgba(183,138,69,.15);background:#fffdf9}
-
 .badge-stock{display:block;font-size:11px;color:#d9534f;font-weight:600;text-align:center;margin-top:4px}
-
 .refrigerador-item-box{background:#fdfdfd;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;position:relative}
 .btn-remove-ref{position:absolute;top:10px;right:10px;background:#dc3545;color:white;border:0;border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer;font-weight:600}
 .btn-add-ref{background:#f8f9fa;border:2px dashed var(--gold);color:var(--navy);font-weight:600;padding:10px;border-radius:10px;cursor:pointer;width:100%;margin-top:6px;transition:all 0.2s}
 .btn-add-ref:hover{background:#fffdf9}
-
-.resumo-flow{display:grid;grid-template-columns:repeat(auto-fit, minmax(175px, 1fr));gap:14px;margin-top:16px;align-items:stretch}
+.resumo-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin-top:16px;align-items:stretch}
 .resumo-card-box{border:2px solid var(--line);border-radius:16px;background:#fff;padding:16px 14px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;position:relative;box-shadow:0 4px 14px rgba(0,0,0,0.03);min-height:225px}
 .resumo-card-box .tag-step{font-size:10px;text-transform:uppercase;font-weight:600;letter-spacing:0.05em;color:var(--gold);margin-bottom:8px}
 .resumo-card-box .img-thumb{width:100%;max-width:155px;height:135px;object-fit:contain;margin:4px auto 10px;display:block}
 .resumo-card-box .desc-label{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
 .resumo-card-box .badge-qtd{background:var(--navy);color:white;font-size:12px;font-weight:600;padding:4px 12px;border-radius:999px;margin-top:6px;display:inline-block}
-
 .barril-container{display:flex;flex-direction:column;align-items:center;justify-content:space-between;width:100%;flex:1;position:relative;padding-top:4px}
 .barril-logos-wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:auto 0 6px;width:100%;min-height:60px}
 .barril-logos-wrap img{height:54px;max-width:120px;object-fit:contain;display:block}
@@ -103,13 +68,10 @@ textarea{min-height:110px;resize:vertical}input:focus,select:focus,textarea:focu
 .barril-cervejas-nomes{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:10px;line-height:1.25}
 .barril-footer-wrap{display:flex;flex-direction:column;align-items:center;padding-top:8px;border-top:1px dashed var(--line);width:100%}
 .barril-img-main{width:54px;height:48px;object-fit:contain;margin-bottom:3px;display:block;opacity:0.9}
-
 #seccao-colunas{display:none;margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}
-
 .modal-zoom{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:9999;align-items:center;justify-content:center;padding:20px}
 .modal-zoom img{max-width:90%;max-height:85%;object-fit:contain;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.5)}
 .modal-close{position:absolute;top:20px;right:30px;color:white;font-size:36px;font-weight:400;cursor:pointer;user-select:none}
-
 .modal-alerta-overlay{display:none;position:fixed;inset:0;background:rgba(16,27,39,0.72);backdrop-filter:blur(3px);z-index:10000;align-items:center;justify-content:center;padding:18px}
 .modal-alerta-card{background:#fff;border-radius:18px;max-width:480px;width:100%;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,0.28);border-top:5px solid var(--gold);animation:popIn .18s ease-out}
 @keyframes popIn{from{transform:scale(.95);opacity:0}to{transform:scale(1);opacity:1}}
@@ -121,9 +83,7 @@ textarea{min-height:110px;resize:vertical}input:focus,select:focus,textarea:focu
 .btn-modal-primary:hover{filter:brightness(.95)}
 .btn-modal-secondary{background:#f2f4f7;color:var(--navy);border:1px solid #d9dfe6;border-radius:980px;padding:10px 16px;font-size:13px;font-weight:500;cursor:pointer}
 .btn-modal-secondary:hover{background:#e7ebf0}
-
 .aviso-inline-estab{display:none;background:#fff8eb;border:1px solid var(--gold);color:#7a561d;border-radius:8px;padding:9px 12px;font-size:12px;line-height:1.4;margin-top:2px}
-
 .side{position:sticky;top:20px;align-self:start}
 .summary{background:var(--navy);color:white;border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,0.1)}
 .summary h3{font-family:var(--font-display);margin:0 0 12px;font-size:21px;color:#fff;border-bottom:1px solid rgba(255,255,255,0.15);padding-bottom:10px;display:flex;align-items:center;gap:8px;font-weight:600;letter-spacing:-0.015em}
@@ -136,15 +96,13 @@ textarea{min-height:110px;resize:vertical}input:focus,select:focus,textarea:focu
 .button{font-family:var(--font-display);border:0;background:var(--gold);color:white;padding:15px 20px;border-radius:980px;font-weight:500;font-size:16px;cursor:pointer;width:100%;margin-top:18px;letter-spacing:-0.01em;transition:filter .2s}.button:hover{filter:brightness(.95)}
 .small{font-size:12px;color:var(--muted);line-height:1.5}.footer{background:var(--navy);color:#dbe3eb;padding:28px 22px;text-align:center;font-size:13px}
 .error-msg{color:#d9534f;display:none;font-size:12px;font-weight:500;margin-top:2px}
-input.invalid, select.invalid{border-color:#d9534f !important}
-
+input.invalid,select.invalid{border-color:#d9534f !important}
 .confirm-box{background:#f8f9fa;border:1px solid #d9dfe6;border-radius:10px;padding:12px;margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .confirm-box p{margin:0;font-size:13px;font-weight:500}
 .btn-confirm-group{display:flex;gap:8px}
 .btn-confirm{border:0;padding:7px 14px;border-radius:980px;font-size:12px;font-weight:500;cursor:pointer}
 .btn-yes{background:#28a745;color:white}
 .btn-no{background:#dc3545;color:white}
-
 @media(max-width:980px){.cards{grid-template-columns:repeat(3,1fr)}.resumo-flow{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.side{position:static}.grid{grid-template-columns:1fr}.hero{padding:36px 20px 32px}.cards{grid-template-columns:repeat(2,1fr)}.resumo-flow{grid-template-columns:1fr}}
 </style>
@@ -171,41 +129,26 @@ input.invalid, select.invalid{border-color:#d9534f !important}
   <label>Departamento de Fornecimento *</label>
   <input required name="departamento" id="input-departamento" style="text-transform:uppercase" placeholder="EX: MRSE" oninput="atualizarResumoLateral()">
 </div>
-
-<!-- PROCESSO SGC (NÃO OBRIGATÓRIO) -->
 <div class="field full">
   <label>Processo SGC</label>
   <input name="processo_sgc" id="input-processo-sgc" style="text-transform:uppercase;" placeholder="Ex: GN01_003945/2025_AFS">
-  <div style="background: #fff3cd; color: #856404; padding: 12px; border-radius: 8px; font-size: 12px; margin-top: 6px; border: 1px solid #ffeeba; line-height: 1.45;">
+  <div style="background:#fff3cd;color:#856404;padding:12px;border-radius:8px;font-size:12px;margin-top:6px;border:1px solid #ffeeba;line-height:1.45;">
     <strong>⚠️ Aviso de Anexo:</strong> Caso este pedido inclua um anexo SGC (PDF ou Imagem), e para garantir que a informação fica sempre acessível, sugiro que os ficheiros sejam colocados em anexo no e-mail de confirmação do negócio.
   </div>
 </div>
-
-<!-- BARRA DE PESQUISA (NÃO OBRIGATÓRIO SUBMETER AQUI) -->
-<div class="field full" style="position: relative; margin-top: 6px;">
-  <label style="color: var(--gold); font-size: 14px;">🔍 Pesquisar Estabelecimento / Local</label>
-  <div style="display: flex; gap: 8px;">
-    <input type="text" id="input-pesquisa-maps" placeholder="Ex: Restaurante Tasca da Avenida, Setúbal..." autocomplete="off" style="border: 2px solid var(--gold); background: #fffdf9; font-weight: 400;">
-    <button type="button" id="btn-executar-pesquisa" style="background: var(--gold); color: white; border: 0; border-radius: 980px; padding: 0 22px; font-weight: 500; cursor: pointer; white-space: nowrap; font-size: 14px;">Pesquisar</button>
+<div class="field full" style="position:relative;margin-top:6px;">
+  <label style="color:var(--gold);font-size:14px;">🔍 Pesquisar Estabelecimento / Local</label>
+  <div style="display:flex;gap:8px;">
+    <input type="text" id="input-pesquisa-maps" placeholder="Ex: Restaurante Tasca da Avenida, Setúbal..." autocomplete="off" style="border:2px solid var(--gold);background:#fffdf9;font-weight:400;">
+    <button type="button" id="btn-executar-pesquisa" style="background:var(--gold);color:white;border:0;border-radius:980px;padding:0 22px;font-weight:500;cursor:pointer;white-space:nowrap;font-size:14px;">Pesquisar</button>
   </div>
   <div id="sugestoesEspacos"></div>
-  <small style="color: var(--muted); font-size: 11px;">Escreva o nome do espaço ou rua e clique em <strong>Pesquisar</strong>. Selecione o resultado para preencher a morada automaticamente.</small>
+  <small style="color:var(--muted);font-size:11px;">Escreva o nome do espaço ou rua e clique em <strong>Pesquisar</strong>. Selecione o resultado para preencher a morada automaticamente.</small>
 </div>
-
-<!-- Mapa Dinâmico & Confirmação -->
-<div class="field full map-field" style="margin-top: 10px; margin-bottom: 12px;">
-  <div id="map-container" style="width: 100%; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.12); border: 1px solid #ccc;">
-    <iframe 
-      id="mapa-frame"
-      src="https://maps.google.com/maps?q=Portugal&t=&z=7&ie=UTF8&iwloc=&output=embed" 
-      width="100%" 
-      height="260" 
-      style="border:0; display: block;" 
-      allowfullscreen="" 
-      loading="lazy">
-    </iframe>
+<div class="field full map-field" style="margin-top:10px;margin-bottom:12px;">
+  <div id="map-container" style="width:100%;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.12);border:1px solid #ccc;">
+    <iframe id="mapa-frame" src="https://maps.google.com/maps?q=Portugal&t=&z=7&ie=UTF8&iwloc=&output=embed" width="100%" height="260" style="border:0;display:block;" allowfullscreen="" loading="lazy"></iframe>
   </div>
-
   <div class="confirm-box" id="caixa-confirmacao">
     <p id="texto-confirmacao">📍 Confirme o local selecionado no mapa:</p>
     <div class="btn-confirm-group">
@@ -214,55 +157,43 @@ input.invalid, select.invalid{border-color:#d9534f !important}
     </div>
   </div>
 </div>
-
-<!-- Link do Google Maps Opcional (NÃO OBRIGATÓRIO) -->
-<div class="field full" style="background: #fffdf9; border: 1px dashed var(--gold); padding: 12px; border-radius: 10px;">
-  <label style="color: var(--gold);">🔗 Link de Partilha do Google Maps (Opcional)</label>
-  <input type="url" id="input-link-maps" placeholder="Ex: https://share.google/... ou https://maps.app.goo.gl/..." style="margin-top:6px; border-color: var(--gold);">
+<div class="field full" style="background:#fffdf9;border:1px dashed var(--gold);padding:12px;border-radius:10px;">
+  <label style="color:var(--gold);">🔗 Link de Partilha do Google Maps (Opcional)</label>
+  <input type="url" id="input-link-maps" placeholder="Ex: https://share.google/... ou https://maps.app.goo.gl/..." style="margin-top:6px;border-color:var(--gold);">
 </div>
-
-<!-- OBRIGATÓRIOS -->
 <div class="field full">
   <label>🏢 Nome do Estabelecimento (Nome Comercial do Café / Restaurante) *</label>
-  <input required name="estabelecimento" id="input-estabelecimento" placeholder="Ex: Café Central, Restaurante O Miradouro" autocomplete="off" oninput="verificarAvisoInlineEstabelecimento(); atualizarResumoLateral();">
+  <input required name="estabelecimento" id="input-estabelecimento" placeholder="Ex: Café Central, Restaurante O Miradouro" autocomplete="off" oninput="verificarAvisoInlineEstabelecimento();atualizarResumoLateral();">
   <div id="aviso-inline-estab" class="aviso-inline-estab"></div>
 </div>
-
 <div class="field full">
   <label>Morada de Instalação *</label>
-  <input required name="morada" id="input-morada" placeholder="Preenchido automaticamente ou digitar morada" oninput="verificarAvisoInlineEstabelecimento(); atualizarResumoLateral();">
+  <input required name="morada" id="input-morada" placeholder="Preenchido automaticamente ou digitar morada" oninput="verificarAvisoInlineEstabelecimento();atualizarResumoLateral();">
 </div>
-
 <div class="field">
   <label>📮 Código Postal *</label>
   <input required name="codigo_postal" id="input-cp" placeholder="Ex: 4578-456" maxlength="8" inputmode="numeric">
   <small id="aviso-cp" class="error-msg">⚠️ Formato inválido (ex: 4578-456)</small>
 </div>
-
 <div class="field">
   <label>🌍 Localidade *</label>
   <input required name="localidade" id="input-localidade" placeholder="Preenchido automaticamente ou digitar localidade" oninput="atualizarResumoLateral()">
 </div>
-
 <div class="field"><label>Responsável no Local *</label><input required name="responsavel_local" id="input-resp-local" placeholder="Nome do responsável" oninput="atualizarResumoLateral()"></div>
 <div class="field">
   <label>Contacto (Telemóvel) *</label>
   <input required name="contacto" id="input-contacto" type="tel" inputmode="numeric" placeholder="Ex: 912345678" maxlength="9" oninput="atualizarResumoLateral()">
   <small id="aviso-contacto" class="error-msg">⚠️ Introduza exatamente 9 dígitos!</small>
 </div>
-
 <div class="field"><label>Responsável Comercial *</label><input required name="comercial" id="input-resp-comercial" placeholder="Nome do comercial" oninput="atualizarResumoLateral()"></div>
 <div class="field">
   <label>Telemóvel do Comercial *</label>
   <input required name="telemovel_comercial" id="input-tel-comercial" type="tel" inputmode="numeric" placeholder="Ex: 912345678" maxlength="9" oninput="atualizarResumoLateral()">
   <small id="aviso-tel-comercial" class="error-msg">⚠️ Introduza exatamente 9 dígitos!</small>
 </div>
-
-<!-- OBSERVAÇÕES NÃO OBRIGATÓRIAS -->
 <div class="field full"><label>Observações</label><textarea name="observacoes" placeholder="Observações adicionais (opcional)..."></textarea></div>
 </div></div>
 
-<!-- 2. Tipo de Pedido (OBRIGATÓRIO) -->
 <div class="panel"><h2>2. Tipo de Pedido</h2><p class="sub">Selecione a operação pretendida.</p>
 <div class="grid">
 <div class="field">
@@ -276,11 +207,9 @@ input.invalid, select.invalid{border-color:#d9534f !important}
     <option value="Instalação Punho Perfect Draft">Instalação Punho Perfect Draft</option>
   </select>
 </div>
-
-<div class="field full" id="nota-vistoria-tecnica" style="display:none; background:#fffdf9; border:1px solid var(--gold); padding:13px 15px; border-radius:10px; color:var(--ink); font-size:13px; line-height:1.5;">
+<div class="field full" id="nota-vistoria-tecnica" style="display:none;background:#fffdf9;border:1px solid var(--gold);padding:13px 15px;border-radius:10px;color:var(--ink);font-size:13px;line-height:1.5;">
   <strong style="color:var(--gold);">📋 Nota de Agendamento:</strong> O técnico entrará em contacto diretamente com o cliente para agendar a vistoria técnica e a posterior instalação.
 </div>
-
 <div class="field" id="field-data-pretendida">
   <label id="label-data-pretendida">Data Pretendida</label>
   <input type="date" name="data_pretendida" id="input-data-pretendida" onchange="atualizarResumoLateral()">
@@ -289,15 +218,13 @@ input.invalid, select.invalid{border-color:#d9534f !important}
   <label id="label-data-levantamento">Data de Levantamento *</label>
   <input type="date" name="data_levantamento" id="input-data-levantamento" onchange="atualizarResumoLateral()">
 </div>
-<div class="field full" style="margin-top: 6px;">
+<div class="field full" style="margin-top:6px;">
   <label>Observações (Tipo de Pedido)</label>
   <textarea name="obs_tipo_pedido" placeholder="Notas específicas sobre datas ou tipo de operação..."></textarea>
 </div>
 </div></div>
 
-<!-- 3. Cerveja e Colunas / Punhos -->
 <div class="panel" id="painel-cerveja-colunas"><h2 id="titulo-painel-3">3. Cerveja e Colunas</h2><p class="sub" id="sub-painel-3">Selecione uma ou mais marcas de cerveja para consultar e selecionar as colunas pretendidas.</p>
-
 <label id="label-marcas-painel-3">Selecione as Marcas de Cerveja Pretendidas *</label>
 <div class="cards" id="cards-marcas-cerveja" style="margin:12px 0 18px">
   <label class="choice">
@@ -305,41 +232,37 @@ input.invalid, select.invalid{border-color:#d9534f !important}
     <div class="img-wrapper"><img src="logobud.png" alt="Budweiser"></div>
     <div class="title-choice">Budweiser</div>
     <div class="subchoice-wrap pd-qtd-wrap" style="display:none;" onclick="event.stopPropagation()">
-      <label style="font-size:10px; color:var(--gold); display:block; margin-bottom:2px; text-align:center;">Qtd. Punhos *</label>
-      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Budweiser" oninput="atualizarResumoLateral()" style="text-align:center; font-weight:600;">
+      <label style="font-size:10px;color:var(--gold);display:block;margin-bottom:2px;text-align:center;">Qtd. Punhos *</label>
+      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Budweiser" oninput="atualizarResumoLateral()" style="text-align:center;font-weight:600;">
     </div>
   </label>
-
   <label class="choice">
     <input type="checkbox" name="marca" value="Stella Artois" class="chk-cerveja" data-logo="logostella.png" onchange="atualizarSelecaoCervejas()">
     <div class="img-wrapper"><img src="logostella.png" alt="Stella Artois"></div>
     <div class="title-choice">Stella Artois</div>
     <div class="subchoice-wrap pd-qtd-wrap" style="display:none;" onclick="event.stopPropagation()">
-      <label style="font-size:10px; color:var(--gold); display:block; margin-bottom:2px; text-align:center;">Qtd. Punhos *</label>
-      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Stella Artois" oninput="atualizarResumoLateral()" style="text-align:center; font-weight:600;">
+      <label style="font-size:10px;color:var(--gold);display:block;margin-bottom:2px;text-align:center;">Qtd. Punhos *</label>
+      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Stella Artois" oninput="atualizarResumoLateral()" style="text-align:center;font-weight:600;">
     </div>
   </label>
-
   <label class="choice">
     <input type="checkbox" name="marca" value="Franziskaner" class="chk-cerveja" data-logo="logofranziskaner.png" onchange="atualizarSelecaoCervejas()">
     <div class="img-wrapper"><img src="logofranziskaner.png" alt="Franziskaner"></div>
     <div class="title-choice">Franziskaner</div>
     <div class="subchoice-wrap pd-qtd-wrap" style="display:none;" onclick="event.stopPropagation()">
-      <label style="font-size:10px; color:var(--gold); display:block; margin-bottom:2px; text-align:center;">Qtd. Punhos *</label>
-      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Franziskaner" oninput="atualizarResumoLateral()" style="text-align:center; font-weight:600;">
+      <label style="font-size:10px;color:var(--gold);display:block;margin-bottom:2px;text-align:center;">Qtd. Punhos *</label>
+      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Franziskaner" oninput="atualizarResumoLateral()" style="text-align:center;font-weight:600;">
     </div>
   </label>
-
   <label class="choice">
     <input type="checkbox" name="marca" value="Beck's" class="chk-cerveja" data-logo="logobecks.png" onchange="atualizarSelecaoCervejas()">
     <div class="img-wrapper"><img src="logobecks.png" alt="Beck's"></div>
     <div class="title-choice">Beck's</div>
     <div class="subchoice-wrap pd-qtd-wrap" style="display:none;" onclick="event.stopPropagation()">
-      <label style="font-size:10px; color:var(--gold); display:block; margin-bottom:2px; text-align:center;">Qtd. Punhos *</label>
-      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Beck's" oninput="atualizarResumoLateral()" style="text-align:center; font-weight:600;">
+      <label style="font-size:10px;color:var(--gold);display:block;margin-bottom:2px;text-align:center;">Qtd. Punhos *</label>
+      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Beck's" oninput="atualizarResumoLateral()" style="text-align:center;font-weight:600;">
     </div>
   </label>
-
   <label class="choice" id="card-cerveja-leffe">
     <input type="checkbox" name="marca" value="Leffe" id="chk-leffe" class="chk-cerveja" data-logo="image3.png" onchange="atualizarSelecaoCervejas()">
     <div class="img-wrapper"><img src="image3.png" alt="Leffe"></div>
@@ -354,22 +277,20 @@ input.invalid, select.invalid{border-color:#d9534f !important}
       </select>
     </div>
     <div class="subchoice-wrap pd-qtd-wrap" style="display:none;" onclick="event.stopPropagation()">
-      <label style="font-size:10px; color:var(--gold); display:block; margin-bottom:2px; text-align:center;">Qtd. Punhos *</label>
-      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Leffe (Brune)" oninput="atualizarResumoLateral()" style="text-align:center; font-weight:600;">
+      <label style="font-size:10px;color:var(--gold);display:block;margin-bottom:2px;text-align:center;">Qtd. Punhos *</label>
+      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Leffe (Brune)" oninput="atualizarResumoLateral()" style="text-align:center;font-weight:600;">
     </div>
   </label>
-
   <label class="choice" id="card-cerveja-leffe-blonde" style="display:none;">
     <input type="checkbox" name="marca" value="Leffe (Blonde)" id="chk-leffe-blonde" class="chk-cerveja" data-logo="image3.png" onchange="atualizarSelecaoCervejas()">
     <div class="img-wrapper"><img src="image3.png" alt="Leffe Blonde"></div>
     <div class="title-choice">Leffe</div>
     <div class="subtitle-choice">Blonde</div>
     <div class="subchoice-wrap pd-qtd-wrap" style="display:none;" onclick="event.stopPropagation()">
-      <label style="font-size:10px; color:var(--gold); display:block; margin-bottom:2px; text-align:center;">Qtd. Punhos *</label>
-      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Leffe (Blonde)" oninput="atualizarResumoLateral()" style="text-align:center; font-weight:600;">
+      <label style="font-size:10px;color:var(--gold);display:block;margin-bottom:2px;text-align:center;">Qtd. Punhos *</label>
+      <input type="number" min="1" value="1" class="input-qtd-punho" data-marca="Leffe (Blonde)" oninput="atualizarResumoLateral()" style="text-align:center;font-weight:600;">
     </div>
   </label>
-
   <label class="choice" id="card-cerveja-outra">
     <input type="checkbox" name="marca" value="Outra" id="chk-outra" class="chk-cerveja" data-logo="" onchange="atualizarSelecaoCervejas()">
     <div class="img-wrapper" style="font-size:32px;">🍺</div>
@@ -377,20 +298,18 @@ input.invalid, select.invalid{border-color:#d9534f !important}
   </label>
 </div>
 
-<!-- Opção específica Perfect Draft: Responsável pela montagem/requisição do punho -->
-<div id="wrap-perfect-draft-responsavel" class="field full" style="display:none; background:#fffdf9; padding:16px; border:2px solid var(--gold); border-radius:12px; margin-bottom:16px;">
-  <label style="color:var(--gold); font-size:14px;">🍺 Responsável pela Montagem / Requisição do Punho Perfect Draft *</label>
-  <select id="select-responsavel-punho" onchange="atualizarModoPerfectDraft()" style="margin-top:6px; border-color:var(--gold); font-weight:500;">
+<div id="wrap-perfect-draft-responsavel" class="field full" style="display:none;background:#fffdf9;padding:16px;border:2px solid var(--gold);border-radius:12px;margin-bottom:16px;">
+  <label style="color:var(--gold);font-size:14px;">🍺 Responsável pela Montagem / Requisição do Punho Perfect Draft *</label>
+  <select id="select-responsavel-punho" onchange="atualizarModoPerfectDraft()" style="margin-top:6px;border-color:var(--gold);font-weight:500;">
     <option value="tecnico">Instalação efetuada pelo técnico</option>
     <option value="comercial">Montagem efetuada pelo comercial (Pedido apenas para requisitar o(s) punho(s))</option>
   </select>
-  <small style="color:var(--muted); font-size:12px; margin-top:6px; display:block; line-height:1.4;">
+  <small style="color:var(--muted);font-size:12px;margin-top:6px;display:block;line-height:1.4;">
     ℹ️ Este pedido serve para requisitar o(s) punho(s) de cerveja selecionados acima. Caso opte pela montagem pelo comercial, o equipamento será enviado/entregue para montagem própria sem necessidade de intervenção técnica.
   </small>
 </div>
 
-<!-- Pergunta extra para Eventos: Pretende coluna? -->
-<div id="wrap-evento-coluna" class="field full" style="display:none; background:#fffdf9; padding:14px; border:1px solid var(--gold); border-radius:10px; margin-bottom:14px;">
+<div id="wrap-evento-coluna" class="field full" style="display:none;background:#fffdf9;padding:14px;border:1px solid var(--gold);border-radius:10px;margin-bottom:14px;">
   <label style="color:var(--gold);">🎪 Para este evento, pretende coluna de cerveja?</label>
   <select id="select-evento-coluna" onchange="controlarColunaEvento()">
     <option value="nao">Não, apenas o refrigerador portátil</option>
@@ -398,149 +317,74 @@ input.invalid, select.invalid{border-color:#d9534f !important}
   </select>
 </div>
 
-<!-- Exibição de Colunas -->
 <div id="seccao-colunas">
   <label id="titulo-colunas">Selecione uma ou várias colunas pretendidas e o respetivo tipo de fixação *</label>
-  
   <div class="cards" id="lista-colunas-dinamicas" style="margin-top:12px;">
-    
     <label class="choice item-coluna" id="coluna-bud" style="display:none;">
       <input type="checkbox" name="coluna_selecionada" value="Coluna BUD" data-img="image2.png" onchange="atualizarResumoInstalacao()">
-      <div class="img-wrapper">
-        <button type="button" class="zoom-btn" title="Ampliar imagem" onclick="abrirZoom('image2.png', event)">🔍</button>
-        <img src="image2.png" alt="Coluna BUD">
-      </div>
+      <div class="img-wrapper"><button type="button" class="zoom-btn" onclick="abrirZoom('image2.png',event)">🔍</button><img src="image2.png" alt="Coluna BUD"></div>
       <div class="title-choice">Coluna BUD</div>
-      <div class="fixacao-wrap">
-        <select name="fixacao_bud" class="select-fixacao" onclick="event.stopPropagation()" onchange="atualizarResumoInstalacao()">
-          <option value="Grampo">Grampo</option>
-        </select>
-      </div>
+      <div class="fixacao-wrap"><select name="fixacao_bud" class="select-fixacao" onclick="event.stopPropagation()" onchange="atualizarResumoInstalacao()"><option value="Grampo">Grampo</option></select></div>
     </label>
-
     <label class="choice item-coluna" id="coluna-stella" style="display:none;">
       <input type="checkbox" name="coluna_selecionada" value="Coluna Original Stella Artois" data-img="image1.png" onchange="atualizarResumoInstalacao()">
-      <div class="img-wrapper">
-        <button type="button" class="zoom-btn" title="Ampliar imagem" onclick="abrirZoom('image1.png', event)">🔍</button>
-        <img src="image1.png" alt="Coluna Stella Artois">
-      </div>
+      <div class="img-wrapper"><button type="button" class="zoom-btn" onclick="abrirZoom('image1.png',event)">🔍</button><img src="image1.png" alt="Coluna Stella Artois"></div>
       <div class="title-choice">Coluna Stella Artois</div>
-      <div class="fixacao-wrap">
-        <select name="fixacao_stella" class="select-fixacao" onclick="event.stopPropagation()" onchange="atualizarResumoInstalacao()">
-          <option value="Grampo">Grampo</option>
-        </select>
-      </div>
+      <div class="fixacao-wrap"><select name="fixacao_stella" class="select-fixacao" onclick="event.stopPropagation()" onchange="atualizarResumoInstalacao()"><option value="Grampo">Grampo</option></select></div>
     </label>
-
     <label class="choice item-coluna" id="coluna-franziskaner" style="display:none;">
       <input type="checkbox" name="coluna_selecionada" value="Coluna Franziskaner" data-img="colunafranziskaner.png" onchange="atualizarResumoInstalacao()">
-      <div class="img-wrapper">
-        <button type="button" class="zoom-btn" title="Ampliar imagem" onclick="abrirZoom('colunafranziskaner.png', event)">🔍</button>
-        <img src="colunafranziskaner.png" alt="Coluna Franziskaner">
-      </div>
+      <div class="img-wrapper"><button type="button" class="zoom-btn" onclick="abrirZoom('colunafranziskaner.png',event)">🔍</button><img src="colunafranziskaner.png" alt="Coluna Franziskaner"></div>
       <div class="title-choice">Coluna Franziskaner</div>
-      <div class="fixacao-wrap">
-        <select name="fixacao_franziskaner" class="select-fixacao" onclick="event.stopPropagation()" onchange="atualizarResumoInstalacao()">
-          <option value="Grampo">Grampo</option>
-          <option value="Fuso">Fuso</option>
-        </select>
-      </div>
+      <div class="fixacao-wrap"><select name="fixacao_franziskaner" class="select-fixacao" onclick="event.stopPropagation()" onchange="atualizarResumoInstalacao()"><option value="Grampo">Grampo</option><option value="Fuso">Fuso</option></select></div>
     </label>
-
     <label class="choice item-coluna" id="coluna-becks" style="display:none;">
       <input type="checkbox" name="coluna_selecionada" value="Coluna Beck's" data-img="colunabecks.png" onchange="atualizarResumoInstalacao()">
-      <div class="img-wrapper">
-        <button type="button" class="zoom-btn" title="Ampliar imagem" onclick="abrirZoom('colunabecks.png', event)">🔍</button>
-        <img src="colunabecks.png" alt="Coluna Beck's">
-      </div>
+      <div class="img-wrapper"><button type="button" class="zoom-btn" onclick="abrirZoom('colunabecks.png',event)">🔍</button><img src="colunabecks.png" alt="Coluna Beck's"></div>
       <div class="title-choice">Coluna Beck's</div>
-      <div class="fixacao-wrap">
-        <select name="fixacao_becks" class="select-fixacao" onclick="event.stopPropagation()" onchange="atualizarResumoInstalacao()">
-          <option value="Grampo">Grampo</option>
-          <option value="Fuso">Fuso</option>
-        </select>
-      </div>
+      <div class="fixacao-wrap"><select name="fixacao_becks" class="select-fixacao" onclick="event.stopPropagation()" onchange="atualizarResumoInstalacao()"><option value="Grampo">Grampo</option><option value="Fuso">Fuso</option></select></div>
     </label>
-
     <label class="choice item-coluna" id="coluna-flute" style="display:none;">
       <input type="checkbox" name="coluna_selecionada" value="Coluna FLUTE" data-img="fluteleffe.png" onchange="atualizarResumoInstalacao()">
-      <div class="img-wrapper">
-        <button type="button" class="zoom-btn" title="Ampliar imagem" onclick="abrirZoom('fluteleffe.png', event)">🔍</button>
-        <img src="fluteleffe.png" alt="Coluna FLUTE">
-      </div>
+      <div class="img-wrapper"><button type="button" class="zoom-btn" onclick="abrirZoom('fluteleffe.png',event)">🔍</button><img src="fluteleffe.png" alt="Coluna FLUTE"></div>
       <div class="title-choice">Coluna FLUTE</div>
       <span class="badge-stock">⚠️ Consultar stock</span>
-      <div class="fixacao-wrap" style="margin-top:6px;">
-        <select name="fixacao_flute" class="select-fixacao" onclick="event.stopPropagation()" onchange="atualizarResumoInstalacao()">
-          <option value="Grampo">Grampo</option>
-          <option value="Fuso">Fuso</option>
-        </select>
-      </div>
+      <div class="fixacao-wrap" style="margin-top:6px;"><select name="fixacao_flute" class="select-fixacao" onclick="event.stopPropagation()" onchange="atualizarResumoInstalacao()"><option value="Grampo">Grampo</option><option value="Fuso">Fuso</option></select></div>
     </label>
-
     <label class="choice item-coluna" id="coluna-kioto1" style="display:none;">
       <input type="checkbox" name="coluna_selecionada" value="Coluna Kioto 1 Saída" data-img="kioto1.png" onchange="atualizarResumoInstalacao()">
-      <div class="img-wrapper">
-        <button type="button" class="zoom-btn" title="Ampliar imagem" onclick="abrirZoom('kioto1.png', event)">🔍</button>
-        <img src="kioto1.png" alt="Coluna Kioto 1 Saída">
-      </div>
+      <div class="img-wrapper"><button type="button" class="zoom-btn" onclick="abrirZoom('kioto1.png',event)">🔍</button><img src="kioto1.png" alt="Coluna Kioto 1 Saída"></div>
       <div class="title-choice">Coluna Kioto 1 Saída</div>
-      <div class="fixacao-wrap">
-        <select name="fixacao_kioto1" class="select-fixacao" onclick="event.stopPropagation()" onchange="atualizarResumoInstalacao()">
-          <option value="Grampo">Grampo</option>
-          <option value="Fuso">Fuso</option>
-        </select>
-      </div>
+      <div class="fixacao-wrap"><select name="fixacao_kioto1" class="select-fixacao" onclick="event.stopPropagation()" onchange="atualizarResumoInstalacao()"><option value="Grampo">Grampo</option><option value="Fuso">Fuso</option></select></div>
     </label>
-
     <label class="choice item-coluna" id="coluna-kioto2" style="display:none;">
       <input type="checkbox" name="coluna_selecionada" value="Coluna Kioto 2 Saídas" data-img="kioto2.png" onchange="atualizarResumoInstalacao()">
-      <div class="img-wrapper">
-        <button type="button" class="zoom-btn" title="Ampliar imagem" onclick="abrirZoom('kioto2.png', event)">🔍</button>
-        <img src="kioto2.png" alt="Coluna Kioto 2 Saídas">
-      </div>
+      <div class="img-wrapper"><button type="button" class="zoom-btn" onclick="abrirZoom('kioto2.png',event)">🔍</button><img src="kioto2.png" alt="Coluna Kioto 2 Saídas"></div>
       <div class="title-choice">Coluna Kioto 2 Saídas</div>
-      <div class="fixacao-wrap">
-        <select name="fixacao_kioto2" class="select-fixacao" onclick="event.stopPropagation()" onchange="atualizarResumoInstalacao()">
-          <option value="Grampo">Grampo</option>
-          <option value="Fuso">Fuso</option>
-        </select>
-      </div>
+      <div class="fixacao-wrap"><select name="fixacao_kioto2" class="select-fixacao" onclick="event.stopPropagation()" onchange="atualizarResumoInstalacao()"><option value="Grampo">Grampo</option><option value="Fuso">Fuso</option></select></div>
     </label>
-
     <label class="choice item-coluna" id="coluna-kioto3" style="display:none;">
       <input type="checkbox" name="coluna_selecionada" value="Coluna Kioto 3 Saídas" data-img="kioto3.png" onchange="atualizarResumoInstalacao()">
-      <div class="img-wrapper">
-        <button type="button" class="zoom-btn" title="Ampliar imagem" onclick="abrirZoom('kioto3.png', event)">🔍</button>
-        <img src="kioto3.png" alt="Coluna Kioto 3 Saídas">
-      </div>
+      <div class="img-wrapper"><button type="button" class="zoom-btn" onclick="abrirZoom('kioto3.png',event)">🔍</button><img src="kioto3.png" alt="Coluna Kioto 3 Saídas"></div>
       <div class="title-choice">Coluna Kioto 3 Saídas</div>
-      <div class="fixacao-wrap">
-        <select name="fixacao_kioto3" class="select-fixacao" onclick="event.stopPropagation()" onchange="atualizarResumoInstalacao()">
-          <option value="Grampo">Grampo</option>
-          <option value="Fuso">Fuso</option>
-        </select>
-      </div>
+      <div class="fixacao-wrap"><select name="fixacao_kioto3" class="select-fixacao" onclick="event.stopPropagation()" onchange="atualizarResumoInstalacao()"><option value="Grampo">Grampo</option><option value="Fuso">Fuso</option></select></div>
     </label>
   </div>
 </div>
 
-<div class="field full" id="wrap-metros-col-ref" style="margin-top: 18px; display:none; background:#fffdf9; border:2px solid var(--gold); padding:14px; border-radius:12px;">
-  <label style="color:var(--gold); font-size:14px;">📏 Metros da Coluna ao Refrigerador *</label>
-  <input type="text" name="metros_coluna_refrigerador" id="input-metros-col-ref" placeholder="Ex: 2 ou 3" style="border-color:var(--gold); background:#fff;" oninput="atualizarResumoInstalacao()">
-  <small style="color:var(--muted); font-size:11px;">Indique apenas o número (ex: 3). O sufixo "metros" será adicionado automaticamente.</small>
+<div class="field full" id="wrap-metros-col-ref" style="margin-top:18px;display:none;background:#fffdf9;border:2px solid var(--gold);padding:14px;border-radius:12px;">
+  <label style="color:var(--gold);font-size:14px;">📏 Metros da Coluna ao Refrigerador *</label>
+  <input type="text" name="metros_coluna_refrigerador" id="input-metros-col-ref" placeholder="Ex: 2 ou 3" style="border-color:var(--gold);background:#fff;" oninput="atualizarResumoInstalacao()">
+  <small style="color:var(--muted);font-size:11px;">Indique apenas o número (ex: 3). O sufixo "metros" será adicionado automaticamente.</small>
 </div>
 
-<div class="field full" style="margin-top: 14px;">
+<div class="field full" style="margin-top:14px;">
   <label id="label-obs-painel-3">Observações (Cerveja e Colunas)</label>
   <textarea name="obs_cerveja_colunas" id="textarea-obs-painel-3" placeholder="Notas específicas sobre marcas, colunas ou fixação..."></textarea>
 </div>
-
 </div>
 
-<!-- 4. Equipamentos -->
 <div class="panel" id="painel-equipamentos"><h2>4. Equipamentos</h2><p class="sub">Especifique as caraterísticas técnicas do refrigerador e distâncias.</p>
-
 <div id="container-refrigeradores-lista">
   <div class="refrigerador-item-box" id="ref-item-1">
     <div class="grid">
@@ -555,7 +399,6 @@ input.invalid, select.invalid{border-color:#d9534f !important}
           <option value="Não aplicável">Não aplicável</option>
         </select>
       </div>
-
       <div class="field field-ref-portatil-wrap" style="display:none;">
         <label>Modelo de Refrigerador Portátil *</label>
         <select name="refrigerador_modelo_portatil[]" class="select-ref-portatil" onchange="atualizarResumoInstalacao()">
@@ -565,7 +408,6 @@ input.invalid, select.invalid{border-color:#d9534f !important}
           <option value="V200 portátil - 2 Saídas">V200 portátil - 2 Saídas</option>
         </select>
       </div>
-
       <div class="field field-ref-qtd-wrap">
         <label>Quantidade *</label>
         <input type="number" min="1" value="1" name="refrigerador_qtd[]" class="input-ref-qtd" oninput="atualizarResumoInstalacao()">
@@ -573,54 +415,40 @@ input.invalid, select.invalid{border-color:#d9534f !important}
     </div>
   </div>
 </div>
-
 <button type="button" class="btn-add-ref" id="btn-add-outro-ref" onclick="adicionarNovoRefrigerador()">+ Adicionar outro refrigerador</button>
-
-<div class="field full" id="wrap-metros-ref-bar" style="margin-top: 18px; display:none; background:#fffdf9; border:2px solid var(--gold); padding:14px; border-radius:12px;">
-  <label style="color:var(--gold); font-size:14px;">📏 Metros do Refrigerador ao Barril *</label>
-  <input type="text" name="metros_refrigerador_barril" id="input-metros-ref-bar" placeholder="Ex: 2 ou 3" style="border-color:var(--gold); background:#fff;" oninput="atualizarResumoInstalacao()">
-  <small style="color:var(--muted); font-size:11px;">Indique apenas o número (ex: 2). O sufixo "metros" será adicionado automaticamente.</small>
+<div class="field full" id="wrap-metros-ref-bar" style="margin-top:18px;display:none;background:#fffdf9;border:2px solid var(--gold);padding:14px;border-radius:12px;">
+  <label style="color:var(--gold);font-size:14px;">📏 Metros do Refrigerador ao Barril *</label>
+  <input type="text" name="metros_refrigerador_barril" id="input-metros-ref-bar" placeholder="Ex: 2 ou 3" style="border-color:var(--gold);background:#fff;" oninput="atualizarResumoInstalacao()">
+  <small style="color:var(--muted);font-size:11px;">Indique apenas o número (ex: 2). O sufixo "metros" será adicionado automaticamente.</small>
 </div>
-
-<div class="field full" style="margin-top: 14px;">
+<div class="field full" style="margin-top:14px;">
   <label>Observações (Equipamentos / Refrigeradores)</label>
   <textarea name="obs_equipamentos" placeholder="Notas específicas sobre os refrigeradores ou distâncias..."></textarea>
 </div>
-
 </div>
 
-<!-- 5. Resumo Visual da Instalação Pretendida -->
 <div class="panel" id="painel-resumo-visual"><h2>5. Resumo Visual da Instalação Pretendida</h2><p class="sub">Estrutura em fluxo da instalação técnica selecionada.</p>
-
 <div class="resumo-flow">
   <div class="resumo-card-box">
     <span class="tag-step">1. Colunas</span>
-    <div id="box-colunas-content" style="width:100%;">
-      <p style="font-size:12px; color:var(--muted); margin:15px 0;">Pendente</p>
-    </div>
+    <div id="box-colunas-content" style="width:100%;"><p style="font-size:12px;color:var(--muted);margin:15px 0;">Pendente</p></div>
   </div>
-
   <div class="resumo-card-box" id="resumo-box-m-col-ref" style="display:none;">
     <span class="tag-step">2. Distância</span>
-    <div style="font-size: 28px; margin: 12px 0;">📏</div>
-    <div class="desc-label" id="txt-resumo-m-col-ref" style="font-size:13px; color:var(--gold);">--</div>
-    <span class="tag-step" style="font-size:9px; margin-top:4px;">Coluna -> Ref.</span>
+    <div style="font-size:28px;margin:12px 0;">📏</div>
+    <div class="desc-label" id="txt-resumo-m-col-ref" style="font-size:13px;color:var(--gold);">--</div>
+    <span class="tag-step" style="font-size:9px;margin-top:4px;">Coluna -> Ref.</span>
   </div>
-
   <div class="resumo-card-box">
     <span class="tag-step">3. Refrigerador</span>
-    <div id="box-refrigerador-content" style="width:100%;">
-      <p style="font-size:12px; color:var(--muted); margin:15px 0;">Pendente</p>
-    </div>
+    <div id="box-refrigerador-content" style="width:100%;"><p style="font-size:12px;color:var(--muted);margin:15px 0;">Pendente</p></div>
   </div>
-
   <div class="resumo-card-box" id="resumo-box-m-ref-bar" style="display:none;">
     <span class="tag-step">4. Distância</span>
-    <div style="font-size: 28px; margin: 12px 0;">📏</div>
-    <div class="desc-label" id="txt-resumo-m-ref-bar" style="font-size:13px; color:var(--gold);">--</div>
-    <span class="tag-step" style="font-size:9px; margin-top:4px;">Ref. -> Barril</span>
+    <div style="font-size:28px;margin:12px 0;">📏</div>
+    <div class="desc-label" id="txt-resumo-m-ref-bar" style="font-size:13px;color:var(--gold);">--</div>
+    <span class="tag-step" style="font-size:9px;margin-top:4px;">Ref. -> Barril</span>
   </div>
-
   <div class="resumo-card-box">
     <span class="tag-step">5. Cerveja & Barril</span>
     <div class="barril-container">
@@ -628,15 +456,13 @@ input.invalid, select.invalid{border-color:#d9534f !important}
       <div class="barril-cervejas-nomes" id="txt-barril-cervejas">Pendente</div>
       <div class="barril-footer-wrap">
         <img src="barril.png" class="barril-img-main" alt="Barril de Cerveja" id="img-barril-resumo">
-        <div style="font-weight:600; color:var(--gold); font-size:10px; letter-spacing:0.04em;">BARRIL</div>
+        <div style="font-weight:600;color:var(--gold);font-size:10px;letter-spacing:0.04em;">BARRIL</div>
       </div>
     </div>
   </div>
 </div>
-
 </div>
 
-<!-- 6. Informações Adicionais (NÃO OBRIGATÓRIO) -->
 <div class="panel" id="painel-info-adicional"><h2 id="titulo-painel-adicional">6. Informações Adicionais</h2><p class="sub">Indique detalhes importantes para a preparação e entrega.</p>
 <div class="grid">
 <div class="field full"><label>Equipamentos / Referências Adicionais</label><textarea name="referencias"></textarea></div>
@@ -645,67 +471,35 @@ input.invalid, select.invalid{border-color:#d9534f !important}
 </div>
 
 <div class="panel text-center">
-  <button class="button" type="button" id="btnSubmeterPedido" style="margin-top:10px; width:100%;">
-    Submeter Pedido e Abrir E-mail
-  </button>
-  <p class="small" id="status-envio" style="margin-top:10px; font-weight:500; color:var(--navy);"></p>
+  <button class="button" type="button" id="btnSubmeterPedido" style="margin-top:10px;width:100%;">Submeter Pedido e Abrir E-mail</button>
+  <p class="small" id="status-envio" style="margin-top:10px;font-weight:500;color:var(--navy);"></p>
 </div>
-
 </form>
 </section>
 
-<!-- CAIXA LATERAL DINÂMICA -->
 <aside class="side">
   <div class="summary">
     <h3>📋 O seu pedido</h3>
-    
-    <div class="summary-sec">
-      <div class="summary-sec-title">Cliente / Estabelecimento</div>
-      <div class="summary-val" id="side-resumo-cliente"><em style="opacity:0.6;">A aguardar preenchimento...</em></div>
-    </div>
-
-    <div class="summary-sec">
-      <div class="summary-sec-title">Operação & Data</div>
-      <div class="summary-val" id="side-resumo-operacao"><em style="opacity:0.6;">A aguardar seleção...</em></div>
-    </div>
-
-    <div class="summary-sec">
-      <div class="summary-sec-title" id="side-titulo-marcas">Marcas Pretendidas</div>
-      <div class="summary-val" id="side-resumo-marcas"><em style="opacity:0.6;">Nenhuma selecionada</em></div>
-    </div>
-
-    <div class="summary-sec" id="side-sec-colunas">
-      <div class="summary-sec-title">Colunas</div>
-      <div class="summary-val" id="side-resumo-colunas"><em style="opacity:0.6;">Nenhuma selecionada</em></div>
-    </div>
-
-    <div class="summary-sec" id="side-sec-refrigeradores">
-      <div class="summary-sec-title">Refrigeradores</div>
-      <div class="summary-val" id="side-resumo-refrigeradores"><em style="opacity:0.6;">Nenhum selecionado</em></div>
-    </div>
-
-    <div class="notice">
-      💡 O resumo em cima atualiza-se automaticamente à medida que preenche o formulário.
-    </div>
+    <div class="summary-sec"><div class="summary-sec-title">Cliente / Estabelecimento</div><div class="summary-val" id="side-resumo-cliente"><em style="opacity:0.6;">A aguardar preenchimento...</em></div></div>
+    <div class="summary-sec"><div class="summary-sec-title">Operação & Data</div><div class="summary-val" id="side-resumo-operacao"><em style="opacity:0.6;">A aguardar seleção...</em></div></div>
+    <div class="summary-sec"><div class="summary-sec-title" id="side-titulo-marcas">Marcas Pretendidas</div><div class="summary-val" id="side-resumo-marcas"><em style="opacity:0.6;">Nenhuma selecionada</em></div></div>
+    <div class="summary-sec" id="side-sec-colunas"><div class="summary-sec-title">Colunas</div><div class="summary-val" id="side-resumo-colunas"><em style="opacity:0.6;">Nenhuma selecionada</em></div></div>
+    <div class="summary-sec" id="side-sec-refrigeradores"><div class="summary-sec-title">Refrigeradores</div><div class="summary-val" id="side-resumo-refrigeradores"><em style="opacity:0.6;">Nenhum selecionado</em></div></div>
+    <div class="notice">💡 O resumo em cima atualiza-se automaticamente à medida que preenche o formulário.</div>
   </div>
 </aside>
-
 </div></main>
 <footer class="footer">AT Cervejas · Formulário interno de pedidos de equipamentos</footer>
 
-<div class="modal-zoom" id="modal-zoom" onclick="fecharZoom()">
-  <span class="modal-close">&times;</span>
-  <img id="img-zoom" src="" alt="Zoom Equipamento">
-</div>
+<div class="modal-zoom" id="modal-zoom" onclick="fecharZoom()"><span class="modal-close">&times;</span><img id="img-zoom" src="" alt="Zoom Equipamento"></div>
 
-<!-- JANELA DE CONFIRMAÇÃO DO NOME DO ESTABELECIMENTO -->
 <div class="modal-alerta-overlay" id="modal-confirmar-estab">
   <div class="modal-alerta-card">
     <h3>⚠️ Confirme o Nome do Estabelecimento</h3>
     <p>O texto introduzido no campo <strong>Nome do Estabelecimento</strong> parece ser uma morada ou via pública em vez do nome comercial do espaço.</p>
     <div class="modal-alerta-destaque" id="modal-estab-detalhe"></div>
     <div class="field">
-      <label style="color:var(--navy); font-weight:600;">Corrigir Nome do Estabelecimento (ex: Café Central, Tasca do Zé):</label>
+      <label style="color:var(--navy);font-weight:600;">Corrigir Nome do Estabelecimento (ex: Café Central, Tasca do Zé):</label>
       <input type="text" id="modal-input-novo-estab" placeholder="Escreva aqui o nome comercial do espaço...">
     </div>
     <div class="modal-alerta-actions">
@@ -716,1491 +510,250 @@ input.invalid, select.invalid{border-color:#d9534f !important}
 </div>
 
 <script>
-let refItemCounter = 1;
-let ignorarValidacaoEstabUmaVez = false;
+let refItemCounter=1,ignorarValidacaoEstabUmaVez=false;
+function formatarTelemovelVisual(n){const l=(n||'').replace(/\D/g,'');return l.length===9?`${l.slice(0,3)} ${l.slice(3,6)} ${l.slice(6,9)}`:n}
+function normalizarTextoComparacao(s){return(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim()}
+function pareceSerMorada(t,m){const n=normalizarTextoComparacao(t);if(!n)return false;if(/^(rua|r|avenida|av|estrada|estr|estrada municipal|em|estrada nacional|en|ic|ip|travessa|tv|largo|lg|praceta|pct|praca|pr|alameda|alam|calcada|cc|beco|lote|loteamento|urbanizacao|urb|zona industrial|zi|parque industrial|quinta|qta|herdade|monte|lugar|sitio|aldeia|bairro|br|rotunda|via|caminho|cm|azinhaga)\b/.test(n))return true;if(/\b\d{4}\s*-\s*\d{3}\b/.test(t))return true;if(m){const nm=normalizarTextoComparacao(m.replace(/\b\d{4}\s*-\s*\d{3}\b/g,''));if(nm.length>=6&&(n===nm||nm.startsWith(n)||n.startsWith(nm)))return true}return false}
+function verificarAvisoInlineEstabelecimento(){const e=document.getElementById('input-estabelecimento'),m=document.getElementById('input-morada'),a=document.getElementById('aviso-inline-estab');if(!e||!a)return;if(e.value.trim()&&pareceSerMorada(e.value.trim(),m?m.value.trim():'')){a.innerHTML='⚠️ <strong>Atenção:</strong> Parece que colocou a morada neste campo. Indique apenas o <strong>nome comercial do espaço</strong> (ex: <em>Café Central</em>, <em>Restaurante O Miradouro</em>).';a.style.display='block'}else{a.style.display='none'}}
+function formatarCodigoPostal(v){const d=(v||'').replace(/\D/g,'').substring(0,7);return d.length>4?d.substring(0,4)+'-'+d.substring(4):d}
+function capitalizarPalavras(s){return s.replace(/(^|[\s\-/('"])(\p{L})/gu,(m,sep,l)=>sep+l.toUpperCase())}
+function capitalizarPrimeiraLetra(s){return s.replace(/(^\s*|[.!?]\s+)(\p{L})/gu,(m,sep,l)=>sep+l.toUpperCase())}
+function aplicarCapitalizacao(el,modo){if(!el)return;el.addEventListener('input',function(){const s=this.selectionStart,e=this.selectionEnd,a=this.value;let n=a;if(modo==='palavras')n=capitalizarPalavras(a);else if(modo==='frase')n=capitalizarPrimeiraLetra(a);else if(modo==='tudo')n=a.toUpperCase();if(n!==a){this.value=n;this.setSelectionRange(s,e)}if(this.id==='input-estabelecimento'||this.id==='input-morada')verificarAvisoInlineEstabelecimento();atualizarResumoLateral()})}
+function obterNomeMarcaFormatado(cb,isPD){if(cb.value==='Leffe'){if(isPD)return'Leffe (Brune)';const v=document.getElementById('select-variedade-leffe')?.value;return v?`Leffe (${v})`:'Leffe'}return cb.value}
 
-function formatarTelemovelVisual(num) {
-  const limpo = (num || '').replace(/\D/g, '');
-  if (limpo.length === 9) {
-    return `${limpo.slice(0, 3)} ${limpo.slice(3, 6)} ${limpo.slice(6, 9)}`;
-  }
-  return num;
+function atualizarResumoLateral(){
+  const cod=document.getElementById('input-codigo-cliente')?.value.trim(),dep=document.getElementById('input-departamento')?.value.trim(),sgc=document.getElementById('input-processo-sgc')?.value.trim(),est=document.getElementById('input-estabelecimento')?.value.trim(),loc=document.getElementById('input-localidade')?.value.trim(),sc=document.getElementById('side-resumo-cliente');
+  if(sc){if(est||cod){let t=`<strong>${est||'Sem nome'}</strong>`;if(cod)t+=`<br><span style="font-size:11px;opacity:0.8;">Cód: ${cod} ${dep?'('+dep+')':''}</span>`;if(sgc)t+=`<br><span style="font-size:11px;opacity:0.8;">SGC: ${sgc}</span>`;if(loc)t+=`<br><span style="font-size:11px;opacity:0.8;">📍 ${loc}</span>`;sc.innerHTML=t}else sc.innerHTML='<em style="opacity:0.6;">A aguardar preenchimento...</em>'}
+  const op=document.getElementById('select-operacao')?.value,rp=document.getElementById('select-responsavel-punho')?.value,dp=document.getElementById('input-data-pretendida')?.value,dl=document.getElementById('input-data-levantamento')?.value,so=document.getElementById('side-resumo-operacao');
+  if(so){if(op){let t=`<strong>${op}</strong>`;if(op==='Vistoria Técnica')t+=`<br><span style="font-size:11px;opacity:0.8;">📅 Técnico agenda vistoria e instalação com o cliente</span>`;else if(op==='Instalação Punho Perfect Draft'){if(rp==='comercial')t+=`<br><span style="font-size:11px;opacity:0.8;">🛠️ Montagem pelo comercial (Requisição de punho)</span>`;else{t+=`<br><span style="font-size:11px;opacity:0.8;">🔧 Instalação pelo técnico</span>`;if(dp)t+=`<br><span style="font-size:11px;opacity:0.8;">📅 Data: ${dp}</span>`}}else{if(dp)t+=`<br><span style="font-size:11px;opacity:0.8;">📅 Data: ${dp}</span>`;if(dl)t+=`<br><span style="font-size:11px;opacity:0.8;">📤 Fim/Lev.: ${dl}</span>`}so.innerHTML=t}else so.innerHTML='<em style="opacity:0.6;">A aguardar seleção...</em>'}
+  const isPD=(op==='Instalação Punho Perfect Draft'),mc=Array.from(document.querySelectorAll('.chk-cerveja:checked')).map(cb=>{const nm=obterNomeMarcaFormatado(cb,isPD);if(isPD){const q=cb.closest('.choice')?.querySelector('.input-qtd-punho')?.value||1;return`${nm} (${q} punho${q>1?'s':''})`}return nm}),sm=document.getElementById('side-resumo-marcas');
+  if(sm)sm.innerHTML=mc.length>0?`<strong>${mc.join(', ')}</strong>`:'<em style="opacity:0.6;">Nenhuma selecionada</em>';
+  const cc=Array.from(document.querySelectorAll('input[name="coluna_selecionada"]:checked')),scol=document.getElementById('side-resumo-colunas');
+  if(scol){const sev=document.getElementById('select-evento-coluna');if(op==='Evento'&&sev&&sev.value==='nao')scol.innerHTML='<strong>Sem coluna</strong> <span style="font-size:11px;opacity:0.8;">(Apenas portátil)</span>';else if(cc.length>0){let h='<ul class="summary-list">';cc.forEach(c=>{const f=c.closest('.choice')?.querySelector('.select-fixacao')?.value||'Grampo';h+=`<li>${c.value} <span style="font-size:10px;color:var(--gold);">(${f})</span></li>`});h+='</ul>';let m=document.getElementById('input-metros-col-ref')?.value.trim();if(m&&document.getElementById('wrap-metros-col-ref')?.style.display!=='none')h+=`<div style="font-size:11px;margin-top:4px;color:var(--gold);">📏 ${m.includes('metro')||m.endsWith('m')?m:m+' metros'} (coluna -> ref)</div>`;scol.innerHTML=h}else scol.innerHTML='<em style="opacity:0.6;">Nenhuma selecionada</em>'}
+  const br=Array.from(document.querySelectorAll('.refrigerador-item-box')),sr=document.getElementById('side-resumo-refrigeradores');
+  if(sr){let ra=[];br.forEach(b=>{const tp=b.querySelector('.select-ref-tipo')?.value,pt=b.querySelector('.select-ref-portatil')?.value,q=b.querySelector('.input-ref-qtd')?.value||1;let mf=tp==='Refrigerador portátil'&&pt?pt:['V60','V100','V200'].includes(tp)?tp:tp==='Não aplicável'?'Não aplicável':'';if(mf)ra.push({modelo:mf,qtd:q})});if(ra.length>0){let h='<ul class="summary-list">';ra.forEach(r=>{h+=`<li>${r.modelo} ${r.modelo!=='Não aplicável'?'<strong>('+r.qtd+' Uni.)</strong>':''}</li>`});h+='</ul>';let mr=document.getElementById('input-metros-ref-bar')?.value.trim();if(mr&&document.getElementById('wrap-metros-ref-bar')?.style.display!=='none')h+=`<div style="font-size:11px;margin-top:4px;color:var(--gold);">📏 ${mr.includes('metro')||mr.endsWith('m')?mr:mr+' metros'} (ref -> barril)</div>`;sr.innerHTML=h}else sr.innerHTML='<em style="opacity:0.6;">Nenhum selecionado</em>'}
 }
 
-function normalizarTextoComparacao(str) {
-  return (str || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9\s]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function pareceSerMorada(texto, moradaAtual) {
-  const norm = normalizarTextoComparacao(texto);
-  if (!norm) return false;
-
-  const regexVia = /^(rua|r|avenida|av|estrada|estr|estrada municipal|em|estrada nacional|en|ic|ip|travessa|tv|largo|lg|praceta|pct|praca|pr|alameda|alam|calcada|cc|beco|lote|loteamento|urbanizacao|urb|zona industrial|zi|parque industrial|quinta|qta|herdade|monte|lugar|sitio|aldeia|bairro|br|rotunda|via|caminho|cm|azinhaga|beco)\b/;
-  if (regexVia.test(norm)) return true;
-
-  if (/\b\d{4}\s*-\s*\d{3}\b/.test(texto)) return true;
-
-  if (moradaAtual) {
-    const normMorada = normalizarTextoComparacao(moradaAtual.replace(/\b\d{4}\s*-\s*\d{3}\b/g, ''));
-    if (normMorada.length >= 6) {
-      if (norm === normMorada || normMorada.startsWith(norm) || norm.startsWith(normMorada)) {
-        return true;
-      }
-    }
-  }
-
-  return false;
-}
-
-function verificarAvisoInlineEstabelecimento() {
-  const inputEstab = document.getElementById('input-estabelecimento');
-  const inputMor = document.getElementById('input-morada');
-  const aviso = document.getElementById('aviso-inline-estab');
-  if (!inputEstab || !aviso) return;
-
-  const valEstab = inputEstab.value.trim();
-  const valMor = inputMor ? inputMor.value.trim() : '';
-
-  if (valEstab && pareceSerMorada(valEstab, valMor)) {
-    aviso.innerHTML = '⚠️ <strong>Atenção:</strong> Parece que colocou a morada neste campo. Indique apenas o <strong>nome comercial do espaço</strong> (ex: <em>Café Central</em>, <em>Restaurante O Miradouro</em>).';
-    aviso.style.display = 'block';
-  } else {
-    aviso.style.display = 'none';
-  }
-}
-
-function formatarCodigoPostal(valor) {
-  const digitos = (valor || '').replace(/\D/g, '').substring(0, 7);
-  if (digitos.length > 4) {
-    return digitos.substring(0, 4) + '-' + digitos.substring(4);
-  }
-  return digitos;
-}
-
-function capitalizarPalavras(str) {
-  return str.replace(/(^|[\s\-/('"])(\p{L})/gu, (match, sep, letra) => sep + letra.toUpperCase());
-}
-
-function capitalizarPrimeiraLetra(str) {
-  return str.replace(/(^\s*|[.!?]\s+)(\p{L})/gu, (match, sep, letra) => sep + letra.toUpperCase());
-}
-
-function aplicarCapitalizacao(el, modo) {
-  if (!el) return;
-  el.addEventListener('input', function() {
-    const start = this.selectionStart;
-    const end = this.selectionEnd;
-    const antigo = this.value;
-    let novo = antigo;
-
-    if (modo === 'palavras') {
-      novo = capitalizarPalavras(antigo);
-    } else if (modo === 'frase') {
-      novo = capitalizarPrimeiraLetra(antigo);
-    } else if (modo === 'tudo') {
-      novo = antigo.toUpperCase();
-    }
-
-    if (novo !== antigo) {
-      this.value = novo;
-      this.setSelectionRange(start, end);
-    }
-    if (this.id === 'input-estabelecimento' || this.id === 'input-morada') {
-      verificarAvisoInlineEstabelecimento();
-    }
-    atualizarResumoLateral();
-  });
-}
-
-function obterNomeMarcaFormatado(cb, isPerfectDraft) {
-  let nomeMarca = cb.value;
-  if (cb.value === 'Leffe') {
-    if (isPerfectDraft) {
-      nomeMarca = 'Leffe (Brune)';
-    } else {
-      const varLeffe = document.getElementById('select-variedade-leffe')?.value;
-      nomeMarca = varLeffe ? `Leffe (${varLeffe})` : 'Leffe';
-    }
-  }
-  return nomeMarca;
-}
-
-function atualizarResumoLateral() {
-  const codCliente = document.getElementById('input-codigo-cliente')?.value.trim();
-  const departamento = document.getElementById('input-departamento')?.value.trim();
-  const processoSgc = document.getElementById('input-processo-sgc')?.value.trim();
-  const estabelecimento = document.getElementById('input-estabelecimento')?.value.trim();
-  const localidade = document.getElementById('input-localidade')?.value.trim();
-
-  const sideCliente = document.getElementById('side-resumo-cliente');
-  if (sideCliente) {
-    if (estabelecimento || codCliente) {
-      let txt = `<strong>${estabelecimento || 'Sem nome'}</strong>`;
-      if (codCliente) txt += `<br><span style="font-size:11px; opacity:0.8;">Cód: ${codCliente} ${departamento ? '(' + departamento + ')' : ''}</span>`;
-      if (processoSgc) txt += `<br><span style="font-size:11px; opacity:0.8;">SGC: ${processoSgc}</span>`;
-      if (localidade) txt += `<br><span style="font-size:11px; opacity:0.8;">📍 ${localidade}</span>`;
-      sideCliente.innerHTML = txt;
-    } else {
-      sideCliente.innerHTML = '<em style="opacity:0.6;">A aguardar preenchimento...</em>';
-    }
-  }
-
-  const operacaoVal = document.getElementById('select-operacao')?.value;
-  const respPunho = document.getElementById('select-responsavel-punho')?.value;
-  const dataPretendida = document.getElementById('input-data-pretendida')?.value;
-  const dataLevantamento = document.getElementById('input-data-levantamento')?.value;
-  const sideOperacao = document.getElementById('side-resumo-operacao');
-
-  if (sideOperacao) {
-    if (operacaoVal) {
-      let txtOp = `<strong>${operacaoVal}</strong>`;
-      if (operacaoVal === 'Vistoria Técnica') {
-        txtOp += `<br><span style="font-size:11px; opacity:0.8;">📅 Técnico agenda vistoria e instalação com o cliente</span>`;
-      } else if (operacaoVal === 'Instalação Punho Perfect Draft') {
-        if (respPunho === 'comercial') {
-          txtOp += `<br><span style="font-size:11px; opacity:0.8;">🛠️ Montagem pelo comercial (Requisição de punho)</span>`;
-        } else {
-          txtOp += `<br><span style="font-size:11px; opacity:0.8;">🔧 Instalação pelo técnico</span>`;
-          if (dataPretendida) txtOp += `<br><span style="font-size:11px; opacity:0.8;">📅 Data: ${dataPretendida}</span>`;
-        }
-      } else {
-        if (dataPretendida) txtOp += `<br><span style="font-size:11px; opacity:0.8;">📅 Data: ${dataPretendida}</span>`;
-        if (dataLevantamento) txtOp += `<br><span style="font-size:11px; opacity:0.8;">📤 Fim/Lev.: ${dataLevantamento}</span>`;
-      }
-      sideOperacao.innerHTML = txtOp;
-    } else {
-      sideOperacao.innerHTML = '<em style="opacity:0.6;">A aguardar seleção...</em>';
-    }
-  }
-
-  const isPerfectDraft = (operacaoVal === 'Instalação Punho Perfect Draft');
-  const marcasChecadas = Array.from(document.querySelectorAll('.chk-cerveja:checked')).map(cb => {
-    const nomeMarca = obterNomeMarcaFormatado(cb, isPerfectDraft);
-    if (isPerfectDraft) {
-      const choiceBox = cb.closest('.choice');
-      const qtdPunho = choiceBox?.querySelector('.input-qtd-punho')?.value || 1;
-      return `${nomeMarca} (${qtdPunho} punho${qtdPunho > 1 ? 's' : ''})`;
-    }
-    return nomeMarca;
-  });
-
-  const sideMarcas = document.getElementById('side-resumo-marcas');
-  if (sideMarcas) {
-    if (marcasChecadas.length > 0) {
-      sideMarcas.innerHTML = `<strong>${marcasChecadas.join(', ')}</strong>`;
-    } else {
-      sideMarcas.innerHTML = '<em style="opacity:0.6;">Nenhuma selecionada</em>';
-    }
-  }
-
-  const colunasChecadas = Array.from(document.querySelectorAll('input[name="coluna_selecionada"]:checked'));
-  const sideColunas = document.getElementById('side-resumo-colunas');
-  
-  if (sideColunas) {
-    const selectEvCol = document.getElementById('select-evento-coluna');
-    if (operacaoVal === 'Evento' && selectEvCol && selectEvCol.value === 'nao') {
-      sideColunas.innerHTML = '<strong>Sem coluna</strong> <span style="font-size:11px; opacity:0.8;">(Apenas portátil)</span>';
-    } else if (colunasChecadas.length > 0) {
-      let listHtml = '<ul class="summary-list">';
-      colunasChecadas.forEach(c => {
-        const choiceBox = c.closest('.choice');
-        const fix = choiceBox?.querySelector('.select-fixacao')?.value || 'Grampo';
-        listHtml += `<li>${c.value} <span style="font-size:10px; color:var(--gold);">(${fix})</span></li>`;
-      });
-      listHtml += '</ul>';
-      
-      let mCol = document.getElementById('input-metros-col-ref')?.value.trim();
-      const wrapMCol = document.getElementById('wrap-metros-col-ref');
-      if (mCol && wrapMCol && wrapMCol.style.display !== 'none') {
-        listHtml += `<div style="font-size:11px; margin-top:4px; color:var(--gold);">📏 ${mCol.includes('metro') || mCol.endsWith('m') ? mCol : mCol + ' metros'} (coluna -> ref)</div>`;
-      }
-      sideColunas.innerHTML = listHtml;
-    } else {
-      sideColunas.innerHTML = '<em style="opacity:0.6;">Nenhuma selecionada</em>';
-    }
-  }
-
-  const boxesRef = Array.from(document.querySelectorAll('.refrigerador-item-box'));
-  const sideRef = document.getElementById('side-resumo-refrigeradores');
-  
-  if (sideRef) {
-    let refsAtivos = [];
-    boxesRef.forEach(box => {
-      const tipo = box.querySelector('.select-ref-tipo')?.value;
-      const portatil = box.querySelector('.select-ref-portatil')?.value;
-      const qtd = box.querySelector('.input-ref-qtd')?.value || 1;
-      
-      let modeloFinal = '';
-      if (tipo === 'Refrigerador portátil' && portatil) modeloFinal = portatil;
-      else if (['V60', 'V100', 'V200'].includes(tipo)) modeloFinal = tipo;
-      else if (tipo === 'Não aplicável') modeloFinal = 'Não aplicável';
-
-      if (modeloFinal) {
-        refsAtivos.push({ modelo: modeloFinal, qtd: qtd });
-      }
-    });
-
-    if (refsAtivos.length > 0) {
-      let listHtml = '<ul class="summary-list">';
-      refsAtivos.forEach(r => {
-        listHtml += `<li>${r.modelo} ${r.modelo !== 'Não aplicável' ? '<strong>(' + r.qtd + ' Uni.)</strong>' : ''}</li>`;
-      });
-      listHtml += '</ul>';
-
-      let mRef = document.getElementById('input-metros-ref-bar')?.value.trim();
-      const wrapMRef = document.getElementById('wrap-metros-ref-bar');
-      if (mRef && wrapMRef && wrapMRef.style.display !== 'none') {
-        listHtml += `<div style="font-size:11px; margin-top:4px; color:var(--gold);">📏 ${mRef.includes('metro') || mRef.endsWith('m') ? mRef : mRef + ' metros'} (ref -> barril)</div>`;
-      }
-      sideRef.innerHTML = listHtml;
-    } else {
-      sideRef.innerHTML = '<em style="opacity:0.6;">Nenhum selecionado</em>';
-    }
-  }
-}
-
-function atualizarOpcoesRefrigeradoresGlobais() {
-  const operacaoVal = document.getElementById('select-operacao').value;
-  const selectEvCol = document.getElementById('select-evento-coluna');
-  const isEventoSemColuna = (operacaoVal === 'Evento' && (!selectEvCol || selectEvCol.value === 'nao'));
-  const isEvento = (operacaoVal === 'Evento');
-
-  document.querySelectorAll('.select-ref-tipo').forEach(select => {
-    const valorAtual = select.value;
-    const opcoesFixas = select.querySelectorAll('.opt-fixo');
-
-    opcoesFixas.forEach(opt => {
-      if (isEventoSemColuna) {
-        opt.style.display = 'none';
-        opt.disabled = true;
-      } else {
-        opt.style.display = 'block';
-        opt.disabled = false;
-      }
-    });
-
-    if (isEventoSemColuna && ['V60', 'V100', 'V200'].includes(valorAtual)) {
-      select.value = 'Refrigerador portátil';
-      processarMudancaRefrigerador(select);
-    }
-  });
-
-  document.querySelectorAll('.select-ref-portatil').forEach(selectPortatil => {
-    const optV60 = selectPortatil.querySelector('.opt-v60-portatil');
-    if (optV60) {
-      if (isEvento) {
-        optV60.style.display = 'none';
-        optV60.disabled = true;
-        if (selectPortatil.value === 'V60 portátil') {
-          selectPortatil.value = '';
-        }
-      } else {
-        optV60.style.display = 'block';
-        optV60.disabled = false;
-      }
-    }
-  });
-
+function atualizarOpcoesRefrigeradoresGlobais(){
+  const op=document.getElementById('select-operacao').value,sev=document.getElementById('select-evento-coluna'),isEvSemCol=(op==='Evento'&&(!sev||sev.value==='nao')),isEv=(op==='Evento');
+  document.querySelectorAll('.select-ref-tipo').forEach(s=>{const va=s.value;s.querySelectorAll('.opt-fixo').forEach(o=>{o.style.display=isEvSemCol?'none':'block';o.disabled=isEvSemCol});if(isEvSemCol&&['V60','V100','V200'].includes(va)){s.value='Refrigerador portátil';processarMudancaRefrigerador(s)}});
+  document.querySelectorAll('.select-ref-portatil').forEach(sp=>{const o60=sp.querySelector('.opt-v60-portatil');if(o60){o60.style.display=isEv?'none':'block';o60.disabled=isEv;if(isEv&&sp.value==='V60 portátil')sp.value=''}});
   verificarOcultacaoMetrosRefBarril();
 }
 
-function verificarOcultacaoMetrosRefBarril() {
-  const operacaoVal = document.getElementById('select-operacao').value;
-  const wrapMetrosRefBar = document.getElementById('wrap-metros-ref-bar');
-  const resumoBoxMRefBar = document.getElementById('resumo-box-m-ref-bar');
-  
-  if (operacaoVal === 'Evento' || operacaoVal === 'Levantamento' || operacaoVal === 'Vistoria Técnica' || operacaoVal === 'Instalação Punho Perfect Draft') {
-    if (wrapMetrosRefBar) wrapMetrosRefBar.style.display = 'none';
-    if (resumoBoxMRefBar) resumoBoxMRefBar.style.display = 'none';
-    const inputRefBar = document.getElementById('input-metros-ref-bar');
-    if (inputRefBar) inputRefBar.value = '';
-    return;
-  }
-
-  let temApenasPortatilOuNaoAplicavel = true;
-  const tiposRef = document.querySelectorAll('.select-ref-tipo');
-  
-  if (tiposRef.length === 0) {
-    temApenasPortatilOuNaoAplicavel = false;
-  } else {
-    tiposRef.forEach(sel => {
-      if (sel.value !== 'Refrigerador portátil' && sel.value !== 'Não aplicável') {
-        temApenasPortatilOuNaoAplicavel = false;
-      }
-    });
-  }
-
-  if (temApenasPortatilOuNaoAplicavel) {
-    if (wrapMetrosRefBar) wrapMetrosRefBar.style.display = 'none';
-    if (resumoBoxMRefBar) resumoBoxMRefBar.style.display = 'none';
-    const inputRefBar = document.getElementById('input-metros-ref-bar');
-    if (inputRefBar) inputRefBar.value = '';
-  } else {
-    if (wrapMetrosRefBar) wrapMetrosRefBar.style.display = 'block';
-  }
+function verificarOcultacaoMetrosRefBarril(){
+  const op=document.getElementById('select-operacao').value,w=document.getElementById('wrap-metros-ref-bar'),rb=document.getElementById('resumo-box-m-ref-bar');
+  if(['Evento','Levantamento','Vistoria Técnica','Instalação Punho Perfect Draft'].includes(op)){if(w)w.style.display='none';if(rb)rb.style.display='none';const i=document.getElementById('input-metros-ref-bar');if(i)i.value='';return}
+  let ap=true;const tr=document.querySelectorAll('.select-ref-tipo');if(tr.length===0)ap=false;else tr.forEach(s=>{if(s.value!=='Refrigerador portátil'&&s.value!=='Não aplicável')ap=false});
+  if(ap){if(w)w.style.display='none';if(rb)rb.style.display='none';const i=document.getElementById('input-metros-ref-bar');if(i)i.value=''}else if(w)w.style.display='block';
 }
 
-function adicionarNovoRefrigerador() {
-  refItemCounter++;
-  const container = document.getElementById('container-refrigeradores-lista');
-  
-  const div = document.createElement('div');
-  div.className = 'refrigerador-item-box';
-  div.id = 'ref-item-' + refItemCounter;
-  
-  const operacaoVal = document.getElementById('select-operacao').value;
-  const isEvento = (operacaoVal === 'Evento');
-  
-  div.innerHTML = `
-    <button type="button" class="btn-remove-ref" onclick="removerRefrigerador('${div.id}')">✕ Remover</button>
-    <div class="grid">
-      <div class="field">
-        <label>Tipo de Refrigerador *</label>
-        <select required name="refrigerador_tipo[]" class="select-ref-tipo" onchange="processarMudancaRefrigerador(this)">
-          <option value="">Selecionar</option>
-          <option value="V60" class="opt-fixo">V60</option>
-          <option value="V100" class="opt-fixo">V100</option>
-          <option value="V200" class="opt-fixo">V200</option>
-          <option value="Refrigerador portátil" ${isEvento ? 'selected' : ''}>Refrigerador portátil</option>
-          <option value="Não aplicável">Não aplicável</option>
-        </select>
-      </div>
-
-      <div class="field field-ref-portatil-wrap" style="display:${isEvento ? 'block' : 'none'};">
-        <label>Modelo de Refrigerador Portátil *</label>
-        <select name="refrigerador_modelo_portatil[]" class="select-ref-portatil" onchange="atualizarResumoInstalacao()">
-          <option value="">Selecionar modelo portátil...</option>
-          <option value="V60 portátil" class="opt-v60-portatil" ${isEvento ? 'style="display:none" disabled' : ''}>V60 portátil</option>
-          <option value="V100 portátil">V100 portátil</option>
-          <option value="V200 portátil - 2 Saídas">V200 portátil - 2 Saídas</option>
-        </select>
-      </div>
-
-      <div class="field field-ref-qtd-wrap">
-        <label>Quantidade *</label>
-        <input type="number" min="1" value="1" name="refrigerador_qtd[]" class="input-ref-qtd" oninput="atualizarResumoInstalacao()">
-      </div>
-    </div>
-  `;
-  container.appendChild(div);
-  
-  if (isEvento) {
-    div.querySelector('.select-ref-tipo').value = 'Refrigerador portátil';
-    div.querySelector('.field-ref-portatil-wrap').style.display = 'block';
-  }
-
-  atualizarOpcoesRefrigeradoresGlobais();
-  atualizarResumoInstalacao();
+function adicionarNovoRefrigerador(){
+  refItemCounter++;const c=document.getElementById('container-refrigeradores-lista'),d=document.createElement('div');d.className='refrigerador-item-box';d.id='ref-item-'+refItemCounter;
+  const op=document.getElementById('select-operacao').value,isEv=(op==='Evento');
+  d.innerHTML=`<button type="button" class="btn-remove-ref" onclick="removerRefrigerador('${d.id}')">✕ Remover</button><div class="grid"><div class="field"><label>Tipo de Refrigerador *</label><select required name="refrigerador_tipo[]" class="select-ref-tipo" onchange="processarMudancaRefrigerador(this)"><option value="">Selecionar</option><option value="V60" class="opt-fixo">V60</option><option value="V100" class="opt-fixo">V100</option><option value="V200" class="opt-fixo">V200</option><option value="Refrigerador portátil" ${isEv?'selected':''}>Refrigerador portátil</option><option value="Não aplicável">Não aplicável</option></select></div><div class="field field-ref-portatil-wrap" style="display:${isEv?'block':'none'};"><label>Modelo de Refrigerador Portátil *</label><select name="refrigerador_modelo_portatil[]" class="select-ref-portatil" onchange="atualizarResumoInstalacao()"><option value="">Selecionar modelo portátil...</option><option value="V60 portátil" class="opt-v60-portatil" ${isEv?'style="display:none" disabled':''}>V60 portátil</option><option value="V100 portátil">V100 portátil</option><option value="V200 portátil - 2 Saídas">V200 portátil - 2 Saídas</option></select></div><div class="field field-ref-qtd-wrap"><label>Quantidade *</label><input type="number" min="1" value="1" name="refrigerador_qtd[]" class="input-ref-qtd" oninput="atualizarResumoInstalacao()"></div></div>`;
+  c.appendChild(d);if(isEv){d.querySelector('.select-ref-tipo').value='Refrigerador portátil';d.querySelector('.field-ref-portatil-wrap').style.display='block'}
+  atualizarOpcoesRefrigeradoresGlobais();atualizarResumoInstalacao();
 }
 
-function removerRefrigerador(id) {
-  const elem = document.getElementById(id);
-  if (elem) {
-    elem.remove();
-    atualizarOpcoesRefrigeradoresGlobais();
-    atualizarResumoInstalacao();
-  }
+function removerRefrigerador(id){const e=document.getElementById(id);if(e){e.remove();atualizarOpcoesRefrigeradoresGlobais();atualizarResumoInstalacao()}}
+function processarMudancaRefrigerador(s){const b=s.closest('.refrigerador-item-box'),pw=b.querySelector('.field-ref-portatil-wrap'),qw=b.querySelector('.field-ref-qtd-wrap'),v=s.value;if(v==='Refrigerador portátil'){pw.style.display='block';qw.style.display='block'}else if(['V60','V100','V200'].includes(v)){pw.style.display='none';qw.style.display='block';b.querySelector('.select-ref-portatil').value=''}else{pw.style.display='none';qw.style.display='none';b.querySelector('.select-ref-portatil').value=''}atualizarOpcoesRefrigeradoresGlobais();atualizarResumoInstalacao()}
+function atualizarModoPerfectDraft(){if(document.getElementById('select-operacao').value!=='Instalação Punho Perfect Draft')return;const r=document.getElementById('select-responsavel-punho').value,fd=document.getElementById('field-data-pretendida'),ld=document.getElementById('label-data-pretendida');if(r==='tecnico'){fd.style.display='flex';ld.textContent='Data Pretendida da Instalação *'}else{fd.style.display='none';document.getElementById('input-data-pretendida').value=''}atualizarResumoLateral()}
+
+function atualizarSelecaoCervejas(){
+  const op=document.getElementById('select-operacao').value,isPD=(op==='Instalação Punho Perfect Draft'),sel=Array.from(document.querySelectorAll('.chk-cerveja:checked')).map(c=>c.value),sc=document.getElementById('seccao-colunas'),wsl=document.getElementById('wrap-sub-leffe'),svl=document.getElementById('select-variedade-leffe'),olp=document.getElementById('opt-leffe-placeholder'),ola=document.getElementById('opt-leffe-ambas'),wec=document.getElementById('wrap-evento-coluna'),sec=document.getElementById('select-evento-coluna');
+  const qtd=sel.length,apLeffe=(qtd===1&&sel.includes('Leffe'));
+  document.querySelectorAll('.chk-cerveja').forEach(cb=>{const w=cb.closest('.choice')?.querySelector('.pd-qtd-wrap');if(w)w.style.display=(isPD&&cb.checked)?'block':'none'});
+  if(!isPD&&sel.includes('Leffe')){wsl.style.display='block';if(svl){svl.setAttribute('required','required');if(svl.value!=='')svl.classList.remove('invalid')}if(ola){if(apLeffe){ola.style.display='block';ola.disabled=false;if(olp)olp.textContent='Variedade *...'}else{ola.style.display='none';ola.disabled=true;if(olp)olp.textContent='Blonde ou Brune *';if(svl&&svl.value==='Ambas')svl.value=''}}}else{wsl.style.display='none';if(svl){svl.removeAttribute('required');svl.classList.remove('invalid')}}
+  if(isPD){wec.style.display='none';sc.style.display='none';document.querySelectorAll('input[name="coluna_selecionada"]').forEach(c=>c.checked=false)}else if(op==='Evento'){if(qtd>0){wec.style.display='block';sc.style.display=sec.value==='sim'?'block':'none'}else{wec.style.display='none';sc.style.display='none'}}else{wec.style.display='none';sc.style.display=qtd===0?'none':'block'}
+  document.getElementById('coluna-bud').style.display=sel.includes('Budweiser')?'flex':'none';
+  document.getElementById('coluna-stella').style.display=sel.includes('Stella Artois')?'flex':'none';
+  document.getElementById('coluna-franziskaner').style.display=sel.includes('Franziskaner')?'flex':'none';
+  document.getElementById('coluna-becks').style.display=sel.includes("Beck's")?'flex':'none';
+  document.getElementById('coluna-flute').style.display=sel.includes('Leffe')?'flex':'none';
+  const la=(apLeffe&&svl&&svl.value==='Ambas');
+  if(sel.includes('Outra')){document.getElementById('coluna-kioto1').style.display='flex';document.getElementById('coluna-kioto2').style.display='flex';document.getElementById('coluna-kioto3').style.display='flex'}else{document.getElementById('coluna-kioto1').style.display=qtd>=1?'flex':'none';document.getElementById('coluna-kioto2').style.display=(qtd>=2||la)?'flex':'none';document.getElementById('coluna-kioto3').style.display=(qtd>=3||la)?'flex':'none'}
+  document.querySelectorAll('.item-coluna').forEach(cl=>{if(cl.style.display==='none'){const cb=cl.querySelector('input[name="coluna_selecionada"]');if(cb)cb.checked=false}});
+  atualizarOpcoesRefrigeradoresGlobais();atualizarResumoInstalacao();
 }
 
-function processarMudancaRefrigerador(selectElem) {
-  const box = selectElem.closest('.refrigerador-item-box');
-  const portatilWrap = box.querySelector('.field-ref-portatil-wrap');
-  const qtdWrap = box.querySelector('.field-ref-qtd-wrap');
-  const val = selectElem.value;
+function controlarColunaEvento(){const s=document.getElementById('select-evento-coluna'),sc=document.getElementById('seccao-colunas');if(s.value==='sim')sc.style.display='block';else{sc.style.display='none';document.querySelectorAll('input[name="coluna_selecionada"]').forEach(c=>c.checked=false)}atualizarOpcoesRefrigeradoresGlobais();atualizarResumoInstalacao()}
+function obterImagemRefrigerador(n){if(['V60','V100','V200'].includes(n))return'refrigerador.png';if(['V60 portátil','V100 portátil'].includes(n))return'refrigeradorportatil1.png';if(n==='V200 portátil - 2 Saídas')return'refrigeradorportatil2.png';return''}
 
-  if (val === 'Refrigerador portátil') {
-    portatilWrap.style.display = 'block';
-    qtdWrap.style.display = 'block';
-  } else if (['V60', 'V100', 'V200'].includes(val)) {
-    portatilWrap.style.display = 'none';
-    qtdWrap.style.display = 'block';
-    box.querySelector('.select-ref-portatil').value = '';
-  } else {
-    portatilWrap.style.display = 'none';
-    qtdWrap.style.display = 'none';
-    box.querySelector('.select-ref-portatil').value = '';
-  }
-
-  atualizarOpcoesRefrigeradoresGlobais();
-  atualizarResumoInstalacao();
-}
-
-function atualizarModoPerfectDraft() {
-  const operacaoVal = document.getElementById('select-operacao').value;
-  if (operacaoVal !== 'Instalação Punho Perfect Draft') return;
-
-  const respPunho = document.getElementById('select-responsavel-punho').value;
-  const fieldDataPretendida = document.getElementById('field-data-pretendida');
-  const labelDataPretendida = document.getElementById('label-data-pretendida');
-
-  if (respPunho === 'tecnico') {
-    fieldDataPretendida.style.display = 'flex';
-    labelDataPretendida.textContent = 'Data Pretendida da Instalação *';
-  } else {
-    fieldDataPretendida.style.display = 'none';
-    document.getElementById('input-data-pretendida').value = '';
-  }
-
+function atualizarResumoInstalacao(){
+  const op=document.getElementById('select-operacao').value,sec=document.getElementById('select-evento-coluna'),cc=Array.from(document.querySelectorAll('input[name="coluna_selecionada"]:checked')),bc=document.getElementById('box-colunas-content');
+  if(op==='Evento'&&sec.value==='nao')bc.innerHTML='<p style="font-size:12px;color:var(--muted);margin:15px 0;">Sem coluna (Apenas portátil)</p>';else if(cc.length>0)bc.innerHTML=cc.map(c=>{const img=c.getAttribute('data-img'),fix=c.closest('.choice').querySelector('.select-fixacao')?.value||'Grampo';return`<img src="${img}" class="img-thumb" alt="${c.value}"><div class="desc-label">${c.value}</div><span style="font-size:11px;color:var(--gold);font-weight:600;display:block;margin-top:3px;">Fixação: ${fix}</span>`}).join('<hr style="border:0;border-top:1px solid #f0f0f0;margin:10px 0;">');else bc.innerHTML='<p style="font-size:12px;color:var(--muted);margin:15px 0;">Pendente</p>';
+  const wmc=document.getElementById('wrap-metros-col-ref'),bmc=document.getElementById('resumo-box-m-col-ref'),bmr=document.getElementById('resumo-box-m-ref-bar'),tcv=(op==='Nova instalação')||(op==='Evento'&&sec.value==='sim'&&cc.length>0);
+  if(tcv&&op!=='Vistoria Técnica'&&op!=='Instalação Punho Perfect Draft'){if(wmc)wmc.style.display='block';let m=document.getElementById('input-metros-col-ref').value.trim();if(m){if(!m.toLowerCase().includes('metro')&&!m.toLowerCase().endsWith('m'))m+=' metros';document.getElementById('txt-resumo-m-col-ref').textContent=m;bmc.style.display='flex'}else bmc.style.display='none'}else{if(wmc)wmc.style.display='none';if(bmc)bmc.style.display='none'}
+  const wmr=document.getElementById('wrap-metros-ref-bar');if(wmr&&wmr.style.display!=='none'&&op!=='Vistoria Técnica'&&op!=='Instalação Punho Perfect Draft'){let m=document.getElementById('input-metros-ref-bar').value.trim();if(m){if(!m.toLowerCase().includes('metro')&&!m.toLowerCase().endsWith('m'))m+=' metros';document.getElementById('txt-resumo-m-ref-bar').textContent=m;bmr.style.display='flex'}else bmr.style.display='none'}else if(bmr)bmr.style.display='none';
+  const br=Array.from(document.querySelectorAll('.refrigerador-item-box')),brc=document.getElementById('box-refrigerador-content');let rh='';
+  br.forEach(b=>{const tp=b.querySelector('.select-ref-tipo').value,pt=b.querySelector('.select-ref-portatil').value,q=b.querySelector('.input-ref-qtd').value||1;let mf=tp==='Refrigerador portátil'?pt:['V60','V100','V200'].includes(tp)?tp:'';if(mf)rh+=`<div style="margin-bottom:6px;"><img src="${obterImagemRefrigerador(mf)}" class="img-thumb" alt="${mf}"><div class="desc-label">${mf}</div><span class="badge-qtd">${q} Uni.</span></div>`});
+  brc.innerHTML=rh||'<p style="font-size:12px;color:var(--muted);margin:15px 0;">Pendente</p>';
+  const cv=Array.from(document.querySelectorAll('.chk-cerveja:checked')),bl=document.getElementById('box-barril-logos'),tb=document.getElementById('txt-barril-cervejas');
+  bl.classList.remove('multi-2','multi-3');if(cv.length===2)bl.classList.add('multi-2');else if(cv.length>=3)bl.classList.add('multi-3');
+  if(cv.length>0){bl.innerHTML=cv.map(c=>{const lp=c.getAttribute('data-logo');return lp?`<img src="${lp}" alt="${c.value}">`:'<span style="font-size:34px;">🍺</span>'}).join('');if(tb){tb.textContent=cv.map(c=>obterNomeMarcaFormatado(c,false)).join(' + ');tb.style.color='var(--ink)'}}else{bl.innerHTML='';if(tb){tb.textContent='Pendente';tb.style.color='var(--muted)'}}
   atualizarResumoLateral();
 }
 
-function atualizarSelecaoCervejas() {
-  const operacaoVal = document.getElementById('select-operacao').value;
-  const isPerfectDraft = (operacaoVal === 'Instalação Punho Perfect Draft');
-  const selecionadas = Array.from(document.querySelectorAll('.chk-cerveja:checked')).map(cb => cb.value);
-  const seccaoColunas = document.getElementById('seccao-colunas');
-  const wrapSubLeffe = document.getElementById('wrap-sub-leffe');
-  const selectVarLeffe = document.getElementById('select-variedade-leffe');
-  const optLeffePlaceholder = document.getElementById('opt-leffe-placeholder');
-  const optLeffeAmbas = document.getElementById('opt-leffe-ambas');
-  const wrapEventoColuna = document.getElementById('wrap-evento-coluna');
-  const selectEventoColuna = document.getElementById('select-evento-coluna');
-  
-  const colBud = document.getElementById('coluna-bud');
-  const colStella = document.getElementById('coluna-stella');
-  const colFranziskaner = document.getElementById('coluna-franziskaner');
-  const colBecks = document.getElementById('coluna-becks');
-  const colFlute = document.getElementById('coluna-flute');
-  const colKioto1 = document.getElementById('coluna-kioto1');
-  const colKioto2 = document.getElementById('coluna-kioto2');
-  const colKioto3 = document.getElementById('coluna-kioto3');
+function abrirZoom(s,e){if(e)e.stopPropagation();if(!s)return;document.getElementById('img-zoom').src=s;document.getElementById('modal-zoom').style.display='flex'}
+function fecharZoom(){document.getElementById('modal-zoom').style.display='none'}
 
-  const qtd = selecionadas.length;
-  const apenasLeffeSelecionada = (qtd === 1 && selecionadas.includes('Leffe'));
+(function(){
+  const ipm=document.getElementById('input-pesquisa-maps'),bep=document.getElementById('btn-executar-pesquisa'),sb=document.getElementById('sugestoesEspacos'),ie=document.getElementById('input-estabelecimento'),im=document.getElementById('input-morada'),icp=document.getElementById('input-cp'),il=document.getElementById('input-localidade'),mf=document.getElementById('mapa-frame'),mc=document.getElementById('map-container'),cc=document.getElementById('caixa-confirmacao'),tc=document.getElementById('texto-confirmacao');
+  aplicarCapitalizacao(document.getElementById('input-departamento'),'tudo');
+  aplicarCapitalizacao(document.getElementById('input-processo-sgc'),'tudo');
+  aplicarCapitalizacao(ipm,'frase');aplicarCapitalizacao(ie,'palavras');aplicarCapitalizacao(im,'palavras');aplicarCapitalizacao(il,'palavras');
+  aplicarCapitalizacao(document.getElementById('input-resp-local'),'palavras');aplicarCapitalizacao(document.getElementById('input-resp-comercial'),'palavras');
+  document.querySelectorAll('#pedido textarea').forEach(ta=>aplicarCapitalizacao(ta,'frase'));
 
-  document.querySelectorAll('.chk-cerveja').forEach(cb => {
-    const choiceBox = cb.closest('.choice');
-    const pdWrap = choiceBox ? choiceBox.querySelector('.pd-qtd-wrap') : null;
-    if (pdWrap) {
-      if (isPerfectDraft && cb.checked) {
-        pdWrap.style.display = 'block';
-      } else {
-        pdWrap.style.display = 'none';
-      }
-    }
-  });
-
-  if (!isPerfectDraft && selecionadas.includes('Leffe')) {
-    wrapSubLeffe.style.display = 'block';
-    if (selectVarLeffe) {
-      selectVarLeffe.setAttribute('required', 'required');
-      if (selectVarLeffe.value !== '') {
-        selectVarLeffe.classList.remove('invalid');
-      }
-    }
-    if (optLeffeAmbas) {
-      if (apenasLeffeSelecionada) {
-        optLeffeAmbas.style.display = 'block';
-        optLeffeAmbas.disabled = false;
-        if (optLeffePlaceholder) optLeffePlaceholder.textContent = 'Variedade *...';
-      } else {
-        optLeffeAmbas.style.display = 'none';
-        optLeffeAmbas.disabled = true;
-        if (optLeffePlaceholder) optLeffePlaceholder.textContent = 'Blonde ou Brune *';
-        if (selectVarLeffe && selectVarLeffe.value === 'Ambas') {
-          selectVarLeffe.value = '';
-        }
-      }
-    }
-  } else {
-    wrapSubLeffe.style.display = 'none';
-    if (selectVarLeffe) {
-      selectVarLeffe.removeAttribute('required');
-      selectVarLeffe.classList.remove('invalid');
-    }
+  function preencher(n,m,cp,loc,raw){
+    ipm.value=capitalizarPrimeiraLetra(raw);im.value=capitalizarPalavras(m);icp.value=formatarCodigoPostal(cp);
+    const ac=document.getElementById('aviso-cp');if(ac){ac.style.display='none';icp.classList.remove('invalid')}
+    il.value=capitalizarPalavras(loc);const ai=document.getElementById('aviso-inline-estab');
+    if(pareceSerMorada(n,m)){ie.value='';if(ai){ai.innerHTML='📍 <strong>Morada preenchida!</strong> Escreva agora acima o <strong>Nome Comercial do Estabelecimento</strong> (ex: <em>Café Central</em>, <em>Restaurante X</em>).';ai.style.display='block'}setTimeout(()=>ie.focus(),100)}else{ie.value=capitalizarPalavras(n);if(ai)ai.style.display='none'}
+    sb.innerHTML='';mf.src=`https://maps.google.com/maps?q=${encodeURIComponent(raw+', Portugal')}&t=&z=16&ie=UTF8&iwloc=&output=embed`;mc.style.borderColor='#b78a45';cc.style.background='#f8f9fa';tc.textContent='📍 Local selecionado com sucesso! Confirme se está correto:';atualizarResumoLateral();
   }
 
-  if (isPerfectDraft) {
-    wrapEventoColuna.style.display = 'none';
-    seccaoColunas.style.display = 'none';
-    document.querySelectorAll('input[name="coluna_selecionada"]').forEach(cb => cb.checked = false);
-  } else if (operacaoVal === 'Evento') {
-    if (qtd > 0) {
-      wrapEventoColuna.style.display = 'block';
-      if (selectEventoColuna.value === 'sim') {
-        seccaoColunas.style.display = 'block';
-      } else {
-        seccaoColunas.style.display = 'none';
-      }
-    } else {
-      wrapEventoColuna.style.display = 'none';
-      seccaoColunas.style.display = 'none';
-    }
-  } else {
-    wrapEventoColuna.style.display = 'none';
-    if (qtd === 0) {
-      seccaoColunas.style.display = 'none';
-    } else {
-      seccaoColunas.style.display = 'block';
-    }
-  }
-
-  colBud.style.display = selecionadas.includes('Budweiser') ? 'flex' : 'none';
-  colStella.style.display = selecionadas.includes('Stella Artois') ? 'flex' : 'none';
-  colFranziskaner.style.display = selecionadas.includes('Franziskaner') ? 'flex' : 'none';
-  colBecks.style.display = selecionadas.includes("Beck's") ? 'flex' : 'none';
-  colFlute.style.display = selecionadas.includes('Leffe') ? 'flex' : 'none';
-
-  const leffeAmbasAtivo = (apenasLeffeSelecionada && selectVarLeffe && selectVarLeffe.value === 'Ambas');
-
-  if (selecionadas.includes('Outra')) {
-    colKioto1.style.display = 'flex';
-    colKioto2.style.display = 'flex';
-    colKioto3.style.display = 'flex';
-  } else {
-    colKioto1.style.display = (qtd >= 1) ? 'flex' : 'none';
-    colKioto2.style.display = (qtd >= 2 || leffeAmbasAtivo) ? 'flex' : 'none';
-    colKioto3.style.display = (qtd >= 3 || leffeAmbasAtivo) ? 'flex' : 'none';
-  }
-
-  document.querySelectorAll('.item-coluna').forEach(colLabel => {
-    if (colLabel.style.display === 'none') {
-      const cb = colLabel.querySelector('input[name="coluna_selecionada"]');
-      if (cb) cb.checked = false;
-    }
-  });
-
-  atualizarOpcoesRefrigeradoresGlobais();
-  atualizarResumoInstalacao();
-}
-
-function controlarColunaEvento() {
-  const selectEventoColuna = document.getElementById('select-evento-coluna');
-  const seccaoColunas = document.getElementById('seccao-colunas');
-  
-  if (selectEventoColuna.value === 'sim') {
-    seccaoColunas.style.display = 'block';
-  } else {
-    seccaoColunas.style.display = 'none';
-    document.querySelectorAll('input[name="coluna_selecionada"]').forEach(cb => cb.checked = false);
-  }
-  
-  atualizarOpcoesRefrigeradoresGlobais();
-  atualizarResumoInstalacao();
-}
-
-function obterImagemRefrigerador(nome) {
-  if (['V60', 'V100', 'V200'].includes(nome)) return 'refrigerador.png';
-  if (['V60 portátil', 'V100 portátil'].includes(nome)) return 'refrigeradorportatil1.png';
-  if (nome === 'V200 portátil - 2 Saídas') return 'refrigeradorportatil2.png';
-  return '';
-}
-
-function atualizarResumoInstalacao() {
-  const operacaoVal = document.getElementById('select-operacao').value;
-  const selectEventoColuna = document.getElementById('select-evento-coluna');
-  const colunasChecadas = Array.from(document.querySelectorAll('input[name="coluna_selecionada"]:checked'));
-  const boxColunas = document.getElementById('box-colunas-content');
-  
-  if (operacaoVal === 'Evento' && selectEventoColuna.value === 'nao') {
-    boxColunas.innerHTML = '<p style="font-size:12px; color:var(--muted); margin:15px 0;">Sem coluna (Apenas portátil)</p>';
-  } else if (colunasChecadas.length > 0) {
-    boxColunas.innerHTML = colunasChecadas.map(c => {
-      const imgPath = c.getAttribute('data-img');
-      const choiceBox = c.closest('.choice');
-      const selectFix = choiceBox.querySelector('.select-fixacao');
-      const fixacaoVal = selectFix ? selectFix.value : 'Grampo';
-      return `<img src="${imgPath}" class="img-thumb" alt="${c.value}"><div class="desc-label">${c.value}</div><span style="font-size:11px; color:var(--gold); font-weight:600; display:block; margin-top:3px;">Fixação: ${fixacaoVal}</span>`;
-    }).join('<hr style="border:0;border-top:1px solid #f0f0f0;margin:10px 0;">');
-  } else {
-    boxColunas.innerHTML = '<p style="font-size:12px; color:var(--muted); margin:15px 0;">Pendente</p>';
-  }
-
-  const wrapMetrosColRef = document.getElementById('wrap-metros-col-ref');
-  const boxMColRef = document.getElementById('resumo-box-m-col-ref');
-  const boxMRefBar = document.getElementById('resumo-box-m-ref-bar');
-
-  const temColunaVisivel = (operacaoVal === 'Nova instalação') || (operacaoVal === 'Evento' && selectEventoColuna.value === 'sim' && colunasChecadas.length > 0);
-
-  if (temColunaVisivel && operacaoVal !== 'Vistoria Técnica' && operacaoVal !== 'Instalação Punho Perfect Draft') {
-    if (wrapMetrosColRef) wrapMetrosColRef.style.display = 'block';
-    let mColRef = document.getElementById('input-metros-col-ref').value.trim();
-    if (mColRef) {
-      if (!mColRef.toLowerCase().includes('metro') && !mColRef.toLowerCase().endsWith('m')) {
-        mColRef += ' metros';
-      }
-      document.getElementById('txt-resumo-m-col-ref').textContent = mColRef;
-      boxMColRef.style.display = 'flex';
-    } else {
-      boxMColRef.style.display = 'none';
-    }
-  } else {
-    if (wrapMetrosColRef) wrapMetrosColRef.style.display = 'none';
-    if (boxMColRef) boxMColRef.style.display = 'none';
-  }
-
-  const wrapMetrosRefBar = document.getElementById('wrap-metros-ref-bar');
-  if (wrapMetrosRefBar && wrapMetrosRefBar.style.display !== 'none' && operacaoVal !== 'Vistoria Técnica' && operacaoVal !== 'Instalação Punho Perfect Draft') {
-    let mRefBar = document.getElementById('input-metros-ref-bar').value.trim();
-    if (mRefBar) {
-      if (!mRefBar.toLowerCase().includes('metro') && !mRefBar.toLowerCase().endsWith('m')) {
-        mRefBar += ' metros';
-      }
-      document.getElementById('txt-resumo-m-ref-bar').textContent = mRefBar;
-      boxMRefBar.style.display = 'flex';
-    } else {
-      boxMRefBar.style.display = 'none';
-    }
-  } else {
-    if (boxMRefBar) boxMRefBar.style.display = 'none';
-  }
-
-  const boxesRef = Array.from(document.querySelectorAll('.refrigerador-item-box'));
-  const boxRefrigeradorContent = document.getElementById('box-refrigerador-content');
-  let refHtml = '';
-
-  boxesRef.forEach(box => {
-    const tipo = box.querySelector('.select-ref-tipo').value;
-    const portatil = box.querySelector('.select-ref-portatil').value;
-    const qtd = box.querySelector('.input-ref-qtd').value || 1;
-
-    let modeloFinal = '';
-    if (tipo === 'Refrigerador portátil') {
-      modeloFinal = portatil;
-    } else if (['V60', 'V100', 'V200'].includes(tipo)) {
-      modeloFinal = tipo;
-    }
-
-    if (modeloFinal) {
-      const imgPath = obterImagemRefrigerador(modeloFinal);
-      refHtml += `
-        <div style="margin-bottom:6px;">
-          <img src="${imgPath}" class="img-thumb" alt="${modeloFinal}">
-          <div class="desc-label">${modeloFinal}</div>
-          <span class="badge-qtd">${qtd} Uni.</span>
-        </div>
-      `;
-    }
-  });
-
-  if (refHtml) {
-    boxRefrigeradorContent.innerHTML = refHtml;
-  } else {
-    boxRefrigeradorContent.innerHTML = '<p style="font-size:12px; color:var(--muted); margin:15px 0;">Pendente</p>';
-  }
-
-  const cervejasChecadas = Array.from(document.querySelectorAll('.chk-cerveja:checked'));
-  const boxBarrilLogos = document.getElementById('box-barril-logos');
-  const txtBarrilCervejas = document.getElementById('txt-barril-cervejas');
-  
-  boxBarrilLogos.classList.remove('multi-2', 'multi-3');
-  if (cervejasChecadas.length === 2) {
-    boxBarrilLogos.classList.add('multi-2');
-  } else if (cervejasChecadas.length >= 3) {
-    boxBarrilLogos.classList.add('multi-3');
-  }
-
-  if (cervejasChecadas.length > 0) {
-    boxBarrilLogos.innerHTML = cervejasChecadas.map(c => {
-      const logoPath = c.getAttribute('data-logo');
-      if (logoPath) {
-        return `<img src="${logoPath}" alt="${c.value}">`;
-      } else {
-        return `<span style="font-size:34px;">🍺</span>`;
-      }
-    }).join('');
-
-    const nomesMarcas = cervejasChecadas.map(c => obterNomeMarcaFormatado(c, false));
-    if (txtBarrilCervejas) {
-      txtBarrilCervejas.textContent = nomesMarcas.join(' + ');
-      txtBarrilCervejas.style.color = 'var(--ink)';
-    }
-  } else {
-    boxBarrilLogos.innerHTML = '';
-    if (txtBarrilCervejas) {
-      txtBarrilCervejas.textContent = 'Pendente';
-      txtBarrilCervejas.style.color = 'var(--muted)';
-    }
-  }
-
-  atualizarResumoLateral();
-}
-
-function abrirZoom(src, event) {
-  if (event) event.stopPropagation();
-  if (!src) return;
-  const modal = document.getElementById('modal-zoom');
-  const img = document.getElementById('img-zoom');
-  img.src = src;
-  modal.style.display = 'flex';
-}
-
-function fecharZoom() {
-  document.getElementById('modal-zoom').style.display = 'none';
-}
-
-(function() {
-  const inputPesquisaMaps = document.getElementById('input-pesquisa-maps');
-  const btnExecutarPesquisa = document.getElementById('btn-executar-pesquisa');
-  const sugestoesBox = document.getElementById('sugestoesEspacos');
-  
-  const inputEstabelecimento = document.getElementById('input-estabelecimento');
-  const inputMorada = document.getElementById('input-morada');
-  const inputCP = document.getElementById('input-cp');
-  const inputLocalidade = document.getElementById('input-localidade');
-  
-  const mapaFrame = document.getElementById('mapa-frame');
-  const mapContainer = document.getElementById('map-container');
-  const caixaConfirmacao = document.getElementById('caixa-confirmacao');
-  const textoConfirmacao = document.getElementById('texto-confirmacao');
-  const btnSim = document.getElementById('btn-morada-sim');
-  const btnNao = document.getElementById('btn-morada-nao');
-
-  const inputDepartamento = document.getElementById('input-departamento');
-  const inputProcessoSGC = document.getElementById('input-processo-sgc');
-  const inputRespLocal = document.getElementById('input-resp-local');
-  const inputRespComercial = document.getElementById('input-resp-comercial');
-
-  aplicarCapitalizacao(inputDepartamento, 'tudo');
-  aplicarCapitalizacao(inputProcessoSGC, 'tudo');
-  aplicarCapitalizacao(inputPesquisaMaps, 'frase');
-  aplicarCapitalizacao(inputEstabelecimento, 'palavras');
-  aplicarCapitalizacao(inputMorada, 'palavras');
-  aplicarCapitalizacao(inputLocalidade, 'palavras');
-  aplicarCapitalizacao(inputRespLocal, 'palavras');
-  aplicarCapitalizacao(inputRespComercial, 'palavras');
-
-  document.querySelectorAll('#pedido textarea').forEach(ta => {
-    aplicarCapitalizacao(ta, 'frase');
-  });
-
-  function preencherMoradaAutomaticamente(nome, morada, cp, localidade, rawName) {
-    inputPesquisaMaps.value = capitalizarPrimeiraLetra(rawName);
-    inputMorada.value = capitalizarPalavras(morada);
-    inputCP.value = formatarCodigoPostal(cp);
-    const avisoCP = document.getElementById('aviso-cp');
-    if (avisoCP) {
-      avisoCP.style.display = 'none';
-      inputCP.classList.remove('invalid');
-    }
-    inputLocalidade.value = capitalizarPalavras(localidade);
-
-    const avisoInline = document.getElementById('aviso-inline-estab');
-    if (pareceSerMorada(nome, morada)) {
-      inputEstabelecimento.value = '';
-      if (avisoInline) {
-        avisoInline.innerHTML = '📍 <strong>Morada preenchida!</strong> Escreva agora acima o <strong>Nome Comercial do Estabelecimento</strong> (ex: <em>Café Central</em>, <em>Restaurante X</em>).';
-        avisoInline.style.display = 'block';
-      }
-      setTimeout(() => inputEstabelecimento.focus(), 100);
-    } else {
-      inputEstabelecimento.value = capitalizarPalavras(nome);
-      if (avisoInline) avisoInline.style.display = 'none';
-    }
-
-    sugestoesBox.innerHTML = '';
-    mapaFrame.src = `https://maps.google.com/maps?q=${encodeURIComponent(rawName + ', Portugal')}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
-    mapContainer.style.borderColor = '#b78a45';
-    caixaConfirmacao.style.background = '#f8f9fa';
-    textoConfirmacao.textContent = '📍 Local selecionado com sucesso! Confirme se está correto:';
-    atualizarResumoLateral();
-  }
-
-  function realizarPesquisaNoMaps() {
-    let query = inputPesquisaMaps ? inputPesquisaMaps.value.trim() : '';
-    if (query.length < 3) {
-      alert('⚠️ Por favor, escreva pelo menos 3 caracteres para pesquisar.');
-      if (inputPesquisaMaps) inputPesquisaMaps.focus();
-      return;
-    }
-
-    sugestoesBox.innerHTML = '<div class="sugestao-item" style="justify-content:center; color:var(--gold); font-weight:600;">A procurar locais... ⏳</div>';
-    let urlArcGIS = `https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?singleLine=${encodeURIComponent(query + ', Portugal')}&f=json&maxLocations=8&outFields=PlaceName,StAddr,Postal,City,Region`;
-
-    fetch(urlArcGIS)
-      .then(response => {
-        if (!response.ok) throw new Error('Falha na rede (ArcGIS)');
-        return response.json();
-      })
-      .then(data => {
-        sugestoesBox.innerHTML = '';
-        if (!data.candidates || data.candidates.length === 0) {
-            sugestoesBox.innerHTML = '<div class="sugestao-item" style="color:#d9534f; font-weight:600;">Nenhum local encontrado. Verifique o nome ou preencha a morada manualmente em baixo.</div>';
-            return;
-        }
-
-        data.candidates.forEach(local => {
-            let attr = local.attributes || {};
-            let nomeLocal = attr.PlaceName || query;
-            let moradaCompleta = local.address || '';
-            let rua = attr.StAddr || moradaCompleta.split(',')[0] || '';
-            let cp = attr.Postal || '';
-            let loc = attr.City || attr.Region || '';
-
-            let item = document.createElement('div');
-            item.className = 'sugestao-item';
-            item.innerHTML = `<span>📍</span> <div style="display:flex; flex-direction:column;"><strong>${nomeLocal}</strong><span style="font-size:11px; color:var(--muted);">${moradaCompleta}</span></div>`;
-            
-            item.addEventListener('click', function(e) {
-                e.preventDefault();
-                preencherMoradaAutomaticamente(nomeLocal, rua || moradaCompleta, cp, loc, moradaCompleta);
-            });
-            sugestoesBox.appendChild(item);
-        });
-      })
-      .catch(err => {
-        tentarFallbackNominatim(query);
+  function pesquisar(){
+    let q=ipm?ipm.value.trim():'';if(q.length<3){alert('⚠️ Por favor, escreva pelo menos 3 caracteres para pesquisar.');if(ipm)ipm.focus();return}
+    sb.innerHTML='<div class="sugestao-item" style="justify-content:center;color:var(--gold);font-weight:600;">A procurar locais... ⏳</div>';
+    fetch(`https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?singleLine=${encodeURIComponent(q+', Portugal')}&f=json&maxLocations=8&outFields=PlaceName,StAddr,Postal,City,Region`)
+      .then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+        sb.innerHTML='';if(!d.candidates||d.candidates.length===0){sb.innerHTML='<div class="sugestao-item" style="color:#d9534f;font-weight:600;">Nenhum local encontrado. Verifique o nome ou preencha a morada manualmente em baixo.</div>';return}
+        d.candidates.forEach(l=>{let a=l.attributes||{},nl=a.PlaceName||q,mc2=l.address||'',r=a.StAddr||mc2.split(',')[0]||'',cp=a.Postal||'',lo=a.City||a.Region||'',it=document.createElement('div');it.className='sugestao-item';it.innerHTML=`<span>📍</span> <div style="display:flex;flex-direction:column;"><strong>${nl}</strong><span style="font-size:11px;color:var(--muted);">${mc2}</span></div>`;it.addEventListener('click',e=>{e.preventDefault();preencher(nl,r||mc2,cp,lo,mc2)});sb.appendChild(it)});
+      }).catch(()=>{
+        fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q)}&limit=6&countrycodes=pt&addressdetails=1`)
+          .then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+            sb.innerHTML='';if(d.length===0){sb.innerHTML='<div class="sugestao-item" style="color:#d9534f;font-weight:600;">Nenhum local encontrado. Tente outro nome ou preencha os dados manualmente.</div>';return}
+            d.forEach(l=>{let a=l.address||{},n=a.amenity||a.shop||a.tourism||a.leisure||a.building||l.display_name.split(',')[0],r=[a.road,a.house_number].filter(Boolean).join(', ')||a.suburb||'',cp=a.postcode||'',lo=a.city||a.town||a.village||a.municipality||'',it=document.createElement('div');it.className='sugestao-item';it.innerHTML=`<span>📍</span> <div><strong>${l.display_name}</strong></div>`;it.addEventListener('click',e=>{e.preventDefault();preencher(n,r||l.display_name,cp,lo,l.display_name)});sb.appendChild(it)});
+          }).catch(()=>{sb.innerHTML='<div class="sugestao-item" style="color:#d9534f;font-weight:600;">⚠️ Pesquisa automática indisponível. Por favor, preencha a morada manualmente em baixo.</div>'});
       });
   }
-
-  function tentarFallbackNominatim(query) {
-      let urlNominatim = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=6&countrycodes=pt&addressdetails=1`;
-      
-      fetch(urlNominatim)
-        .then(res => {
-            if (!res.ok) throw new Error('Erro Nominatim');
-            return res.json();
-        })
-        .then(data => {
-            sugestoesBox.innerHTML = '';
-            if (data.length === 0) {
-                sugestoesBox.innerHTML = '<div class="sugestao-item" style="color:#d9534f; font-weight:600;">Nenhum local encontrado. Tente outro nome ou preencha os dados manualmente.</div>';
-                return;
-            }
-            
-            data.forEach(local => {
-                let addr = local.address || {};
-                let nome = addr.amenity || addr.shop || addr.tourism || addr.leisure || addr.building || local.display_name.split(',')[0];
-                let rua = [addr.road, addr.house_number].filter(Boolean).join(', ') || addr.suburb || '';
-                let cp = addr.postcode || '';
-                let loc = addr.city || addr.town || addr.village || addr.municipality || '';
-
-                let item = document.createElement('div');
-                item.className = 'sugestao-item';
-                item.innerHTML = `<span>📍</span> <div><strong>${local.display_name}</strong></div>`;
-                
-                item.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    preencherMoradaAutomaticamente(nome, rua || local.display_name, cp, loc, local.display_name);
-                });
-                sugestoesBox.appendChild(item);
-            });
-        })
-        .catch(finalErr => {
-            sugestoesBox.innerHTML = '<div class="sugestao-item" style="color:#d9534f; font-weight:600;">⚠️ A firewall/rede bloqueou a pesquisa automática. Por favor, preencha a morada manualmente em baixo.</div>';
-        });
-  }
-
-  if (btnExecutarPesquisa) {
-    btnExecutarPesquisa.addEventListener('click', realizarPesquisaNoMaps);
-  }
-
-  if (inputPesquisaMaps) {
-    inputPesquisaMaps.addEventListener('keypress', function(e) {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        realizarPesquisaNoMaps();
-      }
-    });
-  }
-
-  document.addEventListener('click', function(e) {
-    if (sugestoesBox && inputPesquisaMaps && !inputPesquisaMaps.contains(e.target) && !sugestoesBox.contains(e.target) && btnExecutarPesquisa && !btnExecutarPesquisa.contains(e.target)) {
-      sugestoesBox.innerHTML = '';
-    }
-  });
-
-  if (btnSim) {
-    btnSim.addEventListener('click', function() {
-      mapContainer.style.borderColor = '#28a745';
-      caixaConfirmacao.style.background = '#e8f5e9';
-      textoConfirmacao.textContent = '📍 Localização confirmada com sucesso!';
-    });
-  }
-
-  if (btnNao) {
-    btnNao.addEventListener('click', function() {
-      mapContainer.style.borderColor = '#dc3545';
-      caixaConfirmacao.style.background = '#ffebee';
-      textoConfirmacao.textContent = '✏ Podes ajustar os campos em baixo manualmente.';
-      if (inputMorada) inputMorada.focus();
-    });
-  }
+  if(bep)bep.addEventListener('click',pesquisar);
+  if(ipm)ipm.addEventListener('keypress',e=>{if(e.key==='Enter'){e.preventDefault();pesquisar()}});
+  document.addEventListener('click',e=>{if(sb&&ipm&&!ipm.contains(e.target)&&!sb.contains(e.target)&&bep&&!bep.contains(e.target))sb.innerHTML=''});
+  document.getElementById('btn-morada-sim')?.addEventListener('click',()=>{mc.style.borderColor='#28a745';cc.style.background='#e8f5e9';tc.textContent='📍 Localização confirmada com sucesso!'});
+  document.getElementById('btn-morada-nao')?.addEventListener('click',()=>{mc.style.borderColor='#dc3545';cc.style.background='#ffebee';tc.textContent='✏ Podes ajustar os campos em baixo manualmente.';im?.focus()});
 })();
 
-function aplicarFormatacaoMetros(inputId) {
-  const el = document.getElementById(inputId);
-  if (!el) return;
+function aplicarFormatacaoMetros(id){const e=document.getElementById(id);if(!e)return;e.addEventListener('blur',function(){let v=this.value.trim();if(v!==''){let n=v.replace(/[^\d.,]/g,'');if(n!=='')this.value=n+' metros'}atualizarResumoInstalacao()});e.addEventListener('focus',function(){let v=this.value.trim();if(v.toLowerCase().includes('metro')||v.toLowerCase().endsWith('m'))this.value=v.replace(/[^\d.,]/g,'')})}
+aplicarFormatacaoMetros('input-metros-col-ref');aplicarFormatacaoMetros('input-metros-ref-bar');
 
-  el.addEventListener('blur', function() {
-    let val = this.value.trim();
-    if (val !== '') {
-      let num = val.replace(/[^\d.,]/g, '');
-      if (num !== '') {
-        this.value = num + ' metros';
-      }
-    }
-    atualizarResumoInstalacao();
-  });
-
-  el.addEventListener('focus', function() {
-    let val = this.value.trim();
-    if (val.toLowerCase().includes('metro') || val.toLowerCase().endsWith('m')) {
-      let num = val.replace(/[^\d.,]/g, '');
-      this.value = num;
-    }
-  });
+function atualizarExibicaoDatas(){
+  const so=document.getElementById('select-operacao'),nvt=document.getElementById('nota-vistoria-tecnica'),fdp=document.getElementById('field-data-pretendida'),ldp=document.getElementById('label-data-pretendida'),fdl=document.getElementById('field-data-levantamento'),pe=document.getElementById('painel-equipamentos'),prv=document.getElementById('painel-resumo-visual'),tpa=document.getElementById('titulo-painel-adicional'),tp3=document.getElementById('titulo-painel-3'),sp3=document.getElementById('sub-painel-3'),lmp3=document.getElementById('label-marcas-painel-3'),lop3=document.getElementById('label-obs-painel-3'),top3=document.getElementById('textarea-obs-painel-3'),slb=document.getElementById('subtitle-leffe-brune'),clb=document.getElementById('card-cerveja-leffe-blonde'),chklb=document.getElementById('chk-leffe-blonde'),cco=document.getElementById('card-cerveja-outra'),chko=document.getElementById('chk-outra'),wpdr=document.getElementById('wrap-perfect-draft-responsavel'),ssc=document.getElementById('side-sec-colunas'),ssr=document.getElementById('side-sec-refrigeradores'),stm=document.getElementById('side-titulo-marcas');
+  const v=so?so.value:'',isPD=(v==='Instalação Punho Perfect Draft');
+  if(isPD){pe.style.display='none';prv.style.display='none';tpa.textContent='4. Informações Adicionais';tp3.textContent='3. Punhos de Cerveja Perfect Draft';sp3.textContent='Selecione uma ou mais marcas de cerveja, indique a quantidade de punhos pretendidos e quem efetuará a montagem.';lmp3.textContent='Selecione as Marcas e Quantidades de Punhos Pretendidos *';lop3.textContent='Observações (Punhos Perfect Draft)';top3.placeholder='Notas específicas sobre os punhos ou entrega...';slb.style.display='block';clb.style.display='flex';cco.style.display='none';if(chko)chko.checked=false;wpdr.style.display='block';ssc.style.display='none';ssr.style.display='none';stm.textContent='Punhos Pretendidos'}
+  else{pe.style.display='block';prv.style.display='block';tpa.textContent='6. Informações Adicionais';tp3.textContent='3. Cerveja e Colunas';sp3.textContent='Selecione uma ou mais marcas de cerveja para consultar e selecionar as colunas pretendidas.';lmp3.textContent='Selecione as Marcas de Cerveja Pretendidas *';lop3.textContent='Observações (Cerveja e Colunas)';top3.placeholder='Notas específicas sobre marcas, colunas ou fixação...';slb.style.display='none';clb.style.display='none';if(chklb)chklb.checked=false;cco.style.display='flex';wpdr.style.display='none';ssc.style.display='block';ssr.style.display='block';stm.textContent='Marcas Pretendidas'}
+  if(v==='Evento'){const prt=document.querySelector('.select-ref-tipo');if(prt){prt.value='Refrigerador portátil';processarMudancaRefrigerador(prt);const ps=document.querySelector('.select-ref-portatil');if(ps&&(ps.value==='V60 portátil'||!ps.value))ps.value='V100 portátil'}}
+  if(v==='Vistoria Técnica'){nvt.style.display='block';fdp.style.display='none';fdl.style.display='none';document.getElementById('input-data-pretendida').value='';document.getElementById('input-data-levantamento').value=''}
+  else if(isPD){nvt.style.display='none';fdl.style.display='none';document.getElementById('input-data-levantamento').value='';atualizarModoPerfectDraft()}
+  else{nvt.style.display='none';if(v==='Nova instalação'){fdp.style.display='flex';ldp.textContent='Data da Instalação *';fdl.style.display='none'}else if(v==='Levantamento'){fdp.style.display='none';fdl.style.display='flex'}else if(v==='Evento'){fdp.style.display='flex';ldp.textContent='Data Pretendida *';fdl.style.display='flex'}else{fdp.style.display='flex';ldp.textContent='Data Pretendida';fdl.style.display='flex'}}
+  atualizarSelecaoCervejas();atualizarOpcoesRefrigeradoresGlobais();atualizarResumoInstalacao();
 }
 
-aplicarFormatacaoMetros('input-metros-col-ref');
-aplicarFormatacaoMetros('input-metros-ref-bar');
+document.getElementById('input-cp')?.addEventListener('input',function(e){const f=formatarCodigoPostal(e.target.value);e.target.value=f;const a=document.getElementById('aviso-cp');if(a){if(f.length>0&&!/^\d{4}-\d{3}$/.test(f)){a.style.display='block';this.classList.add('invalid')}else{a.style.display='none';this.classList.remove('invalid')}}atualizarResumoLateral()});
+function bindTel(id,avId){const el=document.getElementById(id),av=document.getElementById(avId);if(el&&av)el.addEventListener('input',function(e){let v=e.target.value.replace(/\D/g,'').substring(0,9);e.target.value=v;if(v.length>0&&!/^\d{9}$/.test(v)){av.style.display='block';el.classList.add('invalid')}else{av.style.display='none';el.classList.remove('invalid')}atualizarResumoLateral()})}
+bindTel('input-contacto','aviso-contacto');bindTel('input-tel-comercial','aviso-tel-comercial');
+document.addEventListener('DOMContentLoaded',atualizarResumoLateral);
 
-function atualizarExibicaoDatas() {
-  const selectOperacao = document.getElementById('select-operacao');
-  const notaVistoriaTecnica = document.getElementById('nota-vistoria-tecnica');
-  const fieldDataPretendida = document.getElementById('field-data-pretendida');
-  const labelDataPretendida = document.getElementById('label-data-pretendida');
-  const fieldDataLevantamento = document.getElementById('field-data-levantamento');
+const mce=document.getElementById('modal-confirmar-estab'),mine=document.getElementById('modal-input-novo-estab');
+aplicarCapitalizacao(mine,'palavras');
+document.getElementById('btn-modal-estab-corrigir').addEventListener('click',function(){const n=mine.value.trim();if(!n){alert('⚠️ Escreva o nome comercial do estabelecimento antes de continuar.');mine.focus();return}document.getElementById('input-estabelecimento').value=capitalizarPalavras(n);verificarAvisoInlineEstabelecimento();atualizarResumoLateral();mce.style.display='none';document.getElementById('btnSubmeterPedido').click()});
+document.getElementById('btn-modal-estab-manter').addEventListener('click',function(){mce.style.display='none';ignorarValidacaoEstabUmaVez=true;document.getElementById('btnSubmeterPedido').click()});
 
-  const painelEquipamentos = document.getElementById('painel-equipamentos');
-  const painelResumoVisual = document.getElementById('painel-resumo-visual');
-  const tituloPainelAdicional = document.getElementById('titulo-painel-adicional');
-  
-  const tituloPainel3 = document.getElementById('titulo-painel-3');
-  const subPainel3 = document.getElementById('sub-painel-3');
-  const labelMarcasPainel3 = document.getElementById('label-marcas-painel-3');
-  const labelObsPainel3 = document.getElementById('label-obs-painel-3');
-  const textareaObsPainel3 = document.getElementById('textarea-obs-painel-3');
-  
-  const subtitleLeffeBrune = document.getElementById('subtitle-leffe-brune');
-  const cardLeffeBlonde = document.getElementById('card-cerveja-leffe-blonde');
-  const chkLeffeBlonde = document.getElementById('chk-leffe-blonde');
-  const cardCervejaOutra = document.getElementById('card-cerveja-outra');
-  const chkOutra = document.getElementById('chk-outra');
-  const wrapPerfectDraftResp = document.getElementById('wrap-perfect-draft-responsavel');
-  
-  const sideSecColunas = document.getElementById('side-sec-colunas');
-  const sideSecRefrigeradores = document.getElementById('side-sec-refrigeradores');
-  const sideTituloMarcas = document.getElementById('side-titulo-marcas');
+document.getElementById('btnSubmeterPedido').addEventListener('click',function(){
+  const form=document.getElementById('pedido'),operacao=document.getElementById('select-operacao').value,isPD=(operacao==='Instalação Punho Perfect Draft');
+  document.querySelectorAll('.select-ref-tipo').forEach(s=>isPD?s.removeAttribute('required'):s.setAttribute('required','required'));
+  const chkLeffe=document.getElementById('chk-leffe'),svl=document.getElementById('select-variedade-leffe');
+  if(!isPD&&chkLeffe&&chkLeffe.checked&&svl)svl.setAttribute('required','required');else if(svl)svl.removeAttribute('required');
+  if(!form.reportValidity())return;
 
-  const valor = selectOperacao ? selectOperacao.value : '';
-  const isPerfectDraft = (valor === 'Instalação Punho Perfect Draft');
+  const estVal=document.getElementById('input-estabelecimento').value.trim(),morVal=document.getElementById('input-morada').value.trim();
+  if(!ignorarValidacaoEstabUmaVez&&pareceSerMorada(estVal,morVal)){
+    document.getElementById('modal-estab-detalhe').innerHTML=`<div><strong>Estabelecimento indicado:</strong> ${estVal}</div><div style="margin-top:4px;font-size:12px;color:var(--muted);"><strong>Morada indicada:</strong> ${morVal||'N/D'}</div>`;
+    mine.value='';mce.style.display='flex';setTimeout(()=>mine.focus(),80);return;
+  }
+  ignorarValidacaoEstabUmaVez=false;
 
-  if (isPerfectDraft) {
-    painelEquipamentos.style.display = 'none';
-    painelResumoVisual.style.display = 'none';
-    tituloPainelAdicional.textContent = '4. Informações Adicionais';
-    
-    tituloPainel3.textContent = '3. Punhos de Cerveja Perfect Draft';
-    subPainel3.textContent = 'Selecione uma ou mais marcas de cerveja, indique a quantidade de punhos pretendidos e quem efetuará a montagem.';
-    labelMarcasPainel3.textContent = 'Selecione as Marcas e Quantidades de Punhos Pretendidos *';
-    labelObsPainel3.textContent = 'Observações (Punhos Perfect Draft)';
-    textareaObsPainel3.placeholder = 'Notas específicas sobre os punhos ou entrega...';
+  const icp=document.getElementById('input-cp');if(icp&&!/^\d{4}-\d{3}$/.test(icp.value.trim())){alert('⚠️ O Código Postal tem de ter o formato 0000-000 (ex: 4578-456).');icp.focus();return}
+  const ic=document.getElementById('input-contacto');if(ic&&ic.value.length!==9){alert('⚠️ O número de telemóvel do local tem de ter exatamente 9 dígitos.');ic.focus();return}
+  const itc=document.getElementById('input-tel-comercial');if(itc&&itc.value.length!==9){alert('⚠️ O número de telemóvel do comercial tem de ter exatamente 9 dígitos.');itc.focus();return}
 
-    subtitleLeffeBrune.style.display = 'block';
-    cardLeffeBlonde.style.display = 'flex';
-    cardCervejaOutra.style.display = 'none';
-    if (chkOutra) chkOutra.checked = false;
-    wrapPerfectDraftResp.style.display = 'block';
+  const respPunho=document.getElementById('select-responsavel-punho')?.value,dpVal=document.getElementById('input-data-pretendida').value,dlVal=document.getElementById('input-data-levantamento').value;
+  if((operacao==='Nova instalação'||operacao==='Evento'||(isPD&&respPunho==='tecnico'))&&!dpVal){alert('⚠️ A "Data pretendida/instalação" é obrigatória para esta operação.');document.getElementById('input-data-pretendida').focus();return}
+  if((operacao==='Levantamento'||operacao==='Evento')&&!dlVal){alert('⚠️ A "Data de levantamento" é obrigatória para esta operação.');document.getElementById('input-data-levantamento').focus();return}
 
-    sideSecColunas.style.display = 'none';
-    sideSecRefrigeradores.style.display = 'none';
-    sideTituloMarcas.textContent = 'Punhos Pretendidos';
-  } else {
-    painelEquipamentos.style.display = 'block';
-    painelResumoVisual.style.display = 'block';
-    tituloPainelAdicional.textContent = '6. Informações Adicionais';
+  const cervSel=document.querySelectorAll('.chk-cerveja:checked');
+  if(cervSel.length===0){alert('⚠️ OBRIGATÓRIO: Tem de selecionar pelo menos uma marca de cerveja.');document.querySelector('.chk-cerveja').focus();return}
+  if(!isPD&&chkLeffe&&chkLeffe.checked&&svl&&!svl.value){svl.classList.add('invalid');alert(cervSel.length===1?'⚠️ OBRIGATÓRIO: Selecione a variedade de Leffe pretendida (Brune, Blonde ou Ambas).':'⚠️ OBRIGATÓRIO: Selecione a variedade de Leffe pretendida (Brune ou Blonde).');svl.focus();return}
 
-    tituloPainel3.textContent = '3. Cerveja e Colunas';
-    subPainel3.textContent = 'Selecione uma ou mais marcas de cerveja para consultar e selecionar as colunas pretendidas.';
-    labelMarcasPainel3.textContent = 'Selecione as Marcas de Cerveja Pretendidas *';
-    labelObsPainel3.textContent = 'Observações (Cerveja e Colunas)';
-    textareaObsPainel3.placeholder = 'Notas específicas sobre marcas, colunas ou fixação...';
-
-    subtitleLeffeBrune.style.display = 'none';
-    cardLeffeBlonde.style.display = 'none';
-    if (chkLeffeBlonde) chkLeffeBlonde.checked = false;
-    cardCervejaOutra.style.display = 'flex';
-    wrapPerfectDraftResp.style.display = 'none';
-
-    sideSecColunas.style.display = 'block';
-    sideSecRefrigeradores.style.display = 'block';
-    sideTituloMarcas.textContent = 'Marcas Pretendidas';
+  if(isPD){
+    for(let i=0;i<cervSel.length;i++){const cb=cervSel[i],nm=obterNomeMarcaFormatado(cb,true),iq=cb.closest('.choice')?.querySelector('.input-qtd-punho');if(!iq||!iq.value||parseInt(iq.value,10)<1){alert(`⚠️ OBRIGATÓRIO: Indique uma quantidade válida de punhos para ${nm}.`);iq?.focus();return}}
+  }else{
+    const sc=document.getElementById('seccao-colunas'),ccl=Array.from(document.querySelectorAll('input[name="coluna_selecionada"]:checked'));
+    if(sc.style.display==='block'&&ccl.length===0){alert('⚠️ OBRIGATÓRIO: Tem de selecionar a coluna pretendida.');return}
+    const wmc=document.getElementById('wrap-metros-col-ref'),rmc=document.getElementById('input-metros-col-ref')?.value.trim()||'';
+    if(wmc&&wmc.style.display!=='none'&&!rmc){alert('⚠️ OBRIGATÓRIO: Indique os metros de distância entre a coluna e o refrigerador.');document.getElementById('input-metros-col-ref').focus();return}
+    const boxes=document.querySelectorAll('.refrigerador-item-box');
+    for(let i=0;i<boxes.length;i++){const tp=boxes[i].querySelector('.select-ref-tipo');if(!tp.value){alert('⚠️ OBRIGATÓRIO: Selecione o tipo de refrigerador (ou "Não aplicável").');tp.focus();return}if(tp.value==='Refrigerador portátil'){const pt=boxes[i].querySelector('.select-ref-portatil');if(!pt.value){alert('⚠️ OBRIGATÓRIO: Selecione o modelo exato do refrigerador portátil.');pt.focus();return}}}
+    const wmr=document.getElementById('wrap-metros-ref-bar'),rmr=document.getElementById('input-metros-ref-bar')?.value.trim()||'';
+    if(wmr&&wmr.style.display!=='none'&&!rmr){alert('⚠️ OBRIGATÓRIO: Indique os metros de distância entre o refrigerador e o barril.');document.getElementById('input-metros-ref-bar').focus();return}
   }
 
-  if (valor === 'Evento') {
-    const primeiroRefTipo = document.querySelector('.select-ref-tipo');
-    if (primeiroRefTipo) {
-      primeiroRefTipo.value = 'Refrigerador portátil';
-      processarMudancaRefrigerador(primeiroRefTipo);
-      const portatilSelect = document.querySelector('.select-ref-portatil');
-      if (portatilSelect) {
-        if (portatilSelect.value === 'V60 portátil' || !portatilSelect.value) {
-          portatilSelect.value = 'V100 portátil';
-        }
-      }
-    }
+  const codCliente=document.getElementById('input-codigo-cliente').value.trim(),departamento=document.getElementById('input-departamento').value.trim(),processoSgc=document.getElementById('input-processo-sgc')?.value.trim(),estabelecimento=document.getElementById('input-estabelecimento').value||'N/D',morada=document.getElementById('input-morada').value||'N/D',cp=document.getElementById('input-cp').value||'',localidade=document.getElementById('input-localidade').value||'N/D',respLocal=document.getElementById('input-resp-local').value||'N/D',telLocal=formatarTelemovelVisual(document.getElementById('input-contacto').value||'N/D'),comercial=document.getElementById('input-resp-comercial').value||'N/D',telComercial=formatarTelemovelVisual(document.getElementById('input-tel-comercial').value||'N/D');
+  const obsTipoPedido=document.querySelector('textarea[name="obs_tipo_pedido"]').value.trim(),obsGeral=document.querySelector('textarea[name="observacoes"]').value.trim(),obsCervejaColunas=document.querySelector('textarea[name="obs_cerveja_colunas"]').value.trim(),obsEquipamentos=document.querySelector('textarea[name="obs_equipamentos"]').value.trim(),referenciasAdicionais=document.querySelector('textarea[name="referencias"]')?.value.trim(),notasAdicionais=document.querySelector('textarea[name="notas"]')?.value.trim();
+  const linkManualMaps=document.getElementById('input-link-maps')?.value.trim()||'',linkGoogleMaps=linkManualMaps!==''?linkManualMaps:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${estabelecimento}, ${morada}, ${cp} ${localidade} Portugal`)}`;
+
+  let prefixo="Novo Pedido";
+  if(operacao==='Evento')prefixo="Novo Evento";else if(operacao==='Nova instalação')prefixo="Novo Pedido Instalação";else if(operacao==='Levantamento')prefixo="Pedido de Levantamento";else if(operacao==='Vistoria Técnica')prefixo="Pedido de Vistoria Técnica";else if(isPD)prefixo=respPunho==='comercial'?"Requisição Punho Perfect Draft":"Instalação Punho Perfect Draft";
+
+  const tituloEmail=`${prefixo} - ${estabelecimento} (${departamento}) - ${codCliente}`;
+  const divisor="━━━━━━━━━━━━━━━━━━━━━━━━━\n";
+
+  let linhasDatas="";
+  if(operacao==='Nova instalação')linhasDatas=`• DATA DA INSTALAÇÃO: ${dpVal}\n`;
+  else if(operacao==='Levantamento')linhasDatas=`• DATA DE LEVANTAMENTO: ${dlVal}\n`;
+  else if(operacao==='Evento')linhasDatas=`• DATA PRETENDIDA (Início): ${dpVal}\n• DATA DE LEVANTAMENTO (Fim): ${dlVal}\n`;
+  else if(operacao==='Vistoria Técnica')linhasDatas=`• AGENDAMENTO: Técnico agenda diretamente com o cliente para a vistoria e posterior instalação\n`;
+  else if(isPD)linhasDatas=respPunho==='comercial'?`• MONTAGEM / ENTREGA: Montagem efetuada pelo comercial (Pedido apenas para requisitar o(s) punho(s))\n`:`• MONTAGEM: Instalação efetuada pelo técnico\n• DATA PRETENDIDA: ${dpVal}\n`;
+
+  let textoCorpo=`📌 ${tituloEmail}\n\nOlá,\n\nAbaixo encontram-se os detalhes técnicos do pedido registado:\n\n`+
+    divisor+"🏢 1. DADOS DO CLIENTE\n"+divisor+
+    `• ESTABELECIMENTO: ${estabelecimento}\n• CÓDIGO DE CLIENTE: ${codCliente}\n• DEPARTAMENTO: ${departamento}\n• PROCESSO SGC: ${processoSgc||'N/D'}\n• MORADA: ${morada}, ${cp} ${localidade}\n• RESP. LOCAL: ${respLocal}\n  Tel. Local: ${telLocal}\n• RESP. COMERCIAL: ${comercial}\n  Tel. Comercial: ${telComercial}\n• MAPA DE LOCALIZAÇÃO:\n  ${linkGoogleMaps}\n`+
+    (obsGeral?`• OBSERVAÇÕES CLIENTE: ${obsGeral}\n`:'')+"\n"+
+    divisor+"📝 2. TIPO DE PEDIDO\n"+divisor+
+    `• OPERAÇÃO: ${operacao}\n`+linhasDatas+(obsTipoPedido?`• OBSERVAÇÕES (Tipo de pedido): ${obsTipoPedido}\n`:'')+"\n";
+
+  if(isPD){
+    let punhosTxt=Array.from(cervSel).map(cb=>{const nm=obterNomeMarcaFormatado(cb,true),q=cb.closest('.choice')?.querySelector('.input-qtd-punho')?.value||1;return`   » ${nm} — Quantidade: ${q} punho(s)`}).join('\n');
+    textoCorpo+=divisor+"🍺 3. PUNHOS DE CERVEJA PERFECT DRAFT\n"+divisor+
+      `• RESPONSÁVEL PELA MONTAGEM: ${respPunho==='comercial'?'Comercial (Requisição de equipamento)':'Técnico AT Cervejas'}\n• PUNHOS REQUISITADOS:\n${punhosTxt}\n`+
+      (obsCervejaColunas?`• OBSERVAÇÕES (Punhos): ${obsCervejaColunas}\n`:'')+"\n"+
+      divisor+"💬 4. INFORMAÇÕES ADICIONAIS\n"+divisor+
+      `• REFERÊNCIAS ADICIONAIS: ${referenciasAdicionais||'Nenhuma'}\n• NOTAS TÉCNICAS: ${notasAdicionais||'Nenhuma'}\n\n`;
+  }else{
+    const cervejas=Array.from(cervSel).map(cb=>obterNomeMarcaFormatado(cb,false)).join(', ');
+    const colList=Array.from(document.querySelectorAll('input[name="coluna_selecionada"]:checked')),temCol=colList.length>0;
+    const colTxt=temCol?colList.map(c=>`   » ${c.value} (Fixação: ${c.closest('.choice')?.querySelector('.select-fixacao').value||'N/D'})`).join('\n'):'';
+    let rmc=document.getElementById('input-metros-col-ref')?.value.trim()||'';
+    const mColRef=rmc?(rmc.toLowerCase().includes('metro')||rmc.toLowerCase().endsWith('m')?rmc:rmc+' metros'):'N/D';
+    let refTxt='';document.querySelectorAll('.refrigerador-item-box').forEach(b=>{const tp=b.querySelector('.select-ref-tipo').value,pt=b.querySelector('.select-ref-portatil')?.value||'',q=b.querySelector('.input-ref-qtd').value||'1';if(tp)refTxt+=`   » ${(tp==='Refrigerador portátil'&&pt)?pt:tp} (Quantidade: ${q})\n`});
+    const wmr=document.getElementById('wrap-metros-ref-bar');let rmr=document.getElementById('input-metros-ref-bar')?.value.trim()||'';
+    let mRefBar='N/A';if(wmr&&wmr.style.display!=='none'&&operacao!=='Vistoria Técnica')mRefBar=rmr?(rmr.toLowerCase().includes('metro')||rmr.toLowerCase().endsWith('m')?rmr:rmr+' metros'):'N/D';
+    let blocoCol=`• MARCAS: ${cervejas}\n`+(temCol?`• COLUNAS SELECIONADAS:\n${colTxt}\n`:'');
+    const mostrarDistCol=(operacao!=='Levantamento'&&operacao!=='Vistoria Técnica'&&temCol);
+    textoCorpo+=divisor+"🍺 3. CERVEJA E COLUNAS\n"+divisor+blocoCol+
+      (mostrarDistCol?`• DISTÂNCIA (Coluna -> Refrigerador): ${mColRef}\n`:'')+
+      (obsCervejaColunas?`• OBSERVAÇÕES (Cerveja/Colunas): ${obsCervejaColunas}\n`:'')+"\n"+
+      divisor+"❄️ 4. REFRIGERADORES E EQUIPAMENTOS\n"+divisor+`• EQUIPAMENTOS:\n${refTxt}`+
+      (mRefBar.includes('N/A')?'':`• DISTÂNCIA (Refrigerador -> Barril): ${mRefBar}\n`)+
+      (obsEquipamentos?`• OBSERVAÇÕES (Equipamentos): ${obsEquipamentos}\n`:'')+"\n"+
+      divisor+"💬 5. INFORMAÇÕES ADICIONAIS\n"+divisor+
+      `• REFERÊNCIAS ADICIONAIS: ${referenciasAdicionais||'Nenhuma'}\n• NOTAS TÉCNICAS: ${notasAdicionais||'Nenhuma'}\n\n`;
   }
 
-  if (valor === 'Vistoria Técnica') {
-    notaVistoriaTecnica.style.display = 'block';
-    fieldDataPretendida.style.display = 'none';
-    fieldDataLevantamento.style.display = 'none';
-    document.getElementById('input-data-pretendida').value = '';
-    document.getElementById('input-data-levantamento').value = '';
-  } else if (isPerfectDraft) {
-    notaVistoriaTecnica.style.display = 'none';
-    fieldDataLevantamento.style.display = 'none';
-    document.getElementById('input-data-levantamento').value = '';
-    atualizarModoPerfectDraft();
-  } else {
-    notaVistoriaTecnica.style.display = 'none';
-    if (valor === 'Nova instalação') {
-      fieldDataPretendida.style.display = 'flex';
-      labelDataPretendida.textContent = 'Data da Instalação *';
-      fieldDataLevantamento.style.display = 'none';
-    } else if (valor === 'Levantamento') {
-      fieldDataPretendida.style.display = 'none';
-      fieldDataLevantamento.style.display = 'flex';
-    } else if (valor === 'Evento') {
-      fieldDataPretendida.style.display = 'flex';
-      labelDataPretendida.textContent = 'Data Pretendida *';
-      fieldDataLevantamento.style.display = 'flex';
-    } else {
-      fieldDataPretendida.style.display = 'flex';
-      labelDataPretendida.textContent = 'Data Pretendida';
-      fieldDataLevantamento.style.display = 'flex';
-    }
-  }
-  
-  atualizarSelecaoCervejas();
-  atualizarOpcoesRefrigeradoresGlobais();
-  atualizarResumoInstalacao();
-}
-
-const inputCP = document.getElementById('input-cp');
-const avisoCP = document.getElementById('aviso-cp');
-if (inputCP) {
-  inputCP.addEventListener('input', function(e) {
-    const formatado = formatarCodigoPostal(e.target.value);
-    e.target.value = formatado;
-    const cpRegex = /^\d{4}-\d{3}$/;
-    if (avisoCP) {
-      if (formatado.length > 0 && !cpRegex.test(formatado)) {
-        avisoCP.style.display = 'block';
-        inputCP.classList.add('invalid');
-      } else {
-        avisoCP.style.display = 'none';
-        inputCP.classList.remove('invalid');
-      }
-    }
-    atualizarResumoLateral();
-  });
-}
-
-const inputContacto = document.getElementById('input-contacto');
-const avisoContacto = document.getElementById('aviso-contacto');
-if (inputContacto && avisoContacto) {
-  inputContacto.addEventListener('input', function(e) {
-    let val = e.target.value.replace(/\D/g, '');
-    if (val.length > 9) val = val.substring(0, 9);
-    e.target.value = val;
-    const phoneRegex = /^\d{9}$/;
-    if (val.length > 0 && !phoneRegex.test(val)) {
-      avisoContacto.style.display = 'block';
-      inputContacto.classList.add('invalid');
-    } else {
-      avisoContacto.style.display = 'none';
-      inputContacto.classList.remove('invalid');
-    }
-    atualizarResumoLateral();
-  });
-}
-
-const inputTelComercial = document.getElementById('input-tel-comercial');
-const avisoTelComercial = document.getElementById('aviso-tel-comercial');
-if (inputTelComercial && avisoTelComercial) {
-  inputTelComercial.addEventListener('input', function(e) {
-    let val = e.target.value.replace(/\D/g, '');
-    if (val.length > 9) val = val.substring(0, 9);
-    e.target.value = val;
-    const phoneRegex = /^\d{9}$/;
-    if (val.length > 0 && !phoneRegex.test(val)) {
-      avisoTelComercial.style.display = 'block';
-      inputTelComercial.classList.add('invalid');
-    } else {
-      avisoTelComercial.style.display = 'none';
-      inputTelComercial.classList.remove('invalid');
-    }
-    atualizarResumoLateral();
-  });
-}
-
-document.addEventListener('DOMContentLoaded', function() {
-  atualizarResumoLateral();
-});
-
-const modalConfirmarEstab = document.getElementById('modal-confirmar-estab');
-const modalInputNovoEstab = document.getElementById('modal-input-novo-estab');
-aplicarCapitalizacao(modalInputNovoEstab, 'palavras');
-
-document.getElementById('btn-modal-estab-corrigir').addEventListener('click', function() {
-  const novoNome = modalInputNovoEstab.value.trim();
-  if (!novoNome) {
-    alert('⚠️ Escreva o nome comercial do estabelecimento antes de continuar.');
-    modalInputNovoEstab.focus();
-    return;
-  }
-  const inputEstab = document.getElementById('input-estabelecimento');
-  inputEstab.value = capitalizarPalavras(novoNome);
-  verificarAvisoInlineEstabelecimento();
-  atualizarResumoLateral();
-  modalConfirmarEstab.style.display = 'none';
-  document.getElementById('btnSubmeterPedido').click();
-});
-
-document.getElementById('btn-modal-estab-manter').addEventListener('click', function() {
-  modalConfirmarEstab.style.display = 'none';
-  ignorarValidacaoEstabUmaVez = true;
-  document.getElementById('btnSubmeterPedido').click();
-});
-
-document.getElementById('btnSubmeterPedido').addEventListener('click', function () {
-  const form = document.getElementById('pedido');
-  const operacao = document.getElementById('select-operacao').value;
-  const isPerfectDraft = (operacao === 'Instalação Punho Perfect Draft');
-  
-  const selectsRef = document.querySelectorAll('.select-ref-tipo');
-  if (isPerfectDraft) {
-    selectsRef.forEach(s => s.removeAttribute('required'));
-  } else {
-    selectsRef.forEach(s => s.setAttribute('required', 'required'));
-  }
-
-  const chkLeffe = document.getElementById('chk-leffe');
-  const selectVarLeffe = document.getElementById('select-variedade-leffe');
-  if (!isPerfectDraft && chkLeffe && chkLeffe.checked && selectVarLeffe) {
-    selectVarLeffe.setAttribute('required', 'required');
-  } else if (selectVarLeffe) {
-    selectVarLeffe.removeAttribute('required');
-  }
-
-  if (!form.reportValidity()) {
-    return; 
-  }
-
-  const inputEstabVal = document.getElementById('input-estabelecimento').value.trim();
-  const inputMoradaVal = document.getElementById('input-morada').value.trim();
-
-  if (!ignorarValidacaoEstabUmaVez && pareceSerMorada(inputEstabVal, inputMoradaVal)) {
-    const detalheBox = document.getElementById('modal-estab-detalhe');
-    detalheBox.innerHTML = `
-      <div><strong>Estabelecimento indicado:</strong> ${inputEstabVal}</div>
-      <div style="margin-top:4px; font-size:12px; color:var(--muted);"><strong>Morada indicada:</strong> ${inputMoradaVal || 'N/D'}</div>
-    `;
-    modalInputNovoEstab.value = '';
-    modalConfirmarEstab.style.display = 'flex';
-    setTimeout(() => modalInputNovoEstab.focus(), 80);
-    return;
-  }
-  ignorarValidacaoEstabUmaVez = false;
-
-  const inputCPVal = document.getElementById('input-cp');
-  if (inputCPVal && !/^\d{4}-\d{3}$/.test(inputCPVal.value.trim())) {
-    alert('⚠️ O Código Postal tem de ter o formato 0000-000 (ex: 4578-456).');
-    inputCPVal.focus();
-    return;
-  }
-
-  const inputContacto = document.getElementById('input-contacto');
-  if (inputContacto && inputContacto.value.length !== 9) {
-    alert('⚠️ O número de telemóvel do local tem de ter exatamente 9 dígitos.');
-    inputContacto.focus();
-    return;
-  }
-
-  const inputTelComercial = document.getElementById('input-tel-comercial');
-  if (inputTelComercial && inputTelComercial.value.length !== 9) {
-    alert('⚠️ O número de telemóvel do comercial tem de ter exatamente 9 dígitos.');
-    inputTelComercial.focus();
-    return;
-  }
-
-  const respPunho = document.getElementById('select-responsavel-punho')?.value;
-  const dataPretendidaVal = document.getElementById('input-data-pretendida').value;
-  const dataLevantamentoVal = document.getElementById('input-data-levantamento').value;
-
-  const precisaDataPretendida = (operacao === 'Nova instalação' || operacao === 'Evento' || (isPerfectDraft && respPunho === 'tecnico'));
-
-  if (precisaDataPretendida && !dataPretendidaVal) {
-    alert('⚠️ A "Data pretendida/instalação" é obrigatória para esta operação.');
-    document.getElementById('input-data-pretendida').focus();
-    return;
-  }
-  if ((operacao === 'Levantamento' || operacao === 'Evento') && !dataLevantamentoVal) {
-    alert('⚠️ A "Data de levantamento" é obrigatória para esta operação.');
-    document.getElementById('input-data-levantamento').focus();
-    return;
-  }
-
-  const cervejasSelecionadas = document.querySelectorAll('.chk-cerveja:checked');
-  if (cervejasSelecionadas.length === 0) {
-    alert('⚠️ OBRIGATÓRIO: Tem de selecionar pelo menos uma marca de cerveja.');
-    document.querySelector('.chk-cerveja').focus();
-    return;
-  }
-
-  if (!isPerfectDraft && chkLeffe && chkLeffe.checked && selectVarLeffe && !selectVarLeffe.value) {
-    selectVarLeffe.classList.add('invalid');
-    const apenasLeffe = (cervejasSelecionadas.length === 1);
-    alert(apenasLeffe
-      ? '⚠️ OBRIGATÓRIO: Selecione a variedade de Leffe pretendida (Brune, Blonde ou Ambas).'
-      : '⚠️ OBRIGATÓRIO: Selecione a variedade de Leffe pretendida (Brune ou Blonde).'
-    );
-    selectVarLeffe.focus();
-    return;
-  }
-
-  if (isPerfectDraft) {
-    for (let i = 0; i < cervejasSelecionadas.length; i++) {
-      const cb = cervejasSelecionadas[i];
-      const nomeMarca = obterNomeMarcaFormatado(cb, true);
-      const choiceBox = cb.closest('.choice');
-      const inputQtd = choiceBox?.querySelector('.input-qtd-punho');
-      if (!inputQtd || !inputQtd.value || parseInt(inputQtd.value, 10) < 1) {
-        alert(`⚠️ OBRIGATÓRIO: Indique uma quantidade válida de punhos para ${nomeMarca}.`);
-        if (inputQtd) inputQtd.focus();
-        return;
-      }
-    }
-  } else {
-    const seccaoColunas = document.getElementById('seccao-colunas');
-    const colunasChecadasList = Array.from(document.querySelectorAll('input[name="coluna_selecionada"]:checked'));
-    if (seccaoColunas.style.display === 'block' && colunasChecadasList.length === 0) {
-      alert('⚠️ OBRIGATÓRIO: Tem de selecionar a coluna pretendida.');
-      return;
-    }
-
-    const wrapMetrosCol = document.getElementById('wrap-metros-col-ref');
-    let rawMetrosCol = document.getElementById('input-metros-col-ref') ? document.getElementById('input-metros-col-ref').value.trim() : '';
-    if (wrapMetrosCol && wrapMetrosCol.style.display !== 'none' && !rawMetrosCol) {
-      alert('⚠️ OBRIGATÓRIO: Indique os metros de distância entre a coluna e o refrigerador.');
-      document.getElementById('input-metros-col-ref').focus();
-      return;
-    }
-
-    const boxesRef = document.querySelectorAll('.refrigerador-item-box');
-    for (let i = 0; i < boxesRef.length; i++) {
-      const box = boxesRef[i];
-      const tipo = box.querySelector('.select-ref-tipo');
-      if (!tipo.value) {
-        alert('⚠️ OBRIGATÓRIO: Selecione o tipo de refrigerador (ou "Não aplicável").');
-        tipo.focus();
-        return;
-      }
-      if (tipo.value === 'Refrigerador portátil') {
-        const portatil = box.querySelector('.select-ref-portatil');
-        if (!portatil.value) {
-          alert('⚠️ OBRIGATÓRIO: Selecione o modelo exato do refrigerador portátil.');
-          portatil.focus();
-          return;
-        }
-      }
-    }
-
-    const wrapMetrosRefBar = document.getElementById('wrap-metros-ref-bar');
-    let rawMetrosRef = document.getElementById('input-metros-ref-bar') ? document.getElementById('input-metros-ref-bar').value.trim() : '';
-    if (wrapMetrosRefBar && wrapMetrosRefBar.style.display !== 'none' && !rawMetrosRef) {
-      alert('⚠️ OBRIGATÓRIO: Indique os metros de distância entre o refrigerador e o barril.');
-      document.getElementById('input-metros-ref-bar').focus();
-      return;
-    }
-  }
-
-  const inputCodCliente = document.getElementById('input-codigo-cliente');
-  const inputDepartamento = document.getElementById('input-departamento');
-  
-  const codCliente = inputCodCliente.value.trim();
-  const departamento = inputDepartamento.value.trim();
-  const processoSgc = document.getElementById('input-processo-sgc')?.value.trim();
-  const estabelecimento = document.getElementById('input-estabelecimento').value || 'N/D';
-  const morada = document.getElementById('input-morada').value || 'N/D';
-  const cp = document.getElementById('input-cp').value || '';
-  const localidade = document.getElementById('input-localidade').value || 'N/D';
-  const respLocal = document.getElementById('input-resp-local').value || 'N/D';
-  const telLocal = formatarTelemovelVisual(document.getElementById('input-contacto').value || 'N/D');
-  const comercial = document.getElementById('input-resp-comercial').value || 'N/D';
-  const telComercial = formatarTelemovelVisual(document.getElementById('input-tel-comercial').value || 'N/D');
-  
-  const obsTipoPedido = document.querySelector('textarea[name="obs_tipo_pedido"]').value.trim();
-  const obsGeral = document.querySelector('textarea[name="observacoes"]').value.trim();
-  const obsCervejaColunas = document.querySelector('textarea[name="obs_cerveja_colunas"]').value.trim();
-  const obsEquipamentos = document.querySelector('textarea[name="obs_equipamentos"]').value.trim();
-  const referenciasAdicionais = document.querySelector('textarea[name="referencias"]')?.value.trim();
-  const notasAdicionais = document.querySelector('textarea[name="notas"]')?.value.trim();
-
-  const linkManualMaps = document.getElementById('input-link-maps') ? document.getElementById('input-link-maps').value.trim() : '';
-  const queryMapa = encodeURIComponent(`${estabelecimento}, ${morada}, ${cp} ${localidade} Portugal`);
-  const linkGoogleMaps = linkManualMaps !== '' ? linkManualMaps : `https://www.google.com/maps/search/?api=1&query=${queryMapa}`;
-
-  let prefixoAssunto = "Novo Pedido";
-  if (operacao === 'Evento') {
-    prefixoAssunto = "Novo Evento";
-  } else if (operacao === 'Nova instalação') {
-    prefixoAssunto = "Novo Pedido Instalação";
-  } else if (operacao === 'Levantamento') {
-    prefixoAssunto = "Pedido de Levantamento";
-  } else if (operacao === 'Vistoria Técnica') {
-    prefixoAssunto = "Pedido de Vistoria Técnica";
-  } else if (isPerfectDraft) {
-    prefixoAssunto = respPunho === 'comercial' ? "Requisição Punho Perfect Draft" : "Instalação Punho Perfect Draft";
-  }
-
-  const emailDestino = "at.cervejas@deltacafes.com";
-  const tituloEmail = `${prefixoAssunto} - ${estabelecimento} (${departamento}) - ${codCliente}`;
-  const assunto = encodeURIComponent(tituloEmail);
-  
-  const displayProcessoSgc = processoSgc ? processoSgc : 'N/D';
-  // Linha de 20 caracteres: cabe perfeitamente numa única linha nos telemóveis iOS e Android sem partir
-  const divisor = "━━━━━━━━━━━━━━━━━━━━\n";
-  
-  let linhasDatas = "";
-  if (operacao === 'Nova instalação') {
-    linhasDatas = `• DATA DA INSTALAÇÃO: ${dataPretendidaVal}\n`;
-  } else if (operacao === 'Levantamento') {
-    linhasDatas = `• DATA DE LEVANTAMENTO: ${dataLevantamentoVal}\n`;
-  } else if (operacao === 'Evento') {
-    linhasDatas = `• DATA PRETENDIDA (Início): ${dataPretendidaVal}\n` +
-                  `• DATA DE LEVANTAMENTO (Fim): ${dataLevantamentoVal}\n`;
-  } else if (operacao === 'Vistoria Técnica') {
-    linhasDatas = `• AGENDAMENTO: Técnico agenda diretamente com o cliente para a vistoria e posterior instalação\n`;
-  } else if (isPerfectDraft) {
-    if (respPunho === 'comercial') {
-      linhasDatas = `• MONTAGEM / ENTREGA: Montagem efetuada pelo comercial (Pedido apenas para requisitar o(s) punho(s))\n`;
-    } else {
-      linhasDatas = `• MONTAGEM: Instalação efetuada pelo técnico\n` +
-                    `• DATA PRETENDIDA: ${dataPretendidaVal}\n`;
-    }
-  }
-
-  let textoCorpo = 
-    `📌 ${tituloEmail}\n\n` +
-    "Olá,\n\n" +
-    "Abaixo encontram-se os detalhes técnicos do pedido registado:\n\n" +
-    
-    divisor +
-    "🏢 1. DADOS DO CLIENTE\n" +
-    divisor +
-    `• ESTABELECIMENTO: ${estabelecimento}\n` +
-    `• CÓDIGO DE CLIENTE: ${codCliente}\n` +
-    `• DEPARTAMENTO: ${departamento}\n` +
-    `• PROCESSO SGC: ${displayProcessoSgc}\n` +
-    `• MORADA: ${morada}, ${cp} ${localidade}\n` +
-    `• RESP. LOCAL: ${respLocal}\n` +
-    `  Tel. Local: ${telLocal}\n` +
-    `• RESP. COMERCIAL: ${comercial}\n` +
-    `  Tel. Comercial: ${telComercial}\n` +
-    `• MAPA DE LOCALIZAÇÃO:\n  ${linkGoogleMaps}\n` +
-    (obsGeral ? `• OBSERVAÇÕES CLIENTE: ${obsGeral}\n` : '') +
-    "\n" +
-    
-    divisor +
-    "📝 2. TIPO DE PEDIDO\n" +
-    divisor +
-    `• OPERAÇÃO: ${operacao}\n` +
-    linhasDatas +
-    (obsTipoPedido ? `• OBSERVAÇÕES (Tipo de pedido): ${obsTipoPedido}\n` : '') +
-    "\n";
-
-  if (isPerfectDraft) {
-    let punhosTxt = Array.from(cervejasSelecionadas).map(cb => {
-      const nomeMarca = obterNomeMarcaFormatado(cb, true);
-      const choiceBox = cb.closest('.choice');
-      const qtdPunho = choiceBox?.querySelector('.input-qtd-punho')?.value || 1;
-      return `   » ${nomeMarca} — Quantidade: ${qtdPunho} punho(s)`;
-    }).join('\n');
-
-    textoCorpo +=
-      divisor +
-      "🍺 3. PUNHOS DE CERVEJA PERFECT DRAFT\n" +
-      divisor +
-      `• RESPONSÁVEL PELA MONTAGEM: ${respPunho === 'comercial' ? 'Comercial (Requisição de equipamento)' : 'Técnico AT Cervejas'}\n` +
-      `• PUNHOS REQUISITADOS:\n${punhosTxt}\n` +
-      (obsCervejaColunas ? `• OBSERVAÇÕES (Punhos): ${obsCervejaColunas}\n` : '') +
-      "\n" +
-      divisor +
-      "💬 4. INFORMAÇÕES ADICIONAIS\n" +
-      divisor +
-      `• REFERÊNCIAS ADICIONAIS: ${referenciasAdicionais || 'Nenhuma'}\n` +
-      `• NOTAS TÉCNICAS: ${notasAdicionais || 'Nenhuma'}\n\n`;
-  } else {
-    const cervejas = Array.from(cervejasSelecionadas).map(cb => obterNomeMarcaFormatado(cb, false)).join(', ');
-
-    const colunasChecadasList = Array.from(document.querySelectorAll('input[name="coluna_selecionada"]:checked'));
-    const temColunasSelecionadas = colunasChecadasList.length > 0;
-    let colunasTxt = '';
-    if (temColunasSelecionadas) {
-      colunasTxt = colunasChecadasList.map(c => {
-        const choiceBox = c.closest('.choice');
-        const fixacao = choiceBox ? choiceBox.querySelector('.select-fixacao').value : 'N/D';
-        return `   » ${c.value} (Fixação: ${fixacao})`;
-      }).join('\n');
-    }
-
-    let rawMetrosCol = document.getElementById('input-metros-col-ref') ? document.getElementById('input-metros-col-ref').value.trim() : '';
-    const metrosColunaRef = rawMetrosCol ? (rawMetrosCol.toLowerCase().includes('metro') || rawMetrosCol.toLowerCase().endsWith('m') ? rawMetrosCol : rawMetrosCol + ' metros') : 'N/D';
-
-    const boxesRef = document.querySelectorAll('.refrigerador-item-box');
-    let refrigeradoresTxt = '';
-    boxesRef.forEach((box) => {
-      const tipo = box.querySelector('.select-ref-tipo').value;
-      const portatil = box.querySelector('.select-ref-portatil') ? box.querySelector('.select-ref-portatil').value : '';
-      const qtd = box.querySelector('.input-ref-qtd').value || '1';
-      if (tipo) {
-        const modelo = (tipo === 'Refrigerador portátil' && portatil) ? portatil : tipo;
-        refrigeradoresTxt += `   » ${modelo} (Quantidade: ${qtd})\n`;
-      }
-    });
-
-    const wrapMetrosRefBar = document.getElementById('wrap-metros-ref-bar');
-    let rawMetrosRef = document.getElementById('input-metros-ref-bar') ? document.getElementById('input-metros-ref-bar').value.trim() : '';
-    let metrosRefBarril = 'N/A';
-    if (wrapMetrosRefBar && wrapMetrosRefBar.style.display !== 'none' && operacao !== 'Vistoria Técnica') {
-      metrosRefBarril = rawMetrosRef ? (rawMetrosRef.toLowerCase().includes('metro') || rawMetrosRef.toLowerCase().endsWith('m') ? rawMetrosRef : rawMetrosRef + ' metros') : 'N/D';
-    }
-
-    let blocoColunasTxt = `• MARCAS: ${cervejas}\n`;
-    if (temColunasSelecionadas) {
-      blocoColunasTxt += `• COLUNAS SELECIONADAS:\n${colunasTxt}\n`;
-    }
-
-    const mostrarDistanciaColuna = (operacao !== 'Levantamento' && operacao !== 'Vistoria Técnica' && temColunasSelecionadas);
-
-    textoCorpo +=
-      divisor +
-      "🍺 3. CERVEJA E COLUNAS\n" +
-      divisor +
-      blocoColunasTxt +
-      (mostrarDistanciaColuna ? `• DISTÂNCIA (Coluna -> Refrigerador): ${metrosColunaRef}\n` : '') +
-      (obsCervejaColunas ? `• OBSERVAÇÕES (Cerveja/Colunas): ${obsCervejaColunas}\n` : '') +
-      "\n" +
-      
-      divisor +
-      "❄️ 4. REFRIGERADORES E EQUIPAMENTOS\n" +
-      divisor +
-      `• EQUIPAMENTOS:\n${refrigeradoresTxt}` +
-      (metrosRefBarril.includes('N/A') ? '' : `• DISTÂNCIA (Refrigerador -> Barril): ${metrosRefBarril}\n`) +
-      (obsEquipamentos ? `• OBSERVAÇÕES (Equipamentos): ${obsEquipamentos}\n` : '') +
-      "\n" +
-      
-      divisor +
-      "💬 5. INFORMAÇÕES ADICIONAIS\n" +
-      divisor +
-      `• REFERÊNCIAS ADICIONAIS: ${referenciasAdicionais || 'Nenhuma'}\n` +
-      `• NOTAS TÉCNICAS: ${notasAdicionais || 'Nenhuma'}\n\n`;
-  }
-
-  textoCorpo +=
-    "--\n" +
-    "Com os melhores cumprimentos,";
-
-  window.location.href = `mailto:${emailDestino}?subject=${assunto}&body=${encodeURIComponent(textoCorpo)}`;
+  textoCorpo+="--\nCom os melhores cumprimentos,";
+  window.location.href=`mailto:at.cervejas@deltacafes.com?subject=${encodeURIComponent(tituloEmail)}&body=${encodeURIComponent(textoCorpo)}`;
 });
 </script>
 </body>
