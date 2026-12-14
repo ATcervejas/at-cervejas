@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>AT Cervejas | Pedido de Equipamentos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -510,6 +513,14 @@ input.invalid,select.invalid{border-color:#d9534f !important}
 </div>
 
 <script>
+(function(){
+  const VERSAO_ATUAL='20261214';
+  const url=new URL(window.location.href);
+  if(url.searchParams.get('v')!==VERSAO_ATUAL){
+    url.searchParams.set('v',VERSAO_ATUAL);
+    window.location.replace(url.toString());
+  }
+})();
 let refItemCounter=1,ignorarValidacaoEstabUmaVez=false;
 function formatarTelemovelVisual(n){const l=(n||'').replace(/\D/g,'');return l.length===9?`${l.slice(0,3)} ${l.slice(3,6)} ${l.slice(6,9)}`:n}
 function normalizarTextoComparacao(s){return(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim()}
