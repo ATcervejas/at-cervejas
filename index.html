@@ -715,7 +715,7 @@ document.getElementById('btnSubmeterPedido').addEventListener('click',function()
   const obsTipoPedido=document.querySelector('textarea[name="obs_tipo_pedido"]').value.trim(),obsGeral=document.querySelector('textarea[name="observacoes"]').value.trim(),obsCervejaColunas=document.querySelector('textarea[name="obs_cerveja_colunas"]').value.trim(),obsEquipamentos=document.querySelector('textarea[name="obs_equipamentos"]').value.trim(),referenciasAdicionais=document.querySelector('textarea[name="referencias"]')?.value.trim(),notasAdicionais=document.querySelector('textarea[name="notas"]')?.value.trim();
   const linkManualMaps=document.getElementById('input-link-maps')?.value.trim()||'';
   const pesquisaLimpa=`${estabelecimento}, ${morada}, ${cp} ${localidade} Portugal`.trim();
-  const linkGoogleMaps=linkManualMaps!==''?linkManualMaps:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pesquisaLimpa)}`;
+  const linkGoogleMaps=linkManualMaps!==''?linkManualMaps:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pesquisaLimpa).replace(/'/g,'%27').replace(/\(/g,'%28').replace(/\)/g,'%29').replace(/"/g,'%22')}`;
 
   let prefixo="Novo Pedido";
   if(operacao==='Evento')prefixo="Novo Evento";else if(operacao==='Nova instalação')prefixo="Novo Pedido Instalação";else if(operacao==='Levantamento')prefixo="Pedido de Levantamento";else if(operacao==='Vistoria Técnica')prefixo="Pedido de Vistoria Técnica";else if(isPD)prefixo=respPunho==='comercial'?"Requisição Punho Perfect Draft":"Instalação Punho Perfect Draft";
