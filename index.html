@@ -713,7 +713,11 @@ document.getElementById('btnSubmeterPedido').addEventListener('click',function()
 
   const codCliente=document.getElementById('input-codigo-cliente').value.trim(),departamento=document.getElementById('input-departamento').value.trim(),processoSgc=document.getElementById('input-processo-sgc')?.value.trim(),estabelecimento=document.getElementById('input-estabelecimento').value||'N/D',morada=document.getElementById('input-morada').value||'N/D',cp=document.getElementById('input-cp').value||'',localidade=document.getElementById('input-localidade').value||'N/D',respLocal=document.getElementById('input-resp-local').value||'N/D',telLocal=formatarTelemovelVisual(document.getElementById('input-contacto').value||'N/D'),comercial=document.getElementById('input-resp-comercial').value||'N/D',telComercial=formatarTelemovelVisual(document.getElementById('input-tel-comercial').value||'N/D');
   const obsTipoPedido=document.querySelector('textarea[name="obs_tipo_pedido"]').value.trim(),obsGeral=document.querySelector('textarea[name="observacoes"]').value.trim(),obsCervejaColunas=document.querySelector('textarea[name="obs_cerveja_colunas"]').value.trim(),obsEquipamentos=document.querySelector('textarea[name="obs_equipamentos"]').value.trim(),referenciasAdicionais=document.querySelector('textarea[name="referencias"]')?.value.trim(),notasAdicionais=document.querySelector('textarea[name="notas"]')?.value.trim();
-  const linkManualMaps=document.getElementById('input-link-maps')?.value.trim()||'',linkGoogleMaps=linkManualMaps!==''?linkManualMaps:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${estabelecimento}, ${morada}, ${cp} ${localidade} Portugal`)}`;
+  const linkManualMaps=document.getElementById('input-link-maps')?.value.trim()||'';
+  const pesquisaLimpa=`${estabelecimento}, ${morada}, ${cp} ${localidade} Portugal`.trim();
+  const urlRedirecionador=new URL('mapa.html',window.location.href);
+  urlRedirecionador.searchParams.set('q',pesquisaLimpa);
+  const linkGoogleMaps=linkManualMaps!==''?linkManualMaps:urlRedirecionador.toString();
 
   let prefixo="Novo Pedido";
   if(operacao==='Evento')prefixo="Novo Evento";else if(operacao==='Nova instalação')prefixo="Novo Pedido Instalação";else if(operacao==='Levantamento')prefixo="Pedido de Levantamento";else if(operacao==='Vistoria Técnica')prefixo="Pedido de Vistoria Técnica";else if(isPD)prefixo=respPunho==='comercial'?"Requisição Punho Perfect Draft":"Instalação Punho Perfect Draft";
